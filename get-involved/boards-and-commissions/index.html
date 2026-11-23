@@ -64,6 +64,7 @@
 <div class="field full"><label for="which">Which boards or commissions interest you? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="which-hint">List any you know of, or the issues you care about. A searchable list of boards and openings is TBD.</p><textarea id="which" name="which" rows="6" required aria-describedby="which-hint"></textarea></div>
 <div class="field full"><label for="why">Why do you want to serve? <span class="opt">(optional)</span></label><p class="hint" id="why-hint">Relevant experience and community ties.</p><textarea id="why" name="why" rows="6" aria-describedby="why-hint"></textarea></div>
 <div class="field full"><label for="resume">Resume or CV <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="resume-hint">PDF or Word.</p><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required aria-describedby="resume-hint"></div>
+<div class="field full optin"><label class="choice" for="boards-updates"><input type="checkbox" id="boards-updates" name="updates" value="yes"> Send me updates from Governor Foulkes</label></div>
     </div>
     <button class="btn btn-blue" type="submit">Apply</button>
   </form>
@@ -115,6 +116,22 @@
         <li>Instagram <span class="ph">handle TBD</span></li>
         <li>X <span class="ph">handle TBD</span></li>
       </ul>
+    </div>
+    <div class="foot-sub">
+      <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
+      <form class="sub-form" id="sub-form" novalidate aria-labelledby="sub-h">
+        <p>News and ways to get involved. No spam.</p>
+        <label for="sub-name">Your name</label>
+        <input type="text" id="sub-name" name="name" autocomplete="name" required>
+        <label for="sub-email">Email</label>
+        <input type="email" id="sub-email" name="email" autocomplete="email" required>
+        <p class="sub-err" id="sub-err" role="alert" hidden></p>
+        <button class="btn btn-ghost" type="submit">Sign me up</button>
+      </form>
+      <div class="sub-done" id="sub-done" tabindex="-1" hidden>
+        <p class="sub-thanks">Thanks, <span class="sub-name"></span>. You're on the list.</p>
+        <p class="sub-note">Prototype: nothing was sent. In production this adds you to the Governor's email list.</p>
+      </div>
     </div>
   </div>
   <div class="wrap foot-legal">

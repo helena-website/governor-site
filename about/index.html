@@ -105,6 +105,22 @@
         <li>X <span class="ph">handle TBD</span></li>
       </ul>
     </div>
+    <div class="foot-sub">
+      <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
+      <form class="sub-form" id="sub-form" novalidate aria-labelledby="sub-h">
+        <p>News and ways to get involved. No spam.</p>
+        <label for="sub-name">Your name</label>
+        <input type="text" id="sub-name" name="name" autocomplete="name" required>
+        <label for="sub-email">Email</label>
+        <input type="email" id="sub-email" name="email" autocomplete="email" required>
+        <p class="sub-err" id="sub-err" role="alert" hidden></p>
+        <button class="btn btn-ghost" type="submit">Sign me up</button>
+      </form>
+      <div class="sub-done" id="sub-done" tabindex="-1" hidden>
+        <p class="sub-thanks">Thanks, <span class="sub-name"></span>. You're on the list.</p>
+        <p class="sub-note">Prototype: nothing was sent. In production this adds you to the Governor's email list.</p>
+      </div>
+    </div>
   </div>
   <div class="wrap foot-legal">
     <p><a href="https://www.ri.gov/policies/">Accessibility, data, and privacy policies</a></p>

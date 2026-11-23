@@ -63,6 +63,7 @@
 <div class="field full"><label for="topic">Topic <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><select id="topic" name="topic" required><option value="">Choose one</option><option>Health &amp; Human Services</option><option>Education &amp; Workforce</option><option>Economy</option><option>Housing</option><option>Public Safety &amp; Justice</option><option>Environment &amp; Energy</option><option>Infrastructure / Transportation</option><option>Government Operations / Budget &amp; Technology</option><option>Other</option></select></div>
 <div class="field full"><label for="idea">Your idea <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="idea-hint">What's the problem, and what would you do about it? Specifics help.</p><textarea id="idea" name="idea" rows="6" required aria-describedby="idea-hint"></textarea></div>
 <div class="field full"><label for="attach">Attachment <span class="opt">(optional)</span></label><p class="hint" id="attach-hint">PDF, Word or image, up to 10 MB.</p><input type="file" id="attach" name="attach" aria-describedby="attach-hint"></div>
+<div class="field full optin"><label class="choice" for="idea-updates"><input type="checkbox" id="idea-updates" name="updates" value="yes"> Send me updates from Governor Foulkes</label></div>
     </div>
     <button class="btn btn-blue" type="submit">Share my idea</button>
   </form>
@@ -114,6 +115,22 @@
         <li>Instagram <span class="ph">handle TBD</span></li>
         <li>X <span class="ph">handle TBD</span></li>
       </ul>
+    </div>
+    <div class="foot-sub">
+      <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
+      <form class="sub-form" id="sub-form" novalidate aria-labelledby="sub-h">
+        <p>News and ways to get involved. No spam.</p>
+        <label for="sub-name">Your name</label>
+        <input type="text" id="sub-name" name="name" autocomplete="name" required>
+        <label for="sub-email">Email</label>
+        <input type="email" id="sub-email" name="email" autocomplete="email" required>
+        <p class="sub-err" id="sub-err" role="alert" hidden></p>
+        <button class="btn btn-ghost" type="submit">Sign me up</button>
+      </form>
+      <div class="sub-done" id="sub-done" tabindex="-1" hidden>
+        <p class="sub-thanks">Thanks, <span class="sub-name"></span>. You're on the list.</p>
+        <p class="sub-note">Prototype: nothing was sent. In production this adds you to the Governor's email list.</p>
+      </div>
     </div>
   </div>
   <div class="wrap foot-legal">

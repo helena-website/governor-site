@@ -131,6 +131,22 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
         <li>X <span class="ph">handle TBD</span></li>
       </ul>
     </div>
+    <div class="foot-sub">
+      <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
+      <form class="sub-form" id="sub-form" novalidate aria-labelledby="sub-h">
+        <p>News and ways to get involved. No spam.</p>
+        <label for="sub-name">Your name</label>
+        <input type="text" id="sub-name" name="name" autocomplete="name" required>
+        <label for="sub-email">Email</label>
+        <input type="email" id="sub-email" name="email" autocomplete="email" required>
+        <p class="sub-err" id="sub-err" role="alert" hidden></p>
+        <button class="btn btn-ghost" type="submit">Sign me up</button>
+      </form>
+      <div class="sub-done" id="sub-done" tabindex="-1" hidden>
+        <p class="sub-thanks">Thanks, <span class="sub-name"></span>. You're on the list.</p>
+        <p class="sub-note">Prototype: nothing was sent. In production this adds you to the Governor's email list.</p>
+      </div>
+    </div>
   </div>
   <div class="wrap foot-legal">
     <p><a href="https://www.ri.gov/policies/">Accessibility, data, and privacy policies</a></p>
@@ -198,6 +214,12 @@ def form(fid, title, routes_to, fields, submit="Submit", intro=""):
 </section>"""
 
 
+def updates_optin(fid):
+    """Unchecked newsletter opt-in. On every form except Have a problem."""
+    return (f'<div class="field full optin"><label class="choice" for="{fid}-updates">'
+            f'<input type="checkbox" id="{fid}-updates" name="updates" value="yes"> Send me updates from Governor Foulkes</label></div>')
+
+
 def contact_fields(prefix=""):
     return [
         field(prefix + "fname", "First name", req=True, auto="given-name"),
@@ -219,6 +241,7 @@ ICONS = {
     "heart": '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1.1a5.5 5.5 0 0 0 0-7.7z"/>',
     "basket": '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
     "briefcase": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "store": '<path d="M2 10l2-6h16l2 6z"/><path d="M4 10v10h16V10"/><path d="M10 20v-5h4v5"/>',
     "car": '<path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M3 12h18"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
     "home": '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
     "family": '<circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 21v-3a5 5 0 0 1 10 0v3M14 21v-2a3 3 0 0 1 6 0v2"/>',
@@ -263,6 +286,15 @@ AGENCY_LINKS = [
                 ("File an unemployment claim", "https://dltweb.dlt.ri.gov/uipua/"), ("Report unemployment fraud", "https://dlt.ri.gov/ui/reportfraud/"),
                 ("Download a 1099-G", "https://dlt.ri.gov/1099/"), ("TDI / TCI", "https://dlt.ri.gov/tdi/"),
                 ("Workers' compensation", "https://dlt.ri.gov/wc/"), ("Find a DLT form", "https://dlt.ri.gov/forms/")]),
+    ("store", "Starting or growing a business", "RI Commerce, Department of State, Division of Taxation", [
+                ("Not sure where to start? RI Business Assistant checklist", "https://www.ri.gov/SOS/businessassistant/"),
+                ("Register your business (Department of State)", "https://www.sos.ri.gov/divisions/business-services/ri-business/start-your-rhode-island-business"),
+                ("Register for state taxes and a sales permit (Division of Taxation)", "https://tax.ri.gov/online-services/register-your-business-online"),
+                ("Talk to a free business advisor (RI Commerce)", "https://commerceri.com/your-business-advisor/"),
+                ("Find grants, loans and tax credits (RI Commerce)", "https://commerceri.com/business-assistance/programs-services/"),
+                ("Get free one-on-one coaching (RI Small Business Development Center)", "https://web.uri.edu/risbdc/"),
+                ("Opening a restaurant? Step-by-step guide (RI Commerce)", "https://openarestaurant.commerceri.com/en/"),
+                ("Sell to the government (APEX Accelerator)", "https://riapex.org/")]),
     ("car", "Driver's licenses, plates and vehicles", "Division of Motor Vehicles (DMV)", [("Division of Motor Vehicles", "https://dmv.ri.gov/"), ("Make a reservation", "https://dmv.ri.gov/make-a-reservation"),
                 ("Driver's licenses", "https://dmv.ri.gov/licenses/"), ("Find a DMV form", "https://dmv.ri.gov/forms/"),
                 ("License plates", "https://dmv.ri.gov/plates/overview/")]),
@@ -279,7 +311,7 @@ AGENCY_LINKS = [
 
 TOPICS = ["Health & Human Services", "Education & Workforce", "Economy", "Housing", "Public Safety & Justice",
           "Environment & Energy", "Infrastructure / Transportation", "Government Operations / Budget & Technology", "Other"]
-PROBLEM_TOPICS = ["Food, health coverage or family support (DHS / SNAP)", "Unemployment or work (DLT)", "Driving or vehicles (DMV)",
+PROBLEM_TOPICS = ["Food, health coverage or family support (DHS / SNAP)", "Unemployment or work (DLT)", "Starting or running a business", "Driving or vehicles (DMV)",
                   "Housing", "Health (DOH)", "Child support", "Veterans", "Older Rhode Islanders", "Citation or proclamation request", "Something else"]
 
 NEWS = [
@@ -430,6 +462,7 @@ def build():
                    field("cphone", "Contact phone", "tel", req=True, auto="tel"),
                    field("cemail", "Contact email", "email", req=True, full=True, auto="email"),
                    field("attach", "Attachments", "file", full=True, multiple=True, hint="Invitation, agenda or program, if you have them."),
+                   updates_optin("invite"),
                    ], submit="Send the invitation")
     page("how-can-we-help/invite-the-governor/", "Invite the Governor", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}how-can-we-help/">How can we help you</a></p><h1>Invite the Governor</h1>
@@ -479,6 +512,7 @@ def build():
                  field("topic", "Topic", "select", req=True, full=True, options=TOPICS),
                  field("idea", "Your idea", "textarea", req=True, full=True, hint="What's the problem, and what would you do about it? Specifics help."),
                  field("attach", "Attachment", "file", full=True, hint="PDF, Word or image, up to 10 MB."),
+                 updates_optin("idea"),
                  ], submit="Share my idea")
     page("get-involved/share-an-idea/", "Share an idea", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Share an idea</h1>
@@ -493,6 +527,7 @@ def build():
                     field("position", "Position title", full=True, hint="If you're applying for a specific opening."),
                     field("resume", "Resume or CV", "file", req=True, full=True, accept=".pdf,.doc,.docx", hint="PDF or Word."),
                     field("note", "Anything else we should know?", "textarea", full=True),
+                    updates_optin("team"),
                 ], submit="Send")
     page("get-involved/join-the-team/", "Be part of the team", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Be part of the team</h1>
@@ -510,6 +545,7 @@ def build():
                             hint="List any you know of, or the issues you care about. A searchable list of boards and openings is TBD."),
                       field("why", "Why do you want to serve?", "textarea", full=True, hint="Relevant experience and community ties."),
                       field("resume", "Resume or CV", "file", req=True, full=True, accept=".pdf,.doc,.docx", hint="PDF or Word."),
+                      updates_optin("boards"),
                   ], submit="Apply")
     page("get-involved/boards-and-commissions/", "Join a board or commission", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Join a board or commission</h1>

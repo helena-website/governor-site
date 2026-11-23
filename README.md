@@ -38,7 +38,7 @@ A working prototype of the updated Office of the Governor website (today's https
 - **Removed:** Accomplishments, Budget, Contact (folded into How can we help you), Data Dashboards, Learn365RI.
 - **Header:** one blue row, like helenatransition.com: logo, menu (About, How can we help you, Get Involved, News), language picker. On phones the menu opens below the header.
 - **Browser tab titles:** "Governor Helena Foulkes" on the home page, "<Page> | Governor Helena Foulkes" elsewhere (e.g. "How Can We Help You | Governor Helena Foulkes").
-- **Footer:** office address and phone; Related sites (RI Jobs, RI.gov, State Agencies A-Z, APRA Request); Follow (Facebook, Instagram, X); accessibility and privacy policies link.
+- **Footer:** office address and phone; Related sites (RI Jobs, RI.gov, State Agencies A-Z, APRA Request); Follow (Facebook, Instagram, X); "Get updates from Governor Foulkes" signup card (your name, email; thank-you greets by first word of the name; thank-you shows in place, never leaves the page); accessibility and privacy policies link.
 
 ## Forms
 
@@ -51,6 +51,10 @@ All forms validate required fields, show an error summary that links to each fie
 | Share an idea | Name, email, organization, town, topic, idea, attachment | Governor's policy team (today: the transition's Ideas database in Notion) |
 | Be part of the team | Name, email, phone, town, interest, position title, resume (required), note | Governor's Office HR inbox (hr@, address TBD) |
 | Join a board or commission | Name, email, phone, town, boards of interest, why, resume (required) | Boards and Commissions Director |
+
+**Newsletter opt-in:** Invite the Governor, Share an idea, Be part of the team and Join a board or commission end with an unchecked "Send me updates from Governor Foulkes" box. Have a problem deliberately has none. The footer signup and these boxes need the state's email list tool behind them in production (owner TBD, ask DOIT).
+
+**Find state services** has 10 categories. The first 9 come from today's Constituent Services quick links; "Starting or growing a business" was added in review (Nov 23) because business help is split across the Department of State, Division of Taxation and RI Commerce, and today's site links none of it. "Starting or running a business" is also a Have a problem topic.
 
 The "Have a problem" topic list still includes "Citation or proclamation request", matching how today's site handles commemorative documents. The separate citations and preferred license plate boxes were removed in review (today's pages: governor.ri.gov/constituent-services).
 
@@ -104,6 +108,7 @@ Marked in yellow on the page: the bio update, social handles, response-time prom
 
 - Track a request: a reference number and status for "Have a problem" submissions
 - Publish response times and a monthly "what we heard, what we did"
+- "You said it, we did it": show ideas people submitted next to what the administration did about them, fed from the Ideas database (from Andy's review, Nov 23). Fits the Day 100 "How are we doing?" message. Don't promise reporting back in Day 1 copy.
 - Resident account so people don't re-enter details
 - Grounded AI assistant on state content, with clear AI disclosure
 - Searchable list of boards and commissions with open seats

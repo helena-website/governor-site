@@ -56,3 +56,31 @@
   update();
   setInterval(update, 60000);
 })();
+
+/* Footer "Get updates" signup (prototype). Validates, then swaps in a thank-you in place. Nothing is sent. */
+(function () {
+  "use strict";
+  var form = document.getElementById("sub-form");
+  if (!form) return;
+  var done = document.getElementById("sub-done"), err = document.getElementById("sub-err");
+  var name = document.getElementById("sub-name"), email = document.getElementById("sub-email");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msgs = [];
+    [name, email].forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    if (!name.value.trim()) { msgs.push("Enter your name."); name.setAttribute("aria-invalid", "true"); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) { msgs.push("Enter an email address like name@example.com."); email.setAttribute("aria-invalid", "true"); }
+    if (msgs.length) {
+      err.textContent = msgs.join(" ");
+      err.hidden = false;
+      form.querySelector("[aria-invalid]").focus();
+      return;
+    }
+    err.hidden = true;
+    // Greet by first name: the first word of what they typed ("Scott Freschet" -> "Scott").
+    done.querySelector(".sub-name").textContent = name.value.trim().split(/\s+/)[0];
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+})();
