@@ -104,13 +104,6 @@ p{margin:0 0 1em}
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 
-/* ---------- announcement bar (Quahog "Agency Announcements") ---------- */
-.announce{background:var(--gold);color:var(--quahog);padding:12px 0;border-bottom:1px solid #D9AE1C}
-.announce .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
-.announce-h{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:625;font-size:1rem;margin:0;color:var(--quahog)}
-.announce-ico svg{width:22px;height:22px;display:block}
-.announce p{margin:0;font-size:1rem}
-
 /* ---------- buttons: Quahog "Call to Action" ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-weight:550;font-size:1.05rem;letter-spacing:.01em;padding:13px 24px;min-height:48px;border:2px solid transparent;border-radius:var(--radius);cursor:pointer;text-decoration:none;line-height:1.2;text-align:center}
 .btn-primary{background:linear-gradient(180deg,var(--navy-lt),var(--navy));border-color:var(--navy);color:var(--gold)}

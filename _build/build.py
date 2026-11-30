@@ -365,13 +365,6 @@ def build():
         f'<li><div class="when">{n["date"]}</div><div><span class="tag">{n["type"]}</span><h3><a href="{{pre}}news/{n["slug"]}/">{n["title"]}</a></h3><p>{n["summary"]}</p></div></li>'
         for n in NEWS)
     page("", "", f"""
-<section class="announce" aria-labelledby="announce-h">
-  <div class="wrap">
-    <h2 class="announce-h" id="announce-h">{icon("bell", "announce-ico")}Announcements</h2>
-    <p><span class="ph">Sample</span> Urgent notices, like storm closures or service outages, show here when needed.</p>
-  </div>
-</section>
-
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-card">

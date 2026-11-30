@@ -37,7 +37,7 @@ A working prototype of the updated Office of the Governor website (today's https
 
 - **Removed:** Accomplishments, Budget, Contact (folded into How can we help you), Data Dashboards, Learn365RI.
 - **Header:** the state eCMS agency header (Quahog): an "Official State of Rhode Island website" strip, a navy masthead (seal, "State of Rhode Island / Governor Helena Foulkes / Office of the Governor", language picker), then an ocean-blue nav bar with a home icon and About, How can we help you, Get Involved, News. On phones the nav bar shows the home icon and a Menu button that opens the menu below it.
-- **Breadcrumbs** (Home » Section » Page) on every inner page, and a gold **Announcements** bar on Home for urgent notices (sample text for now).
+- **Breadcrumbs** (Home » Section » Page) on every inner page.
 - **Browser tab titles:** "Governor Helena Foulkes" on the home page, "<Page> | Governor Helena Foulkes" elsewhere (e.g. "How Can We Help You | Governor Helena Foulkes").
 - **Footer:** office address and phone; Related sites (RI Jobs, RI.gov, State Agencies A-Z, APRA Request); Follow (Facebook, Instagram, X); "Get updates from Governor Foulkes" signup card (your name, email; thank-you greets by first word of the name; thank-you shows in place, never leaves the page); accessibility and privacy policies link.
 
@@ -67,7 +67,7 @@ Styled to Quahog, the State of Rhode Island eCMS design system (2026 RI Digital 
 |---|---|---|
 | Navy | `#293557` | Masthead, primary buttons, card rules, icon chips |
 | Ocean | `#95BDDF` | Nav bar, footer rule, links on dark |
-| Hope Gold | `#FACE3D` | Button text and icons on navy, announcement bar, link hover on dark |
+| Hope Gold | `#FACE3D` | Button text and icons on navy, link hover on dark |
 | Quahog | `#404040` | Body text, footer background |
 | Link | `#1440B8` | Links on light backgrounds |
 | Coffee Milk | `#F0EEE5` | Text on dark |
