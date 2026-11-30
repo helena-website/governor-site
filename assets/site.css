@@ -248,12 +248,11 @@ a.card:hover{border-color:var(--blue);border-top-color:var(--gold)}
 .letter > .ph{white-space:normal;display:inline-block}
 .foot-embed{overflow:hidden}
 
-/* Prototype bar: links the concierge prototypes (Ask, Brain, Desk). Not part of the proposed public design. */
-.proto-bar{background:var(--white);border-top:1px solid var(--lav);font-size:.875rem}
-.proto-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding-top:4px;padding-bottom:4px}
-.proto-bar-label{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--muted)}
-.proto-bar ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.proto-bar li+li::before{content:"\00B7";padding:0 4px;color:var(--muted)}
-.proto-bar a{display:inline-block;padding:12px 6px;font-weight:700}
-.proto-bar a[aria-current="page"]{color:var(--navy);text-decoration:none}
-@media (max-width:899px){.proto-bar{padding-bottom:76px}}
+/* Prototype links (Home, Ask, Brain, Desk) in the prototype strip. Not part of the proposed public design. */
+.proto-banner .wrap{display:flow-root}
+.proto-links{display:inline-block;margin-left:8px;vertical-align:middle}
+@media (min-width:900px){.proto-links{float:right;margin:-4px 0}}
+.proto-links ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.proto-links li+li::before{content:"\00B7";padding:0 2px;color:var(--warn-fg)}
+.proto-links a{display:inline-block;padding:4px 8px;line-height:24px;color:var(--warn-fg);font-weight:700}
+.proto-links a[aria-current="page"]{text-decoration:none;background:var(--warn-fg);color:var(--warn-bg)}

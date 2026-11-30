@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check that the public pages are unchanged apart from the prototype bar.
+"""Check that the public pages are unchanged apart from the prototype links.
 
 The concierge prototype (Ask, Brain, Desk) must not change the public site. This script
-hashes every public page with the prototype bar removed and compares against
+hashes every public page with the prototype links removed and compares against
 _build/public-baseline.sha256 (taken from main before the prototype work).
 
   python3 _build/check_public.py            # check, exit 1 on any difference
@@ -21,7 +21,7 @@ PUBLIC = ["index.html", "404.html", "about/index.html", "how-can-we-help/index.h
           "news/sample-transmittal-message/index.html", "get-involved/index.html",
           "get-involved/share-an-idea/index.html", "get-involved/join-the-team/index.html",
           "get-involved/boards-and-commissions/index.html"]
-BAR = re.compile(r'\n<nav class="proto-bar".*?</nav>', re.S)
+BAR = re.compile(r'<nav class="proto-links".*?</nav>', re.S)
 
 
 def digest(rel):

@@ -11,14 +11,14 @@ Prototyping the rest of "Government as concierge" (Front Door and Constituent En
 | 2 · Respond: the service desk, every resident gets a real reply | Staff tool, **Service desk** tab | `/desk/` | Public Engagement staff |
 | 3 · Analyze: what people ask for vs. what's available | Staff tool, **Insights** tab | `/desk/#insights` | Public Engagement, Governor |
 
-Getting there: a thin prototype bar at the bottom of every page: **Home · Ask · Brain · Desk**. Nothing else on the public pages changes.
+Getting there: links in the yellow prototype strip at the top of every page: **Home · Ask · Brain · Desk**. Nothing else on the public pages changes, and `_build/check_public.py` proves it on every build.
 
 ## Decisions (Scott, Nov 30)
 
 - Staff tool has two sections: Service desk and Insights.
 - Layer A first: no AI model. The brain is a search index built ahead of time; answers are cited passages from approved sources plus where to go next. Layer B (Claude writing grounded answers through a small proxy that holds the key) comes later, after an account and spend decision.
 - The brain covers all 39 cities and towns.
-- Prototype bar at the bottom of every page instead of a lab hub page.
+- Links to Home, Ask, Brain and Desk in the horizontal bar at the top of every page (the prototype strip), instead of a lab hub page.
 
 ## The brain: inputs
 
@@ -34,7 +34,9 @@ Closed world. It only answers from these, and every answer cites its source.
 
 Out: the general web, news, social, non-public agency documents, real constituent submissions, anything political or campaign.
 
-Registry: `brain/sources.json` (id, name, kind, owner, URL, crawl depth). Crawl: `_build/brain_crawl.py`, run by the GitHub Action `brain-crawl` (the build workspace can't reach ri.gov sites). Output: `brain/index.json`. Search runs in the browser (`assets/brain.js`).
+Registry: `brain/sources.json` (id, name, kind, owner, URL, crawl depth). Crawl: `_build/brain_crawl.py`, run by the GitHub Action `brain-crawl` (the build workspace can't reach ri.gov sites). Output: `brain/index.json`. Search runs in the browser (`assets/brain.js`). `python3 _build/brain_crawl.py --local` builds an index from this site, the approved answers and a card per source, with no network.
+
+Town URLs are unconfirmed until the first crawl; `brain/crawl-report.json` (shown on `/brain/`) lists any that fail.
 
 ## Data and privacy in the prototype
 
@@ -46,10 +48,10 @@ Registry: `brain/sources.json` (id, name, kind, owner, URL, crawl depth). Crawl:
 
 | # | Work | Status |
 |---|---|---|
-| 0 | Branch, public-page guard (`_build/check_public.py`), prototype bar, this plan | In progress |
-| 1 | Brain v0: sources, crawler + Action, index, `/brain/` | In progress |
-| 2 | `/ask/` chat on Layer A, "Talk to a person" creates a desk ticket | In progress |
-| 3 | `/desk/` Service desk + Insights | In progress |
+| 0 | Branch, public-page guard (`_build/check_public.py`), prototype links, this plan | Done |
+| 1 | Brain v0: sources, crawler + Action, index, `/brain/` | Built; first crawl pending |
+| 2 | `/ask/` chat on Layer A, "Talk to a person" creates a desk ticket | Next (placeholder page live) |
+| 3 | `/desk/` Service desk + Insights | Next (placeholder page live) |
 | 4 | Layer B: Claude answers grounded in the index, through a proxy; ~40 test questions | Needs account and spend decision |
 | 5 | Review with Romano, Carvalho, Elisabeth, Anthony; update README | |
 

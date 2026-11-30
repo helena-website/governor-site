@@ -1,0 +1,38 @@
+# Crawl the brain's approved sources (brain/sources.json) and commit brain/index.json
+# and brain/crawl-report.json. Runs when the source list or crawler changes, weekly, and on demand.
+name: brain-crawl
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - brain/sources.json
+      - _build/brain_crawl.py
+      - .github/workflows/brain-crawl.yml
+  schedule:
+    - cron: "17 9 * * 1"  # Mondays, ~4am Eastern
+permissions:
+  contents: write
+concurrency:
+  group: brain-crawl
+  cancel-in-progress: false
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Crawl approved sources
+        run: |
+          python3 -B _build/brain_sources.py
+          python3 -B _build/brain_crawl.py
+      - name: Commit the new index
+        run: |
+          git config user.name "brain-crawl"
+          git config user.email "brain-crawl@users.noreply.github.com"
+          git add brain/index.json brain/crawl-report.json brain/sources.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "brain: crawl $(date -u +%Y-%m-%d)"
+          git push

@@ -26,21 +26,20 @@ NAV = [("about/", "About"), ("how-can-we-help/", "How can we help you"), ("get-i
 
 APRA = "https://governor.ri.gov/apra-request"
 
-# Prototype bar: a thin strip at the bottom of every page linking the concierge prototypes.
-# Not part of the proposed public design. _build/check_public.py ignores it when it checks
-# that the public pages are unchanged.
+# Prototype links: Home, Ask, Brain, Desk, inside the yellow prototype strip at the top of
+# every page. Not part of the proposed public design. _build/check_public.py strips them
+# when it checks that the public pages are unchanged.
 PROTO = [("", "Home"), ("ask/", "Ask"), ("brain/", "Brain"), ("desk/", "Desk")]
 
 
-def proto_bar(path, pre):
+def proto_links(path, pre):
     home = pre or "./"
     items = []
     for href, label in PROTO:
-        cur = (path == "" or path == "404/") if href == "" else path.startswith(href)
-        attr = ' aria-current="page"' if cur and path != "404/" else ""
+        cur = path == "" if href == "" else path.startswith(href)
+        attr = ' aria-current="page"' if cur else ""
         items.append(f'<li><a href="{(pre + href) if href else home}"{attr}>{label}</a></li>')
-    return (f'\n<nav class="proto-bar" aria-label="Prototype pages"><div class="wrap">'
-            f'<span class="proto-bar-label">Prototype</span><ul>{"".join(items)}</ul></div></nav>')
+    return f'<nav class="proto-links" aria-label="Prototype pages"><ul>{"".join(items)}</ul></nav>'
 
 
 def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
@@ -83,7 +82,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
 <a class="skip" href="#main">Skip to main content</a>
 
 <section class="proto-banner" aria-label="Prototype notice">
-  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.</div>
+  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.{proto_links(path, pre)}</div>
 </section>
 
 <header class="top">
@@ -158,7 +157,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
   <div class="wrap foot-legal">
     <p><a href="https://www.ri.gov/policies/">Accessibility, data, and privacy policies</a></p>
   </div>
-</footer>{proto_bar(path, pre)}
+</footer>
 </body>
 </html>
 """
@@ -577,6 +576,10 @@ def build():
 <section class="page-head"><div class="wrap"><h1>Page not found</h1>
 <p class="lead">That page isn't here. Try the <a href="{home}">home page</a> or <a href="{pre}how-can-we-help/">How can we help you</a>.</p></div></section>
 """, pre="/governor-site/", out_file="404.html")
+
+    # ---- Concierge prototype pages (Ask, Brain, Desk) ----
+    from lab import build_lab
+    build_lab(page)
 
 if __name__ == "__main__":
     build()
