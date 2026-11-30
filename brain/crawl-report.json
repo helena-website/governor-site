@@ -1,0 +1,676 @@
+{
+ "crawled": "2026-11-30T17:26Z",
+ "sources": [
+  {
+   "id": "gov-today",
+   "name": "Office of the Governor (today's governor.ri.gov)",
+   "url": "https://governor.ri.gov/constituent-services",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://governor.ri.gov/constituent-services"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-department-of-health",
+   "name": "Department of Health",
+   "url": "https://health.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://health.ri.gov/",
+    "robots.txt disallows https://health.ri.gov/records",
+    "robots.txt disallows https://health.ri.gov/licenses",
+    "robots.txt disallows https://healthri.mylicense.com/",
+    "robots.txt disallows https://health.ri.gov/programs/detail.php?pgm_id=36"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-department-of-human-services-dhs",
+   "name": "Department of Human Services (DHS)",
+   "url": "https://dhs.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://dhs.ri.gov/",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/supplemental-nutrition-assistance-program-snap",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/medicaid-medicare-programs",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/energy-assistance-programs",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/child-care",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/ri-works-program",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/ssi-state-supplemental-payment",
+    "robots.txt disallows https://dhs.ri.gov/resources/family-violence-option-advocacy-program",
+    "robots.txt disallows https://dhs.ri.gov/programs-and-services/long-term-services-and-supports"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-department-of-labor-and-training-dlt",
+   "name": "Department of Labor and Training (DLT)",
+   "url": "https://dlt.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://dlt.ri.gov/",
+    "robots.txt disallows https://dltweb.dlt.ri.gov/uipua/",
+    "robots.txt disallows https://dlt.ri.gov/ui/reportfraud/",
+    "robots.txt disallows https://dlt.ri.gov/1099/",
+    "robots.txt disallows https://dlt.ri.gov/tdi/",
+    "robots.txt disallows https://dlt.ri.gov/wc/",
+    "robots.txt disallows https://dlt.ri.gov/forms/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-ri-commerce-department-of-state-division",
+   "name": "RI Commerce, Department of State, Division of Taxation",
+   "url": "https://www.ri.gov/SOS/businessassistant/",
+   "pages": 12,
+   "passages": 44,
+   "errors": [
+    "https://www.ri.gov/SOS/businessassistant/wizard/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+    "https://www.ri.gov/SOS/businessassistant/tasks/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+   ],
+   "final_url": "https://www.ri.gov/SOS/businessassistant/",
+   "ok": true
+  },
+  {
+   "id": "agency-division-of-motor-vehicles-dmv",
+   "name": "Division of Motor Vehicles (DMV)",
+   "url": "https://dmv.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://dmv.ri.gov/",
+    "robots.txt disallows https://dmv.ri.gov/make-a-reservation",
+    "robots.txt disallows https://dmv.ri.gov/licenses/",
+    "robots.txt disallows https://dmv.ri.gov/forms/",
+    "robots.txt disallows https://dmv.ri.gov/plates/overview/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-ri-housing-and-partners",
+   "name": "RI Housing and partners",
+   "url": "http://www.rihomeless.org/",
+   "pages": 5,
+   "passages": 33,
+   "errors": [
+    "http://www.rihomeless.org/: Forbidden",
+    "https://www.cesri.info/: Not Found",
+    "https://www.rihousing.com/hafri/: Not Found"
+   ],
+   "final_url": "https://www.rihousing.com/",
+   "ok": true
+  },
+  {
+   "id": "agency-office-of-child-support-services",
+   "name": "Office of Child Support Services",
+   "url": "https://ocss.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://ocss.ri.gov/",
+    "robots.txt disallows https://ocss.ri.gov/apply-services"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-office-of-healthy-aging",
+   "name": "Office of Healthy Aging",
+   "url": "https://oha.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://oha.ri.gov/",
+    "robots.txt disallows https://oha.ri.gov/digiAGE",
+    "robots.txt disallows https://www.unitedwayri.org/get-help/2-1-1/",
+    "robots.txt disallows http://alliancebltc.org/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-office-of-rehabilitation-services",
+   "name": "Office of Rehabilitation Services",
+   "url": "https://ors.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://ors.ri.gov/",
+    "robots.txt disallows https://ors.ri.gov/resources/resource-links"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-office-of-veterans-services",
+   "name": "Office of Veterans Services",
+   "url": "http://www.vets.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows http://www.vets.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-ridot",
+   "name": "Department of Transportation (RIDOT)",
+   "url": "https://www.dot.ri.gov/",
+   "pages": 12,
+   "passages": 72,
+   "errors": [],
+   "final_url": "https://www.dot.ri.gov/",
+   "ok": true
+  },
+  {
+   "id": "agency-dem",
+   "name": "Department of Environmental Management (DEM)",
+   "url": "https://dem.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://dem.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-ride",
+   "name": "Department of Education (RIDE)",
+   "url": "https://ride.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://ride.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-tax",
+   "name": "Division of Taxation",
+   "url": "https://tax.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://tax.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-hsri",
+   "name": "HealthSource RI",
+   "url": "https://healthsourceri.com/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://healthsourceri.com/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "agency-elections",
+   "name": "Department of State: Elections",
+   "url": "https://vote.sos.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://vote.sos.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "ri-guide",
+   "name": "RI.gov State Agencies A-Z",
+   "url": "https://www.ri.gov/guide/",
+   "pages": 40,
+   "passages": 104,
+   "errors": [],
+   "final_url": "https://www.ri.gov/guide/",
+   "ok": true
+  },
+  {
+   "id": "211",
+   "name": "211 (United Way of Rhode Island)",
+   "url": "https://www.unitedwayri.org/get-help/2-1-1/",
+   "pages": 10,
+   "passages": 92,
+   "errors": [],
+   "final_url": "https://www.unitedwayri.org/get-help/",
+   "ok": true
+  },
+  {
+   "id": "pvd-311",
+   "name": "Providence 311",
+   "url": "https://www.providenceri.gov/pvd311/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.providenceri.gov/pvd311/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-barrington",
+   "name": "Town of Barrington",
+   "url": "https://www.barrington.ri.gov/",
+   "pages": 10,
+   "passages": 14,
+   "errors": [
+    "https://www.barrington.ri.gov/twitter: Forbidden",
+    "robots.txt disallows https://www.barrington.ri.gov/Search/Results"
+   ],
+   "final_url": "https://www.barrington.ri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-bristol",
+   "name": "Town of Bristol",
+   "url": "https://www.bristolri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.bristolri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-burrillville",
+   "name": "Town of Burrillville",
+   "url": "https://www.burrillville.org/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.burrillville.org/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-central-falls",
+   "name": "City of Central Falls",
+   "url": "https://www.centralfallsri.us/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.centralfallsri.us/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-charlestown",
+   "name": "Town of Charlestown",
+   "url": "https://www.charlestownri.org/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "https://www.charlestownri.org/: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.charlestownri.org'. (_ssl.c:1011)"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-coventry",
+   "name": "Town of Coventry",
+   "url": "https://www.coventryri.gov/",
+   "pages": 10,
+   "passages": 68,
+   "errors": [],
+   "final_url": "https://coventryri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-cranston",
+   "name": "City of Cranston",
+   "url": "https://www.cranstonri.gov/",
+   "pages": 10,
+   "passages": 0,
+   "errors": [],
+   "final_url": "https://www.cranstonri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-cumberland",
+   "name": "Town of Cumberland",
+   "url": "https://www.cumberlandri.org/",
+   "pages": 10,
+   "passages": 17,
+   "errors": [],
+   "final_url": "https://www.cumberlandri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-east-greenwich",
+   "name": "Town of East Greenwich",
+   "url": "https://www.eastgreenwichri.com/",
+   "pages": 10,
+   "passages": 18,
+   "errors": [],
+   "final_url": "http://www.eastgreenwichri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-east-providence",
+   "name": "City of East Providence",
+   "url": "https://eastprovidenceri.gov/",
+   "pages": 10,
+   "passages": 68,
+   "errors": [],
+   "final_url": "https://eastprovidenceri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-exeter",
+   "name": "Town of Exeter",
+   "url": "https://www.town.exeter.ri.us/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.town.exeter.ri.us/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-foster",
+   "name": "Town of Foster",
+   "url": "https://www.townoffoster.com/",
+   "pages": 10,
+   "passages": 39,
+   "errors": [
+    "robots.txt disallows https://www.townoffosterri.gov/Search/Results"
+   ],
+   "final_url": "https://www.townoffosterri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-glocester",
+   "name": "Town of Glocester",
+   "url": "https://www.glocesterri.gov/",
+   "pages": 10,
+   "passages": 111,
+   "errors": [],
+   "final_url": "https://www.glocesterri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-hopkinton",
+   "name": "Town of Hopkinton",
+   "url": "https://www.hopkintonri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.hopkintonri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-jamestown",
+   "name": "Town of Jamestown",
+   "url": "https://www.jamestownri.gov/",
+   "pages": 10,
+   "passages": 40,
+   "errors": [],
+   "final_url": "https://www.jamestownri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-johnston",
+   "name": "Town of Johnston",
+   "url": "https://www.johnston-ri.us/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "https://www.johnston-ri.us/: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-lincoln",
+   "name": "Town of Lincoln",
+   "url": "https://www.lincolnri.gov/",
+   "pages": 10,
+   "passages": 18,
+   "errors": [
+    "robots.txt disallows https://www.lincolnri.gov/Search/Results"
+   ],
+   "final_url": "https://www.lincolnri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-little-compton",
+   "name": "Town of Little Compton",
+   "url": "https://www.littlecompton.org/",
+   "pages": 10,
+   "passages": 43,
+   "errors": [],
+   "final_url": "https://littlecompton.org/",
+   "ok": true
+  },
+  {
+   "id": "town-middletown",
+   "name": "Town of Middletown",
+   "url": "https://www.middletownri.gov/",
+   "pages": 10,
+   "passages": 46,
+   "errors": [
+    "robots.txt disallows https://www.middletownri.gov/Search/Results"
+   ],
+   "final_url": "https://www.middletownri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-narragansett",
+   "name": "Town of Narragansett",
+   "url": "https://www.narragansettri.gov/",
+   "pages": 10,
+   "passages": 18,
+   "errors": [],
+   "final_url": "https://www.narragansettri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-new-shoreham",
+   "name": "Town of New Shoreham",
+   "url": "https://www.new-shoreham.com/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "https://www.new-shoreham.com/: [Errno 104] Connection reset by peer"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-newport",
+   "name": "City of Newport",
+   "url": "https://www.cityofnewport.com/",
+   "pages": 10,
+   "passages": 1,
+   "errors": [],
+   "final_url": "https://www.newportri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-north-kingstown",
+   "name": "Town of North Kingstown",
+   "url": "https://www.northkingstownri.gov/",
+   "pages": 10,
+   "passages": 53,
+   "errors": [],
+   "final_url": "https://www.northkingstownri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-north-providence",
+   "name": "Town of North Providence",
+   "url": "https://www.northprovidenceri.gov/",
+   "pages": 10,
+   "passages": 56,
+   "errors": [],
+   "final_url": "https://northprovidenceri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-north-smithfield",
+   "name": "Town of North Smithfield",
+   "url": "https://www.nsmithfieldri.org/",
+   "pages": 10,
+   "passages": 13,
+   "errors": [
+    "robots.txt disallows https://www.nsmithfieldri.gov/Search/Results"
+   ],
+   "final_url": "https://www.nsmithfieldri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-pawtucket",
+   "name": "City of Pawtucket",
+   "url": "https://pawtucketri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://pawtucketri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-portsmouth",
+   "name": "Town of Portsmouth",
+   "url": "https://www.portsmouthri.gov/",
+   "pages": 10,
+   "passages": 11,
+   "errors": [],
+   "final_url": "https://www.portsmouthri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-providence",
+   "name": "City of Providence",
+   "url": "https://www.providenceri.gov/",
+   "pages": 10,
+   "passages": 53,
+   "errors": [],
+   "final_url": "https://www.providenceri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-richmond",
+   "name": "Town of Richmond",
+   "url": "https://www.richmondri.gov/",
+   "pages": 10,
+   "passages": 14,
+   "errors": [
+    "robots.txt disallows https://www.richmondri.gov/Search/Results"
+   ],
+   "final_url": "https://www.richmondri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-scituate",
+   "name": "Town of Scituate",
+   "url": "https://www.scituateri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.scituateri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-smithfield",
+   "name": "Town of Smithfield",
+   "url": "https://www.smithfieldri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.smithfieldri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-south-kingstown",
+   "name": "Town of South Kingstown",
+   "url": "https://www.southkingstownri.gov/",
+   "pages": 10,
+   "passages": 17,
+   "errors": [
+    "robots.txt disallows https://www.southkingstownri.gov/Search/Results"
+   ],
+   "final_url": "https://www.southkingstownri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-tiverton",
+   "name": "Town of Tiverton",
+   "url": "https://www.tiverton.ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.tiverton.ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-warren",
+   "name": "Town of Warren",
+   "url": "https://www.townofwarren-ri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.townofwarren-ri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-warwick",
+   "name": "City of Warwick",
+   "url": "https://www.warwickri.gov/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.warwickri.gov/"
+   ],
+   "ok": false
+  },
+  {
+   "id": "town-west-greenwich",
+   "name": "Town of West Greenwich",
+   "url": "https://www.wgtownri.org/",
+   "pages": 10,
+   "passages": 17,
+   "errors": [
+    "robots.txt disallows https://www.wgtownri.org/Search/Results"
+   ],
+   "final_url": "https://www.wgtownri.org/",
+   "ok": true
+  },
+  {
+   "id": "town-west-warwick",
+   "name": "Town of West Warwick",
+   "url": "https://www.westwarwickri.org/",
+   "pages": 10,
+   "passages": 29,
+   "errors": [],
+   "final_url": "https://westwarwickri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-westerly",
+   "name": "Town of Westerly",
+   "url": "https://www.westerlyri.gov/",
+   "pages": 10,
+   "passages": 23,
+   "errors": [],
+   "final_url": "https://www.westerlyri.gov/",
+   "ok": true
+  },
+  {
+   "id": "town-woonsocket",
+   "name": "City of Woonsocket",
+   "url": "https://www.woonsocketri.org/",
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "robots.txt disallows https://www.woonsocketri.org/"
+   ],
+   "ok": false
+  }
+ ]
+}
