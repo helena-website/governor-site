@@ -26,7 +26,7 @@ def brain_body():
         rows = [s for s in reg["sources"] if s["kind"] == kind]
         items = "".join(
             f'<li data-src="{esc(s["id"])}"><a href="{esc(s["url"])}">{esc(s["name"])}</a>'
-            f'<span class="src-status" data-status-for="{esc(s["id"])}">Not crawled yet</span>'
+            f'<span class="src-status{" ok" if s.get("crawl") == "local" else ""}" data-status-for="{esc(s["id"])}">{"Read from this site" if s.get("crawl") == "local" else "Not crawled yet"}</span>'
             f'<span class="src-about">{esc(s.get("about", ""))}</span></li>' for s in rows)
         groups.append(f'<details class="src-group"{" open" if kind != "town" else ""}><summary><h3>{label}</h3>'
                       f'<span class="src-count">{len(rows)}</span></summary><ul class="src-list">{items}</ul></details>')
