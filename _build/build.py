@@ -26,6 +26,22 @@ NAV = [("about/", "About"), ("how-can-we-help/", "How can we help you"), ("get-i
 
 APRA = "https://governor.ri.gov/apra-request"
 
+# Prototype bar: a thin strip at the bottom of every page linking the concierge prototypes.
+# Not part of the proposed public design. _build/check_public.py ignores it when it checks
+# that the public pages are unchanged.
+PROTO = [("", "Home"), ("ask/", "Ask"), ("brain/", "Brain"), ("desk/", "Desk")]
+
+
+def proto_bar(path, pre):
+    home = pre or "./"
+    items = []
+    for href, label in PROTO:
+        cur = (path == "" or path == "404/") if href == "" else path.startswith(href)
+        attr = ' aria-current="page"' if cur and path != "404/" else ""
+        items.append(f'<li><a href="{(pre + href) if href else home}"{attr}>{label}</a></li>')
+    return (f'\n<nav class="proto-bar" aria-label="Prototype pages"><div class="wrap">'
+            f'<span class="proto-bar-label">Prototype</span><ul>{"".join(items)}</ul></div></nav>')
+
 
 def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     depth = path.count("/")
@@ -142,7 +158,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
   <div class="wrap foot-legal">
     <p><a href="https://www.ri.gov/policies/">Accessibility, data, and privacy policies</a></p>
   </div>
-</footer>
+</footer>{proto_bar(path, pre)}
 </body>
 </html>
 """
