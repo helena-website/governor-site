@@ -8,7 +8,7 @@
 <meta name="description" content="Get help from the Governor&#x27;s Constituent Services Office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;800&family=Montserrat:wght@400;500;700;800&family=Allura&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@200..700&family=Work+Sans:wght@300..700&family=Allura&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-on-white.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
@@ -23,22 +23,30 @@
 </section>
 
 <header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="../">
-      <img src="../assets/logo-on-blue.svg" alt="" width="52" height="54">
-      <span class="brand-text"><span class="brand-name">Governor Helena Foulkes</span><span class="brand-sub">State of Rhode Island</span></span>
-    </a>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>
+  <div class="gov-strip"><div class="wrap">Official State of Rhode Island website</div></div>
+  <div class="masthead">
+    <div class="wrap mast-row">
+      <a class="brand" href="../">
+        <img src="../assets/logo-on-blue.svg" alt="" width="64" height="66">
+        <span class="brand-text"><span class="brand-kicker">State of Rhode Island</span><span class="brand-name">Governor Helena Foulkes</span><span class="brand-sub">Office of the Governor</span></span>
+      </a>
+      <div class="top-tools">
+        <label class="sr" for="lang-select">Translate this page</label><select id="lang-select" class="lang-select notranslate" translate="no"><option value="en" lang="en" title="English">Hello</option><option value="es" lang="es" title="Spanish (Español)">Hola</option><option value="pt" lang="pt" title="Portuguese (Português)">Olá</option><option value="fr" lang="fr" title="French (Français)">Bonjour</option><option value="ht" lang="ht" title="Haitian Creole (Kreyòl ayisyen)">Bonjou</option><option value="zh-CN" lang="zh-CN" title="Chinese (中文)">你好</option><option value="it" lang="it" title="Italian (Italiano)">Ciao</option><option value="ar" lang="ar" title="Arabic (العربية)">مرحبا</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="wrap nav-row">
+      <a class="nav-home" href="../"><span class="nav-home-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="sr">Home</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
           <li><a href="../about/">About</a></li>
           <li><a href="../how-can-we-help/" aria-current="page">How can we help you</a></li>
           <li><a href="../get-involved/">Get Involved</a></li>
           <li><a href="../news/">News</a></li>
-      </ul>
-    </nav>
-    <div class="top-tools">
-      <label class="sr" for="lang-select">Translate this page</label><select id="lang-select" class="lang-select notranslate" translate="no"><option value="en" lang="en" title="English">Hello</option><option value="es" lang="es" title="Spanish (Español)">Hola</option><option value="pt" lang="pt" title="Portuguese (Português)">Olá</option><option value="fr" lang="fr" title="French (Français)">Bonjour</option><option value="ht" lang="ht" title="Haitian Creole (Kreyòl ayisyen)">Bonjou</option><option value="zh-CN" lang="zh-CN" title="Chinese (中文)">你好</option><option value="it" lang="it" title="Italian (Italiano)">Ciao</option><option value="ar" lang="ar" title="Arabic (العربية)">مرحبا</option></select>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        </ul>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
   <div id="google_translate_element" hidden></div>
@@ -46,7 +54,7 @@
 
 <main id="main" tabindex="-1">
 
-<section class="page-head"><div class="wrap"><p class="eyebrow">Constituent services</p><h1>How can we help you?</h1>
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">How Can We Help You</li></ol></nav><h1>How can we help you?</h1>
 <p class="lead">Our Constituent Services Office is here to serve all Rhode Islanders. Choose what you need below.</p></div></section>
 
 <section class="band" aria-labelledby="choose-h"><div class="wrap">
@@ -58,7 +66,7 @@
   </div>
 </div></section>
 
-<section class="band band-lav" id="problem"><div class="wrap narrow">
+<section class="band band-tint" id="problem"><div class="wrap narrow">
   <div class="call-box">
     <h2>Call us</h2>
     <p>Call the Constituent Services at <a href="tel:+14012222080">(401) 222-2080</a>. We're available 8am-5pm Monday through Friday. We'll get back to you if we miss your call.</p>
@@ -81,7 +89,7 @@
 <div class="field"><label for="topic">What is it about? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><select id="topic" name="topic" required><option value="">Choose one</option><option>Food, health coverage or family support (DHS / SNAP)</option><option>Unemployment or work (DLT)</option><option>Starting or running a business</option><option>Driving or vehicles (DMV)</option><option>Housing</option><option>Health (DOH)</option><option>Child support</option><option>Veterans</option><option>Older Rhode Islanders</option><option>Citation or proclamation request</option><option>Something else</option></select></div>
 <div class="field full"><label for="message">What's going on? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="message-hint">Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number.</p><textarea id="message" name="message" rows="6" required aria-describedby="message-hint"></textarea></div>
     </div>
-    <button class="btn btn-blue" type="submit">Send to the Governor's office</button>
+    <button class="btn btn-primary" type="submit">Send to the Governor's office</button>
   </form>
   <div class="confirm" id="problem-form-done" tabindex="-1" hidden>
     <h3>Thank you. We got it.</h3>

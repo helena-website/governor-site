@@ -36,7 +36,8 @@ A working prototype of the updated Office of the Governor website (today's https
 | Home, About, Accomplishments, Budget, Newsroom, Constituent Services, Data Dashboards, Learn365RI, Contact | About, How can we help you, Get Involved, News |
 
 - **Removed:** Accomplishments, Budget, Contact (folded into How can we help you), Data Dashboards, Learn365RI.
-- **Header:** one blue row, like helenatransition.com: logo, menu (About, How can we help you, Get Involved, News), language picker. On phones the menu opens below the header.
+- **Header:** the state eCMS agency header (Quahog): an "Official State of Rhode Island website" strip, a navy masthead (seal, "State of Rhode Island / Governor Helena Foulkes / Office of the Governor", language picker), then an ocean-blue nav bar with a home icon and About, How can we help you, Get Involved, News. On phones the nav bar shows the home icon and a Menu button that opens the menu below it.
+- **Breadcrumbs** (Home » Section » Page) on every inner page, and a gold **Announcements** bar on Home for urgent notices (sample text for now).
 - **Browser tab titles:** "Governor Helena Foulkes" on the home page, "<Page> | Governor Helena Foulkes" elsewhere (e.g. "How Can We Help You | Governor Helena Foulkes").
 - **Footer:** office address and phone; Related sites (RI Jobs, RI.gov, State Agencies A-Z, APRA Request); Follow (Facebook, Instagram, X); "Get updates from Governor Foulkes" signup card (your name, email; thank-you greets by first word of the name; thank-you shows in place, never leaves the page); accessibility and privacy policies link.
 
@@ -58,25 +59,32 @@ All forms validate required fields, show an error summary that links to each fie
 
 The "Have a problem" topic list still includes "Citation or proclamation request", matching how today's site handles commemorative documents. The separate citations and preferred license plate boxes were removed in review (today's pages: governor.ri.gov/constituent-services).
 
-## Design tokens
+## Design: state brand (Quahog)
+
+Styled to Quahog, the State of Rhode Island eCMS design system (2026 RI Digital Brand and Style Guide, from DOIT/ETSS), theme **Scarborough Beach**, light mode. The goal is that DOIT can rebuild this on the eCMS with configuration, not custom design. Light/dark mode and the font size, line height and word spacing controls come from the eCMS and are not rebuilt here.
 
 | Token | Value | Use |
 |---|---|---|
-| Blue | `#2253A5` | Header, hero, headings, links |
-| Blue dark | `#1B4485` | Desktop nav bar, hover |
-| Navy | `#040D40` | Body text, footer |
-| Green | `#26B34C` | Primary button (navy text only: white on green fails contrast) |
-| Lavender soft | `#EEF0F7` | Alternate section background |
-| Gold | `#F2C230` / `#A87A00` | Logo stars on blue / on white |
-| Headings | Barlow Semi Condensed 800 | Google Fonts |
-| Body | Montserrat 400/500/700/800 | Google Fonts |
+| Navy | `#293557` | Masthead, primary buttons, card rules, icon chips |
+| Ocean | `#95BDDF` | Nav bar, footer rule, links on dark |
+| Hope Gold | `#FACE3D` | Button text and icons on navy, announcement bar, link hover on dark |
+| Quahog | `#404040` | Body text, footer background |
+| Link | `#1440B8` | Links on light backgrounds |
+| Coffee Milk | `#F0EEE5` | Text on dark |
+| Calamari | `#FF8E47` | Active input border (always with a dark ring) |
+| Rhody Red | `#EB5252` | Not used for text (3.6:1 on white); required stars and errors use `#B3261E` |
+| Tints | `#E8F0F8`, `#F3F7FB`, `#C9DCEE` | Card panels, alternate sections, hero |
+| Headings | Roboto Slab (H1 43px w275, H3 30px w475, H4 25px w500), Work Sans (H2 36px w625) | Google Fonts, variable |
+| Body | Work Sans 18px / 1.5, weight 350 | Google Fonts, variable |
 
-Square corners throughout. Contrast ratios are listed at the top of `assets/site.css`.
+Buttons are the guide's "Call to Action": navy with gold text, 4px corners, optional leading icon. Contrast ratios are listed at the top of `assets/site.css`.
 
-**Logo:** an original anchor-and-13-stars mark based on the Rhode Island flag's seal, drawn by `_build/logo.py`.
-- `assets/logo-on-white.svg`: navy anchor, gold stars, blue HOPE ribbon
-- `assets/logo-on-blue.svg`: white anchor, gold stars, white HOPE ribbon
+**Seal:** the official state seal comes from DOIT on the eCMS. This prototype uses a stand-in: an original anchor-and-13-stars mark drawn by `_build/logo.py`.
+- `assets/logo-on-white.svg`: navy anchor, dark gold stars, navy HOPE ribbon
+- `assets/logo-on-blue.svg`: gold anchor, stars and ribbon, for the navy masthead and dark footer
 - `assets/favicon.svg` (unused; the browser tab icon is `logo-on-white.svg`, transparent background)
+
+The brand plan, including how each feature maps to the eCMS service catalog, is in the project's `brand-alignment-prompt.md`.
 
 ## Translation
 
@@ -84,11 +92,11 @@ Same machine translation as today's site (Google Translate, which today's GTrans
 
 ## Accessibility
 
-Target: ADA Title II / WCAG 2.1 AA, required for state websites by April 26, 2027.
+Target: WCAG 2.2 AA (the eCMS standard), ADA Title II and Section 508. The eCMS catalog gives the ADA Title II deadline as April 2026; earlier notes here said April 26, 2027. Confirm with DOIT.
 
 Built in: semantic landmarks, skip link, visible focus, keyboard-operable menu (Esc closes it), labeled form fields with hints tied by `aria-describedby`, an error summary that takes focus, text contrast at or above 4.5:1, 48px touch targets, no horizontal scroll at 390px, and `prefers-reduced-motion` support.
 
-Checked with axe-core (WCAG 2.0/2.1 A and AA plus best practices) on every page at 1280px and 390px: **0 violations** as of the first build. Still to check by hand in production: screen reader passes (VoiceOver, NVDA), 200% zoom and reflow on real devices, the GTranslate dropdown's own accessibility, and the PDFs linked from the site.
+Checked with axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practices) on every page at 1280px and 390px: **0 violations** as of the state brand pass (Nov 30, 2026). WCAG 2.2 additions: focus not obscured by the sticky help button (scroll padding on phones), 24px minimum targets (we use 44 to 48px). Still to check by hand in production: screen reader passes (VoiceOver, NVDA), 200% zoom and reflow on real devices, the GTranslate dropdown's own accessibility, and the PDFs linked from the site.
 
 ## Concierge features (round 6)
 
@@ -98,7 +106,7 @@ Checked with axe-core (WCAG 2.0/2.1 A and AA plus best practices) on every page 
 - **"Need help?" band** above the footer on every page (phone, open/closed status, "Send us a message" link), plus a sticky "Need help?" button on phones.
 - **Language picker** shows "Hello" in each language (Hola, Olá, Bonjour, Bonjou...); hover shows the language name.
 - **Governor's letter:** the About bio is a first-person draft signed by the Governor (script font standing in for a real signature image). Needs her and the communications team's review.
-- **Warm accents:** gold from the logo on icons, card tops and heading rules. Gold is decorative only (4.4:1 on blue is below AA for small text).
+- **Warm accents:** Hope Gold on navy for icons and button text (8.0:1).
 
 ## Placeholders
 

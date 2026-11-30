@@ -9,6 +9,7 @@ that start with "_", so this script stays private to the repo.
 Forms are mock only: they validate and show a confirmation screen, but send nothing.
 Each form's routing is noted on the page and in the README.
 """
+import re
 from html import escape as esc
 from pathlib import Path
 
@@ -44,6 +45,8 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
                    f'<select id="lang-select" class="lang-select notranslate" translate="no">{opts}</select>')
     nav_html = "\n          ".join(nav)
     full_title = SITE if not title else f"{title} | {SITE}"
+    home_cur = ' aria-current="page"' if path == "" else ""
+    body = breadcrumbs(body.replace("{pre}", pre).replace("{home}", home), title, home)
     script = f'\n<script src="{pre}assets/forms.js" defer></script>' if forms else ""
     html = f"""<!doctype html>
 <html lang="en" class="no-js">
@@ -55,7 +58,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
 <meta name="description" content="{esc(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;800&family=Montserrat:wght@400;500;700;800&family=Allura&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@200..700&family=Work+Sans:wght@300..700&family=Allura&display=swap">
 <link rel="icon" type="image/svg+xml" href="{pre}assets/logo-on-white.svg">
 <link rel="stylesheet" href="{pre}assets/site.css">
 <script src="{pre}assets/site.js" defer></script>{script}
@@ -69,26 +72,34 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
 </section>
 
 <header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="{home}">
-      <img src="{pre}assets/logo-on-blue.svg" alt="" width="52" height="54">
-      <span class="brand-text"><span class="brand-name">Governor Helena Foulkes</span><span class="brand-sub">State of Rhode Island</span></span>
-    </a>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>
+  <div class="gov-strip"><div class="wrap">Official State of Rhode Island website</div></div>
+  <div class="masthead">
+    <div class="wrap mast-row">
+      <a class="brand" href="{home}">
+        <img src="{pre}assets/logo-on-blue.svg" alt="" width="64" height="66">
+        <span class="brand-text"><span class="brand-kicker">State of Rhode Island</span><span class="brand-name">Governor Helena Foulkes</span><span class="brand-sub">Office of the Governor</span></span>
+      </a>
+      <div class="top-tools">
+        {lang_select}
+      </div>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="wrap nav-row">
+      <a class="nav-home" href="{home}"{home_cur}>{icon("home", "nav-home-ico")}<span class="sr">Home</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
           {nav_html}
-      </ul>
-    </nav>
-    <div class="top-tools">
-      {lang_select}
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        </ul>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
   <div id="google_translate_element" hidden></div>
 </header>
 
 <main id="main" tabindex="-1">
-{body.replace("{pre}", pre).replace("{home}", home)}
+{body}
 </main>
 
 <section class="need-help" id="need-help" aria-labelledby="need-help-h">
@@ -161,6 +172,21 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     print("wrote", out.relative_to(ROOT))
 
 
+def breadcrumbs(body, title, home):
+    """Turn the page-head eyebrow into a Quahog-style breadcrumb: Home » Section » This page.
+    A "Section · Type" eyebrow (news items) keeps the type as a tag under the breadcrumb."""
+    m = re.search(r'<section class="page-head"><div class="wrap">(?:<p class="eyebrow">(.*?)</p>)?', body)
+    if not m or not title:
+        return body
+    eb = m.group(1) or ""
+    items = [f'<li><a href="{home}">Home</a></li>']
+    items += [f"<li>{a}</li>" for a in re.findall(r'<a href="[^"]*">[^<]*</a>', eb)]
+    items.append(f'<li aria-current="page">{title}</li>')
+    tag = f'<p class="tag">{eb.split("·", 1)[1].strip()}</p>' if "·" in eb else ""
+    crumb = f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
+    return body[:m.start()] + f'<section class="page-head"><div class="wrap">{crumb}{tag}' + body[m.end():]
+
+
 # ---------- form helpers (static HTML, mock submit in assets/forms.js) ----------
 
 def field(fid, label, kind="text", req=False, hint="", options=None, auto="", full=False, accept="", multiple=False):
@@ -204,7 +230,7 @@ def form(fid, title, routes_to, fields, submit="Submit", intro=""):
     <div class="fields">
 {body}
     </div>
-    <button class="btn btn-blue" type="submit">{submit}</button>
+    <button class="btn btn-primary" type="submit">{submit}</button>
   </form>
   <div class="confirm" id="{fid}-done" tabindex="-1" hidden>
     <h3>Thank you. We got it.</h3>
@@ -247,6 +273,8 @@ ICONS = {
     "family": '<circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 21v-3a5 5 0 0 1 10 0v3M14 21v-2a3 3 0 0 1 6 0v2"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     "access": '<circle cx="12" cy="4" r="2"/><path d="M5 8l7 1 7-1M12 9v5M12 14l-4 7M12 14l4 7"/>',
+    "bell": '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "star": '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
 }
@@ -337,14 +365,21 @@ def build():
         f'<li><div class="when">{n["date"]}</div><div><span class="tag">{n["type"]}</span><h3><a href="{{pre}}news/{n["slug"]}/">{n["title"]}</a></h3><p>{n["summary"]}</p></div></li>'
         for n in NEWS)
     page("", "", f"""
+<section class="announce" aria-labelledby="announce-h">
+  <div class="wrap">
+    <h2 class="announce-h" id="announce-h">{icon("bell", "announce-ico")}Announcements</h2>
+    <p><span class="ph">Sample</span> Urgent notices, like storm closures or service outages, show here when needed.</p>
+  </div>
+</section>
+
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
+    <div class="hero-card">
       <h1>Let's get to work.</h1>
       <p class="lead">We're here to make state government work for you. Tell us what you need, share an idea, or join us.</p>
       <div class="hero-ctas">
-        <a class="btn btn-ghost" href="{{pre}}how-can-we-help/">How can we help you?</a>
-        <a class="btn btn-ghost" href="{{pre}}get-involved/">Get involved</a>
+        <a class="btn btn-primary" href="{{pre}}how-can-we-help/">{icon("chat", "btn-ico")}How can we help you?</a>
+        <a class="btn btn-secondary" href="{{pre}}get-involved/">Get involved</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -365,7 +400,7 @@ def build():
   </div>
 </section>
 
-<section class="band band-lav" aria-labelledby="gi-h">
+<section class="band band-tint" aria-labelledby="gi-h">
   <div class="wrap">
     <h2 id="gi-h">Get involved</h2>
     <p class="lead-sm">Rhode Island works better when more of us pitch in.</p>
@@ -428,7 +463,7 @@ def build():
   </div>
 </div></section>
 
-<section class="band band-lav" id="problem"><div class="wrap narrow">
+<section class="band band-tint" id="problem"><div class="wrap narrow">
   <div class="call-box">
     <h2>Call us</h2>
     <p>Call the Constituent Services at <a href="tel:+14012222080">(401) 222-2080</a>. We're available 8am-5pm Monday through Friday. We'll get back to you if we miss your call.</p>
