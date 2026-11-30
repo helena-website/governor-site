@@ -54,10 +54,12 @@
       var el = document.querySelector('[data-status-for="' + s.id + '"]');
       if (s.ok) ok++;
       if (!el) return;
-      el.textContent = s.ok ? s.pages + " pages, " + s.passages + " passages" : "Couldn't reach it";
+      var blocked = !s.ok && (s.errors || []).some(function (e) { return /^blocked|robots\.txt disallows/.test(e); });
+      el.textContent = s.ok ? s.pages + " pages, " + s.passages + " passages" : blocked ? "Site blocks automated reading" : "Couldn't reach it";
+      el.title = s.ok ? "" : (s.robots || (s.errors || [])[0] || "");
       el.className = "src-status " + (s.ok ? "ok" : "err");
     });
     var sum = document.getElementById("crawl-summary");
-    if (sum) sum.textContent = "Last crawled " + new Date(rep.crawled.replace("Z", ":00Z")).toLocaleDateString() + ": " + ok + " of " + rep.sources.length + " web sources reached.";
+    if (sum) sum.textContent = "Last crawled " + new Date(rep.crawled.replace("Z", ":00Z")).toLocaleDateString() + ": " + ok + " of " + rep.sources.length + " web sources read. Sources a site won't let us read still appear here by name and description, so the brain can point people to them.";
   }).catch(function () {});
 })();

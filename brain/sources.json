@@ -495,7 +495,7 @@
    "crawl": "web",
    "depth": 1,
    "max_pages": 10,
-   "url": "https://www.charlestownri.org/",
+   "url": "https://charlestownri.gov/",
    "checked": false,
    "about": "Local services in Charlestown: trash and recycling, local streets, property tax, permits, police and fire (non-emergency), schools, town clerk and records."
   },
@@ -627,7 +627,7 @@
    "crawl": "web",
    "depth": 1,
    "max_pages": 10,
-   "url": "https://www.johnston-ri.us/",
+   "url": "https://townofjohnstonri.com/",
    "checked": false,
    "about": "Local services in Johnston: trash and recycling, local streets, property tax, permits, police and fire (non-emergency), schools, town clerk and records."
   },
@@ -687,7 +687,7 @@
    "crawl": "web",
    "depth": 1,
    "max_pages": 10,
-   "url": "https://www.new-shoreham.com/",
+   "url": "https://www.newshorehamri.gov/",
    "checked": false,
    "about": "Local services in New Shoreham: trash and recycling, local streets, property tax, permits, police and fire (non-emergency), schools, town clerk and records."
   },

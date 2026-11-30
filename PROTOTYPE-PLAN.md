@@ -65,6 +65,8 @@ Town URLs are unconfirmed until the first crawl; `brain/crawl-report.json` (show
 
 ## Open questions
 
+- **Crawl access (for DOIT):** the first crawl (Nov 30) read 29 of 59 web sources. Most state agency sites, and several town sites, turn automated readers away. The prototype respects that and still lists those sources by name and description. For production, the state can allow the brain's crawler or provide the content directly.
+
 - Who keeps each agency's and town's section of the brain current?
 - Can the brain use non-public guidance, and what do public-records rules mean for chat logs?
 - How the desk plugs into IQ (today's constituent services tool), 211 and 311.

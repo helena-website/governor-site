@@ -158,17 +158,37 @@ def fetch(url):
         return r.geturl(), raw.decode(charset, "replace")
 
 
+def read_robots(url):
+    """Returns (parser or None, note). parser False means the site turns automated readers away.
+    Python's RobotFileParser treats a 401/403 on robots.txt as 'disallow everything' without
+    saying so; this records which case it was, so the report can tell 'blocked' from 'rules'."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            lines = r.read(500_000).decode("utf-8", "replace").splitlines()
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return False, f"the site refuses automated requests (robots.txt returned HTTP {e.code})"
+        return None, f"no robots.txt (HTTP {e.code})"
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return None, f"robots.txt unreachable ({getattr(e, 'reason', e)})"
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse(lines)
+    if not rp.can_fetch(UA, url.rsplit("/", 1)[0] + "/"):
+        return False, "robots.txt asks crawlers like this one to stay out"
+    return rp, "robots.txt allows it"
+
+
 def crawl_source(s, index):
     """Start page + same-site links one level down, up to max_pages."""
     rep = {"id": s["id"], "name": s["name"], "url": s["url"], "pages": 0, "passages": 0, "errors": []}
     start = s["url"]
     host = urllib.parse.urlsplit(start).netloc
-    robots = urllib.robotparser.RobotFileParser()
-    robots.set_url(f"{urllib.parse.urlsplit(start).scheme}://{host}/robots.txt")
-    try:
-        robots.read()
-    except Exception:
-        robots = None
+    robots, rep["robots"] = read_robots(f"{urllib.parse.urlsplit(start).scheme}://{host}/robots.txt")
+    if robots is False:
+        rep["errors"].append(f"blocked: {rep['robots']}")
+        rep["ok"], rep["passages"] = False, 0
+        return rep
     queue = [(start, 0)] + [(l["url"], 1) for l in s.get("links", [])]
     seen, before = set(), len(index)
     max_pages, depth = s.get("max_pages", 10), s.get("depth", 1)
