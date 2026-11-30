@@ -1,67 +1,62 @@
 {
- "crawled": "2026-11-30T17:26Z",
+ "crawled": "2026-11-30T17:41Z",
  "sources": [
   {
    "id": "gov-today",
    "name": "Office of the Governor (today's governor.ri.gov)",
    "url": "https://governor.ri.gov/constituent-services",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://governor.ri.gov/constituent-services"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 84,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://governor.ri.gov/constituent-services",
+   "ok": true
   },
   {
    "id": "agency-department-of-health",
    "name": "Department of Health",
    "url": "https://health.ri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 15,
+   "passages": 133,
    "errors": [
-    "robots.txt disallows https://health.ri.gov/",
-    "robots.txt disallows https://health.ri.gov/records",
-    "robots.txt disallows https://health.ri.gov/licenses",
-    "robots.txt disallows https://healthri.mylicense.com/",
-    "robots.txt disallows https://health.ri.gov/programs/detail.php?pgm_id=36"
+    "https://healthri.mylicense.com/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://health.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-department-of-human-services-dhs",
    "name": "Department of Human Services (DHS)",
    "url": "https://dhs.ri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 15,
+   "passages": 149,
    "errors": [
-    "robots.txt disallows https://dhs.ri.gov/",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/supplemental-nutrition-assistance-program-snap",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/medicaid-medicare-programs",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/energy-assistance-programs",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/child-care",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/ri-works-program",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/ssi-state-supplemental-payment",
-    "robots.txt disallows https://dhs.ri.gov/resources/family-violence-option-advocacy-program",
-    "robots.txt disallows https://dhs.ri.gov/programs-and-services/long-term-services-and-supports"
+    "https://dhs.ri.gov/resources/family-violence-option-advocacy-program: Not Found"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://dhs.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-department-of-labor-and-training-dlt",
    "name": "Department of Labor and Training (DLT)",
    "url": "https://dlt.ri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 15,
+   "passages": 81,
    "errors": [
-    "robots.txt disallows https://dlt.ri.gov/",
-    "robots.txt disallows https://dltweb.dlt.ri.gov/uipua/",
-    "robots.txt disallows https://dlt.ri.gov/ui/reportfraud/",
-    "robots.txt disallows https://dlt.ri.gov/1099/",
-    "robots.txt disallows https://dlt.ri.gov/tdi/",
-    "robots.txt disallows https://dlt.ri.gov/wc/",
-    "robots.txt disallows https://dlt.ri.gov/forms/"
+    "https://dlt.ri.gov/tdi/: Too Many Requests",
+    "https://dlt.ri.gov/wc/: Too Many Requests",
+    "https://dlt.ri.gov/forms/: Too Many Requests",
+    "https://dlt.ri.gov/about-us: Too Many Requests",
+    "https://dlt.ri.gov/about-us/language-access-assistance: Too Many Requests",
+    "https://dlt.ri.gov/about-us/public-records-requests: Too Many Requests",
+    "https://dlt.ri.gov/career-services: Too Many Requests",
+    "https://dlt.ri.gov/individuals/youth-employment-resources: Too Many Requests"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://dlt.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-ri-commerce-department-of-state-division",
@@ -73,6 +68,7 @@
     "https://www.ri.gov/SOS/businessassistant/wizard/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
     "https://www.ri.gov/SOS/businessassistant/tasks/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.ri.gov/SOS/businessassistant/",
    "ok": true
   },
@@ -80,16 +76,12 @@
    "id": "agency-division-of-motor-vehicles-dmv",
    "name": "Division of Motor Vehicles (DMV)",
    "url": "https://dmv.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://dmv.ri.gov/",
-    "robots.txt disallows https://dmv.ri.gov/make-a-reservation",
-    "robots.txt disallows https://dmv.ri.gov/licenses/",
-    "robots.txt disallows https://dmv.ri.gov/forms/",
-    "robots.txt disallows https://dmv.ri.gov/plates/overview/"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 76,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://dmv.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-ri-housing-and-partners",
@@ -102,6 +94,7 @@
     "https://www.cesri.info/: Not Found",
     "https://www.rihousing.com/hafri/: Not Found"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.rihousing.com/",
    "ok": true
   },
@@ -109,50 +102,45 @@
    "id": "agency-office-of-child-support-services",
    "name": "Office of Child Support Services",
    "url": "https://ocss.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://ocss.ri.gov/",
-    "robots.txt disallows https://ocss.ri.gov/apply-services"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 99,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://ocss.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-office-of-healthy-aging",
    "name": "Office of Healthy Aging",
    "url": "https://oha.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://oha.ri.gov/",
-    "robots.txt disallows https://oha.ri.gov/digiAGE",
-    "robots.txt disallows https://www.unitedwayri.org/get-help/2-1-1/",
-    "robots.txt disallows http://alliancebltc.org/"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 67,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://oha.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-office-of-rehabilitation-services",
    "name": "Office of Rehabilitation Services",
    "url": "https://ors.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://ors.ri.gov/",
-    "robots.txt disallows https://ors.ri.gov/resources/resource-links"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 65,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://ors.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-office-of-veterans-services",
    "name": "Office of Veterans Services",
    "url": "http://www.vets.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows http://www.vets.ri.gov/"
-   ],
-   "ok": false
+   "pages": 15,
+   "passages": 73,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://vets.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-ridot",
@@ -161,6 +149,7 @@
    "pages": 12,
    "passages": 72,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.dot.ri.gov/",
    "ok": true
   },
@@ -168,45 +157,45 @@
    "id": "agency-dem",
    "name": "Department of Environmental Management (DEM)",
    "url": "https://dem.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://dem.ri.gov/"
-   ],
-   "ok": false
+   "pages": 12,
+   "passages": 95,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://dem.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-ride",
    "name": "Department of Education (RIDE)",
    "url": "https://ride.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://ride.ri.gov/"
-   ],
-   "ok": false
+   "pages": 12,
+   "passages": 243,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://ride.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-tax",
    "name": "Division of Taxation",
    "url": "https://tax.ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://tax.ri.gov/"
-   ],
-   "ok": false
+   "pages": 12,
+   "passages": 74,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://tax.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-hsri",
    "name": "HealthSource RI",
    "url": "https://healthsourceri.com/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://healthsourceri.com/"
-   ],
-   "ok": false
+   "pages": 12,
+   "passages": 160,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://healthsourceri.com/",
+   "ok": true
   },
   {
    "id": "agency-elections",
@@ -215,8 +204,9 @@
    "pages": 0,
    "passages": 0,
    "errors": [
-    "robots.txt disallows https://vote.sos.ri.gov/"
+    "https://vote.sos.ri.gov/: Forbidden"
    ],
+   "robots": "no robots.txt (HTTP 404)",
    "ok": false
   },
   {
@@ -226,6 +216,7 @@
    "pages": 40,
    "passages": 104,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.ri.gov/guide/",
    "ok": true
   },
@@ -236,6 +227,7 @@
    "pages": 10,
    "passages": 92,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.unitedwayri.org/get-help/",
    "ok": true
   },
@@ -243,12 +235,12 @@
    "id": "pvd-311",
    "name": "Providence 311",
    "url": "https://www.providenceri.gov/pvd311/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://www.providenceri.gov/pvd311/"
-   ],
-   "ok": false
+   "pages": 10,
+   "passages": 44,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.providenceri.gov/pvd311/",
+   "ok": true
   },
   {
    "id": "town-barrington",
@@ -260,6 +252,7 @@
     "https://www.barrington.ri.gov/twitter: Forbidden",
     "robots.txt disallows https://www.barrington.ri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.barrington.ri.gov/",
    "ok": true
   },
@@ -267,23 +260,28 @@
    "id": "town-bristol",
    "name": "Town of Bristol",
    "url": "https://www.bristolri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 10,
+   "passages": 28,
    "errors": [
-    "robots.txt disallows https://www.bristolri.gov/"
+    "robots.txt disallows https://www.bristolri.gov/Search/Results",
+    "https://www.bristolri.gov/CivicAlerts.aspx?AID=136: Not Found"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.bristolri.gov/",
+   "ok": true
   },
   {
    "id": "town-burrillville",
    "name": "Town of Burrillville",
    "url": "https://www.burrillville.org/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 10,
+   "passages": 11,
    "errors": [
-    "robots.txt disallows https://www.burrillville.org/"
+    "robots.txt disallows https://www.burrillvilleri.gov/Search/Results"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.burrillvilleri.gov/",
+   "ok": true
   },
   {
    "id": "town-central-falls",
@@ -292,20 +290,21 @@
    "pages": 0,
    "passages": 0,
    "errors": [
-    "robots.txt disallows https://www.centralfallsri.us/"
+    "https://www.centralfallsri.us/: Forbidden"
    ],
+   "robots": "robots.txt allows it",
    "ok": false
   },
   {
    "id": "town-charlestown",
    "name": "Town of Charlestown",
-   "url": "https://www.charlestownri.org/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "https://www.charlestownri.org/: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.charlestownri.org'. (_ssl.c:1011)"
-   ],
-   "ok": false
+   "url": "https://charlestownri.gov/",
+   "pages": 10,
+   "passages": 47,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://charlestownri.gov/",
+   "ok": true
   },
   {
    "id": "town-coventry",
@@ -314,6 +313,7 @@
    "pages": 10,
    "passages": 68,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://coventryri.gov/",
    "ok": true
   },
@@ -324,6 +324,7 @@
    "pages": 10,
    "passages": 0,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.cranstonri.gov/",
    "ok": true
   },
@@ -334,6 +335,7 @@
    "pages": 10,
    "passages": 17,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.cumberlandri.gov/",
    "ok": true
   },
@@ -344,6 +346,7 @@
    "pages": 10,
    "passages": 18,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "http://www.eastgreenwichri.gov/",
    "ok": true
   },
@@ -354,6 +357,7 @@
    "pages": 10,
    "passages": 68,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://eastprovidenceri.gov/",
    "ok": true
   },
@@ -364,8 +368,9 @@
    "pages": 0,
    "passages": 0,
    "errors": [
-    "robots.txt disallows https://www.town.exeter.ri.us/"
+    "https://www.town.exeter.ri.us/: Forbidden"
    ],
+   "robots": "robots.txt allows it",
    "ok": false
   },
   {
@@ -377,6 +382,7 @@
    "errors": [
     "robots.txt disallows https://www.townoffosterri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.townoffosterri.gov/",
    "ok": true
   },
@@ -387,6 +393,7 @@
    "pages": 10,
    "passages": 111,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.glocesterri.gov/",
    "ok": true
   },
@@ -394,12 +401,12 @@
    "id": "town-hopkinton",
    "name": "Town of Hopkinton",
    "url": "https://www.hopkintonri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://www.hopkintonri.gov/"
-   ],
-   "ok": false
+   "pages": 10,
+   "passages": 11,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.hopkintonri.gov/",
+   "ok": true
   },
   {
    "id": "town-jamestown",
@@ -408,19 +415,22 @@
    "pages": 10,
    "passages": 40,
    "errors": [],
+   "robots": "no robots.txt (HTTP 404)",
    "final_url": "https://www.jamestownri.gov/",
    "ok": true
   },
   {
    "id": "town-johnston",
    "name": "Town of Johnston",
-   "url": "https://www.johnston-ri.us/",
-   "pages": 0,
-   "passages": 0,
+   "url": "https://townofjohnstonri.com/",
+   "pages": 10,
+   "passages": 29,
    "errors": [
-    "https://www.johnston-ri.us/: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "robots.txt disallows https://www.johnstonri.gov/Search/Results"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.johnstonri.gov/",
+   "ok": true
   },
   {
    "id": "town-lincoln",
@@ -431,6 +441,7 @@
    "errors": [
     "robots.txt disallows https://www.lincolnri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.lincolnri.gov/",
    "ok": true
   },
@@ -441,6 +452,7 @@
    "pages": 10,
    "passages": 43,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://littlecompton.org/",
    "ok": true
   },
@@ -453,6 +465,7 @@
    "errors": [
     "robots.txt disallows https://www.middletownri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.middletownri.gov/",
    "ok": true
   },
@@ -463,19 +476,22 @@
    "pages": 10,
    "passages": 18,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.narragansettri.gov/",
    "ok": true
   },
   {
    "id": "town-new-shoreham",
    "name": "Town of New Shoreham",
-   "url": "https://www.new-shoreham.com/",
-   "pages": 0,
-   "passages": 0,
+   "url": "https://www.newshorehamri.gov/",
+   "pages": 10,
+   "passages": 19,
    "errors": [
-    "https://www.new-shoreham.com/: [Errno 104] Connection reset by peer"
+    "robots.txt disallows https://www.newshorehamri.gov/Search/Results"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.newshorehamri.gov/",
+   "ok": true
   },
   {
    "id": "town-newport",
@@ -484,6 +500,7 @@
    "pages": 10,
    "passages": 1,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.newportri.gov/",
    "ok": true
   },
@@ -494,6 +511,7 @@
    "pages": 10,
    "passages": 53,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.northkingstownri.gov/",
    "ok": true
   },
@@ -504,6 +522,7 @@
    "pages": 10,
    "passages": 56,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://northprovidenceri.gov/",
    "ok": true
   },
@@ -516,6 +535,7 @@
    "errors": [
     "robots.txt disallows https://www.nsmithfieldri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.nsmithfieldri.gov/",
    "ok": true
   },
@@ -523,12 +543,12 @@
    "id": "town-pawtucket",
    "name": "City of Pawtucket",
    "url": "https://pawtucketri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://pawtucketri.gov/"
-   ],
-   "ok": false
+   "pages": 10,
+   "passages": 62,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://pawtucketri.gov/",
+   "ok": true
   },
   {
    "id": "town-portsmouth",
@@ -537,6 +557,7 @@
    "pages": 10,
    "passages": 11,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.portsmouthri.gov/",
    "ok": true
   },
@@ -544,11 +565,13 @@
    "id": "town-providence",
    "name": "City of Providence",
    "url": "https://www.providenceri.gov/",
-   "pages": 10,
-   "passages": 53,
-   "errors": [],
-   "final_url": "https://www.providenceri.gov/",
-   "ok": true
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
+   ],
+   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
+   "ok": false
   },
   {
    "id": "town-richmond",
@@ -559,6 +582,7 @@
    "errors": [
     "robots.txt disallows https://www.richmondri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.richmondri.gov/",
    "ok": true
   },
@@ -566,12 +590,12 @@
    "id": "town-scituate",
    "name": "Town of Scituate",
    "url": "https://www.scituateri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://www.scituateri.gov/"
-   ],
-   "ok": false
+   "pages": 10,
+   "passages": 37,
+   "errors": [],
+   "robots": "no robots.txt (HTTP 404)",
+   "final_url": "https://www.scituateri.gov/",
+   "ok": true
   },
   {
    "id": "town-smithfield",
@@ -580,8 +604,9 @@
    "pages": 0,
    "passages": 0,
    "errors": [
-    "robots.txt disallows https://www.smithfieldri.gov/"
+    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
    ],
+   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
    "ok": false
   },
   {
@@ -593,6 +618,7 @@
    "errors": [
     "robots.txt disallows https://www.southkingstownri.gov/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.southkingstownri.gov/",
    "ok": true
   },
@@ -600,34 +626,38 @@
    "id": "town-tiverton",
    "name": "Town of Tiverton",
    "url": "https://www.tiverton.ri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 10,
+   "passages": 26,
    "errors": [
-    "robots.txt disallows https://www.tiverton.ri.gov/"
+    "robots.txt disallows https://www.tiverton.ri.gov/Search/Results"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.tiverton.ri.gov/",
+   "ok": true
   },
   {
    "id": "town-warren",
    "name": "Town of Warren",
    "url": "https://www.townofwarren-ri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "robots.txt disallows https://www.townofwarren-ri.gov/"
-   ],
-   "ok": false
+   "pages": 10,
+   "passages": 45,
+   "errors": [],
+   "robots": "no robots.txt (HTTP 404)",
+   "final_url": "https://www.townofwarren-ri.gov/",
+   "ok": true
   },
   {
    "id": "town-warwick",
    "name": "City of Warwick",
    "url": "https://www.warwickri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 10,
+   "passages": 11,
    "errors": [
-    "robots.txt disallows https://www.warwickri.gov/"
+    "robots.txt disallows https://www.warwickri.gov/Search/Results"
    ],
-   "ok": false
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.warwickri.gov/",
+   "ok": true
   },
   {
    "id": "town-west-greenwich",
@@ -638,6 +668,7 @@
    "errors": [
     "robots.txt disallows https://www.wgtownri.org/Search/Results"
    ],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.wgtownri.org/",
    "ok": true
   },
@@ -648,6 +679,7 @@
    "pages": 10,
    "passages": 29,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://westwarwickri.gov/",
    "ok": true
   },
@@ -658,6 +690,7 @@
    "pages": 10,
    "passages": 23,
    "errors": [],
+   "robots": "robots.txt allows it",
    "final_url": "https://www.westerlyri.gov/",
    "ok": true
   },
@@ -668,8 +701,9 @@
    "pages": 0,
    "passages": 0,
    "errors": [
-    "robots.txt disallows https://www.woonsocketri.org/"
+    "https://www.woonsocketri.org/: Forbidden"
    ],
+   "robots": "robots.txt allows it",
    "ok": false
   }
  ]
