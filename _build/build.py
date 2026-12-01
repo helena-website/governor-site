@@ -48,6 +48,8 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     home_cur = ' aria-current="page"' if path == "" else ""
     body = breadcrumbs(body.replace("{pre}", pre).replace("{home}", home), title, home)
     script = f'\n<script src="{pre}assets/forms.js" defer></script>' if forms else ""
+    if "data-fillout-id" in body:
+        script += '\n<script src="https://server.fillout.com/embed/v1/" defer></script>'
     html = f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -218,7 +220,16 @@ def field(fid, label, kind="text", req=False, hint="", options=None, auto="", fu
     return f'<div class="{cls}"><label for="{fid}">{label}{star}</label>{hint_html}{ctl}</div>'
 
 
-def form(fid, title, routes_to, fields, submit="Submit", intro=""):
+def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None, dest=""):
+    if fillout:
+        # Live test form: a Zite (Fillout) embed that writes to a test Notion database.
+        return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
+  <h2 id="{fid}-h">{title}</h2>
+  {f'<p class="lead-sm">{intro}</p>' if intro else ''}
+  <p class="proto-note"><strong>Test environment:</strong> this form is live. Submissions go to a test Notion database ({dest}), not to the Governor's office. Please use made-up details.</p>
+  <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <p class="hint">Form not loading? <a href="https://forms.fillout.com/t/{fillout}">Open it in a new page</a>.</p>
+</section>"""
     body = "\n".join(fields)
     return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
   <h2 id="{fid}-h">{title}</h2>
@@ -442,7 +453,8 @@ def build():
                        field("message", "What's going on?", "textarea", req=True, full=True,
                              hint="Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number."),
                    ], submit="Send to the Governor's office",
-                   intro="Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.")
+                   intro="Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.",
+                   fillout="x6gg5xL18gus", dest="Constituent Requests")
     page("how-can-we-help/", "How Can We Help You", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow">Constituent services</p><h1>How can we help you?</h1>
 <p class="lead">Our Constituent Services Office is here to serve all Rhode Islanders. Choose what you need below.</p></div></section>

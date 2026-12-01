@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/forms.js" defer></script>
+<script src="https://server.fillout.com/embed/v1/" defer></script>
 <script src="../assets/translate.js" defer></script>
 </head>
 <body>
@@ -75,27 +76,9 @@
   <section class="form-wrap" aria-labelledby="problem-form-h">
   <h2 id="problem-form-h">Tell us about your problem</h2>
   <p class="lead-sm">Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.</p>
-  <p class="proto-note"><strong>Prototype:</strong> this form doesn't send anything. In production it routes to the Governor's Constituent Services Office (today this form feeds the office's IQ case system).</p>
-  <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
-  <form class="mock-form" id="problem-form" novalidate data-routes="the Governor&#x27;s Constituent Services Office (today this form feeds the office&#x27;s IQ case system)">
-    <div class="err-summary" role="alert" tabindex="-1" hidden></div>
-    <div class="fields">
-<div class="field"><label for="fname">First name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="fname" name="fname" autocomplete="given-name" required></div>
-<div class="field"><label for="lname">Last name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="lname" name="lname" autocomplete="family-name" required></div>
-<div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
-<div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-<div class="field"><label for="town">City or town <span class="opt">(optional)</span></label><input type="text" id="town" name="town" autocomplete="address-level2"></div>
-<fieldset class="field group"><legend>How should we reach you? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></legend><div class="choices"><label class="choice" for="method-0"><input type="radio" id="method-0" name="method" value="Email" required> Email</label><label class="choice" for="method-1"><input type="radio" id="method-1" name="method" value="Phone" required> Phone</label></div></fieldset>
-<div class="field"><label for="topic">What is it about? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><select id="topic" name="topic" required><option value="">Choose one</option><option>Food / health coverage / family support (DHS and SNAP)</option><option>Unemployment or work (DLT)</option><option>Starting or running a business</option><option>Driving or vehicles (DMV)</option><option>Housing</option><option>Health (DOH)</option><option>Child support</option><option>Veterans</option><option>Older Rhode Islanders</option><option>Citation or proclamation request</option><option>Something else</option></select></div>
-<div class="field full"><label for="message">What's going on? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="message-hint">Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number.</p><textarea id="message" name="message" rows="6" required aria-describedby="message-hint"></textarea></div>
-    </div>
-    <button class="btn btn-primary" type="submit">Send to the Governor's office</button>
-  </form>
-  <div class="confirm" id="problem-form-done" tabindex="-1" hidden>
-    <h3>Thank you. We got it.</h3>
-    <p>We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
-    <p class="proto-note">Prototype: nothing was sent. In production this goes to the Governor's Constituent Services Office (today this form feeds the office's IQ case system).</p>
-  </div>
+  <p class="proto-note"><strong>Test environment:</strong> this form is live. Submissions go to a test Notion database (Constituent Requests), not to the Governor's office. Please use made-up details.</p>
+  <div class="fillout-embed" data-fillout-id="x6gg5xL18gus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <p class="hint">Form not loading? <a href="https://forms.fillout.com/t/x6gg5xL18gus">Open it in a new page</a>.</p>
 </section>
 </div></section>
 
