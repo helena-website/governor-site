@@ -589,7 +589,8 @@ def build():
                       field("why", "Why do you want to serve?", "textarea", full=True, hint="Relevant experience and community ties."),
                       field("resume", "Resume or CV", "file", req=True, full=True, accept=".pdf,.doc,.docx", hint="PDF or Word."),
                       updates_optin("boards"),
-                  ], submit="Apply")
+                  ], submit="Apply",
+                  fillout="2fQS7Kjtasus", dest="Boards")
     page("get-involved/boards-and-commissions/", "Join a board or commission", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Join a board or commission</h1>
 <p class="lead">Rhode Island's boards and commissions shape decisions in every community. Tell us where you'd like to serve.</p></div></section>
