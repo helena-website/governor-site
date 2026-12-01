@@ -503,7 +503,8 @@ def build():
                    field("cemail", "Contact email", "email", req=True, full=True, auto="email"),
                    field("attach", "Attachments", "file", full=True, multiple=True, hint="Invitation, agenda or program, if you have them."),
                    updates_optin("invite"),
-                   ], submit="Send the invitation")
+                   ], submit="Send the invitation",
+                  fillout="uzzqLFEAoAus", dest="Event Requests")
     page("how-can-we-help/invite-the-governor/", "Invite the Governor", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}how-can-we-help/">How can we help you</a></p><h1>Invite the Governor</h1>
 <p class="lead">Ask Governor Foulkes to attend or speak at your event. Please send requests 4 to 6 weeks ahead, one request per event.</p></div></section>
