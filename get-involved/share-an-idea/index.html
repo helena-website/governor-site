@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/forms.js" defer></script>
+<script src="https://server.fillout.com/embed/v1/" defer></script>
 <script src="../../assets/translate.js" defer></script>
 </head>
 <body>
@@ -59,27 +60,9 @@
 <section class="band"><div class="wrap narrow"><section class="form-wrap" aria-labelledby="idea-form-h">
   <h2 id="idea-form-h">Share your idea</h2>
   
-  <p class="proto-note"><strong>Prototype:</strong> this form doesn't send anything. In production it routes to the Governor's policy team (today the transition's Ideas database in Notion).</p>
-  <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
-  <form class="mock-form" id="idea-form" novalidate data-routes="the Governor&#x27;s policy team (today the transition&#x27;s Ideas database in Notion)">
-    <div class="err-summary" role="alert" tabindex="-1" hidden></div>
-    <div class="fields">
-<div class="field"><label for="name">Name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
-<div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
-<div class="field"><label for="org">Organization or business <span class="opt">(optional)</span></label><p class="hint" id="org-hint">Leave blank if you're writing as an individual.</p><input type="text" id="org" name="org" autocomplete="organization" aria-describedby="org-hint"></div>
-<div class="field"><label for="town">City or town <span class="opt">(optional)</span></label><input type="text" id="town" name="town" autocomplete="address-level2"></div>
-<div class="field full"><label for="topic">Topic <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><select id="topic" name="topic" required><option value="">Choose one</option><option>Health &amp; Human Services</option><option>Education &amp; Workforce</option><option>Economy</option><option>Housing</option><option>Public Safety &amp; Justice</option><option>Environment &amp; Energy</option><option>Infrastructure / Transportation</option><option>Government Operations / Budget &amp; Technology</option><option>Other</option></select></div>
-<div class="field full"><label for="idea">Your idea <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="idea-hint">What's the problem, and what would you do about it? Specifics help.</p><textarea id="idea" name="idea" rows="6" required aria-describedby="idea-hint"></textarea></div>
-<div class="field full"><label for="attach">Attachment <span class="opt">(optional)</span></label><p class="hint" id="attach-hint">PDF, Word or image, up to 10 MB.</p><input type="file" id="attach" name="attach" aria-describedby="attach-hint"></div>
-<div class="field full optin"><label class="choice" for="idea-updates"><input type="checkbox" id="idea-updates" name="updates" value="yes"> Send me updates from Governor Foulkes</label></div>
-    </div>
-    <button class="btn btn-primary" type="submit">Share my idea</button>
-  </form>
-  <div class="confirm" id="idea-form-done" tabindex="-1" hidden>
-    <h3>Thank you. We got it.</h3>
-    <p>We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
-    <p class="proto-note">Prototype: nothing was sent. In production this goes to the Governor's policy team (today the transition's Ideas database in Notion).</p>
-  </div>
+  <p class="proto-note"><strong>Test environment:</strong> this form is live. Submissions go to a test Notion database (Ideas), not to the Governor's office. Please use made-up details.</p>
+  <div class="fillout-embed" data-fillout-id="x436s91EDzus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <p class="hint">Form not loading? <a href="https://forms.fillout.com/t/x436s91EDzus">Open it in a new page</a>.</p>
 </section></div></section>
 
 </main>

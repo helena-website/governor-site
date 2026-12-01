@@ -554,7 +554,8 @@ def build():
                  field("idea", "Your idea", "textarea", req=True, full=True, hint="What's the problem, and what would you do about it? Specifics help."),
                  field("attach", "Attachment", "file", full=True, hint="PDF, Word or image, up to 10 MB."),
                  updates_optin("idea"),
-                 ], submit="Share my idea")
+                 ], submit="Share my idea",
+                 fillout="x436s91EDzus", dest="Ideas")
     page("get-involved/share-an-idea/", "Share an idea", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Share an idea</h1>
 <p class="lead">What could the state fix quickly? Tell us the problem and your idea to help Rhode Island work better for everyone.</p></div></section>
