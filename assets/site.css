@@ -49,7 +49,6 @@ p{margin:0 0 1em}
 
 /* ---------- header: Quahog agency header ---------- */
 .top{position:relative;z-index:20}
-.gov-strip{background:#1F2742;color:var(--milk);font-size:.8rem;padding:6px 0;letter-spacing:.01em}
 .masthead{background:var(--navy);color:var(--white)}
 .mast-row{display:flex;align-items:center;gap:12px;min-height:84px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;min-width:0;margin-right:auto}
@@ -286,3 +285,5 @@ input[type=file]{font:inherit;font-size:1rem;max-width:100%}
 .letter .signature{font-family:"Allura","Brush Script MT",cursive;font-size:3.2rem;line-height:1;color:var(--navy);margin:24px 0 4px}
 .letter .sig-name{font-weight:600}
 .letter > .ph{white-space:normal;display:inline-block}
+.foot-embed{border-radius:var(--radius);overflow:hidden}
+.foot-sub .sub-fallback{font-size:.85rem;margin:8px 0 0}

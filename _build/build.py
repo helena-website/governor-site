@@ -48,8 +48,8 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     home_cur = ' aria-current="page"' if path == "" else ""
     body = breadcrumbs(body.replace("{pre}", pre).replace("{home}", home), title, home)
     script = f'\n<script src="{pre}assets/forms.js" defer></script>' if forms else ""
-    if "data-fillout-id" in body:
-        script += '\n<script src="https://server.fillout.com/embed/v1/" defer></script>'
+    # Every page has the footer "Get updates" Zite embed, so always load the Fillout script.
+    script += '\n<script src="https://server.fillout.com/embed/v1/" defer></script>'
     html = f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -74,7 +74,6 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
 </section>
 
 <header class="top">
-  <div class="gov-strip"><div class="wrap">Official State of Rhode Island website</div></div>
   <div class="masthead">
     <div class="wrap mast-row">
       <a class="brand" href="{home}">
@@ -146,19 +145,9 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     </div>
     <div class="foot-sub">
       <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
-      <form class="sub-form" id="sub-form" novalidate aria-labelledby="sub-h">
-        <p>News and ways to get involved.</p>
-        <label for="sub-name">Your name</label>
-        <input type="text" id="sub-name" name="name" autocomplete="name" required>
-        <label for="sub-email">Email</label>
-        <input type="email" id="sub-email" name="email" autocomplete="email" required>
-        <p class="sub-err" id="sub-err" role="alert" hidden></p>
-        <button class="btn btn-ghost" type="submit">Sign me up</button>
-      </form>
-      <div class="sub-done" id="sub-done" tabindex="-1" hidden>
-        <p class="sub-thanks">Thanks, <span class="sub-name"></span>. You're on the list.</p>
-        <p class="sub-note">Prototype: nothing was sent. In production this adds you to the Governor's email list.</p>
-      </div>
+      <p>News and ways to get involved.</p>
+      <div class="fillout-embed foot-embed" data-fillout-id="eKR97iGRbYus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:320px"></div>
+      <p class="sub-fallback">Form not loading? <a href="https://forms.fillout.com/t/eKR97iGRbYus">Sign up on a new page</a>.</p>
     </div>
   </div>
   <div class="wrap foot-legal">
