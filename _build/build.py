@@ -147,7 +147,6 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
       <h2 class="foot-sub-h" id="sub-h">Get updates from Governor Foulkes</h2>
       <p>News and ways to get involved.</p>
       <div class="fillout-embed foot-embed" data-fillout-id="eKR97iGRbYus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:320px"></div>
-      <p class="sub-fallback">Form not loading? <a href="https://forms.fillout.com/t/eKR97iGRbYus">Sign up on a new page</a>.</p>
     </div>
   </div>
   <div class="wrap foot-legal">
@@ -215,9 +214,7 @@ def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None,
         return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
   <h2 id="{fid}-h">{title}</h2>
   {f'<p class="lead-sm">{intro}</p>' if intro else ''}
-  <p class="proto-note"><strong>Test environment:</strong> this form is live. Submissions go to a test Notion database ({dest}), not to the Governor's office. Please use made-up details.</p>
   <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
-  <p class="hint">Form not loading? <a href="https://forms.fillout.com/t/{fillout}">Open it in a new page</a>.</p>
 </section>"""
     body = "\n".join(fields)
     return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
@@ -566,7 +563,7 @@ def build():
 <p class="lead">Help make state government work for every Rhode Islander.</p></div></section>
 <section class="band"><div class="wrap narrow">
   <h2>Open positions</h2>
-  <p><span class="ph">Open positions list TBD</span> Current state job postings are on <a href="https://www.employri.org/">EmployRI</a>.</p>
+  <p>Current state job postings are on <a href="https://www.employri.org/">EmployRI</a>.</p>
   {team}
 </div></section>
 """, desc="Work in the Office of Governor Helena Foulkes.", forms=True)
