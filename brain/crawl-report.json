@@ -1,5 +1,5 @@
 {
- "crawled": "2026-11-30T17:41Z",
+ "crawled": "2026-12-01T21:46Z",
  "sources": [
   {
    "id": "gov-today",
@@ -17,7 +17,7 @@
    "name": "Department of Health",
    "url": "https://health.ri.gov/",
    "pages": 15,
-   "passages": 133,
+   "passages": 156,
    "errors": [
     "https://healthri.mylicense.com/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
    ],
@@ -43,16 +43,27 @@
    "name": "Department of Labor and Training (DLT)",
    "url": "https://dlt.ri.gov/",
    "pages": 15,
-   "passages": 81,
+   "passages": 88,
    "errors": [
-    "https://dlt.ri.gov/tdi/: Too Many Requests",
-    "https://dlt.ri.gov/wc/: Too Many Requests",
     "https://dlt.ri.gov/forms/: Too Many Requests",
     "https://dlt.ri.gov/about-us: Too Many Requests",
-    "https://dlt.ri.gov/about-us/language-access-assistance: Too Many Requests",
+    "https://dlt.ri.gov/about-us/contact-us: Too Many Requests",
+    "https://dlt.ri.gov/about-us/boards-and-partners: Too Many Requests",
     "https://dlt.ri.gov/about-us/public-records-requests: Too Many Requests",
+    "https://dlt.ri.gov/about-us/program-compliance-technical-assistance: Too Many Requests",
+    "https://dlt.ri.gov/about-us/proposed-regulations: Too Many Requests",
+    "https://dlt.ri.gov/wds/program-funding: Too Many Requests",
+    "https://dlt.ri.gov/about-us/annual-reports: Too Many Requests",
+    "https://dlt.ri.gov/individuals: Too Many Requests",
+    "https://dlt.ri.gov/individuals/jobseeker-resources-2026: Too Many Requests",
     "https://dlt.ri.gov/career-services: Too Many Requests",
-    "https://dlt.ri.gov/individuals/youth-employment-resources: Too Many Requests"
+    "https://dlt.ri.gov/individuals/youth-employment-resources: Too Many Requests",
+    "https://dlt.ri.gov/individuals/become-apprentice: Too Many Requests",
+    "https://dlt.ri.gov/individuals/unemployment-insurance: Too Many Requests",
+    "https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance: Too Many Requests",
+    "https://dlt.ri.gov/employers: Too Many Requests",
+    "https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance/employers: Too Many Requests",
+    "https://dlt.ri.gov/employers/rhode-island-tax-credits: Too Many Requests"
    ],
    "robots": "robots.txt allows it",
    "final_url": "https://dlt.ri.gov/",
@@ -126,7 +137,9 @@
    "url": "https://ors.ri.gov/",
    "pages": 15,
    "passages": 65,
-   "errors": [],
+   "errors": [
+    "https://ors.ri.gov/pubs: Too Many Requests"
+   ],
    "robots": "robots.txt allows it",
    "final_url": "https://ors.ri.gov/",
    "ok": true
@@ -135,12 +148,13 @@
    "id": "agency-office-of-veterans-services",
    "name": "Office of Veterans Services",
    "url": "http://www.vets.ri.gov/",
-   "pages": 15,
-   "passages": 73,
-   "errors": [],
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "http://www.vets.ri.gov/: Too Many Requests"
+   ],
    "robots": "robots.txt allows it",
-   "final_url": "https://vets.ri.gov/",
-   "ok": true
+   "ok": false
   },
   {
    "id": "agency-ridot",
@@ -169,8 +183,14 @@
    "name": "Department of Education (RIDE)",
    "url": "https://ride.ri.gov/",
    "pages": 12,
-   "passages": 243,
-   "errors": [],
+   "passages": 169,
+   "errors": [
+    "https://ride.ri.gov/students-families/special-education: Too Many Requests",
+    "https://ride.ri.gov/students-families/multilingual-learners-mlls-english-learners-els: Too Many Requests",
+    "https://ride.ri.gov/students-families/additional-resources: Too Many Requests",
+    "https://ride.ri.gov/students-families/attendance-matters-ri: Too Many Requests",
+    "https://ride.ri.gov/teachers-administrators: Too Many Requests"
+   ],
    "robots": "robots.txt allows it",
    "final_url": "https://ride.ri.gov/",
    "ok": true
@@ -180,8 +200,18 @@
    "name": "Division of Taxation",
    "url": "https://tax.ri.gov/",
    "pages": 12,
-   "passages": 74,
-   "errors": [],
+   "passages": 94,
+   "errors": [
+    "https://tax.ri.gov/online-services: Too Many Requests",
+    "https://tax.ri.gov/online-services/make-payment-online: Too Many Requests",
+    "https://tax.ri.gov/online-services/register-your-business-online: Too Many Requests",
+    "https://tax.ri.gov/online-services/wheres-my-refund: Too Many Requests",
+    "https://tax.ri.gov/resources/businesses: Too Many Requests",
+    "https://tax.ri.gov/tax-sections/audit: Too Many Requests",
+    "https://tax.ri.gov/tax-sections/corporate-tax: Too Many Requests",
+    "https://tax.ri.gov/tax-sections/credits: Too Many Requests",
+    "https://tax.ri.gov/tax-sections/estate-tax: Too Many Requests"
+   ],
    "robots": "robots.txt allows it",
    "final_url": "https://tax.ri.gov/",
    "ok": true
@@ -235,19 +265,20 @@
    "id": "pvd-311",
    "name": "Providence 311",
    "url": "https://www.providenceri.gov/pvd311/",
-   "pages": 10,
-   "passages": 44,
-   "errors": [],
-   "robots": "robots.txt allows it",
-   "final_url": "https://www.providenceri.gov/pvd311/",
-   "ok": true
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
+   ],
+   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
+   "ok": false
   },
   {
    "id": "town-barrington",
    "name": "Town of Barrington",
    "url": "https://www.barrington.ri.gov/",
    "pages": 10,
-   "passages": 14,
+   "passages": 15,
    "errors": [
     "https://www.barrington.ri.gov/twitter: Forbidden",
     "robots.txt disallows https://www.barrington.ri.gov/Search/Results"
@@ -261,7 +292,7 @@
    "name": "Town of Bristol",
    "url": "https://www.bristolri.gov/",
    "pages": 10,
-   "passages": 28,
+   "passages": 27,
    "errors": [
     "robots.txt disallows https://www.bristolri.gov/Search/Results",
     "https://www.bristolri.gov/CivicAlerts.aspx?AID=136: Not Found"
@@ -311,7 +342,7 @@
    "name": "Town of Coventry",
    "url": "https://www.coventryri.gov/",
    "pages": 10,
-   "passages": 68,
+   "passages": 66,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://coventryri.gov/",
@@ -378,7 +409,7 @@
    "name": "Town of Foster",
    "url": "https://www.townoffoster.com/",
    "pages": 10,
-   "passages": 39,
+   "passages": 40,
    "errors": [
     "robots.txt disallows https://www.townoffosterri.gov/Search/Results"
    ],
@@ -544,7 +575,7 @@
    "name": "City of Pawtucket",
    "url": "https://pawtucketri.gov/",
    "pages": 10,
-   "passages": 62,
+   "passages": 61,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://pawtucketri.gov/",
@@ -565,13 +596,12 @@
    "id": "town-providence",
    "name": "City of Providence",
    "url": "https://www.providenceri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
-   ],
-   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
-   "ok": false
+   "pages": 10,
+   "passages": 52,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.providenceri.gov/",
+   "ok": true
   },
   {
    "id": "town-richmond",
@@ -614,7 +644,7 @@
    "name": "Town of South Kingstown",
    "url": "https://www.southkingstownri.gov/",
    "pages": 10,
-   "passages": 17,
+   "passages": 54,
    "errors": [
     "robots.txt disallows https://www.southkingstownri.gov/Search/Results"
    ],
@@ -677,7 +707,7 @@
    "name": "Town of West Warwick",
    "url": "https://www.westwarwickri.org/",
    "pages": 10,
-   "passages": 29,
+   "passages": 25,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://westwarwickri.gov/",
@@ -688,7 +718,7 @@
    "name": "Town of Westerly",
    "url": "https://www.westerlyri.gov/",
    "pages": 10,
-   "passages": 23,
+   "passages": 30,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.westerlyri.gov/",
