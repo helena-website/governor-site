@@ -570,7 +570,8 @@ def build():
                     field("resume", "Resume or CV", "file", req=True, full=True, accept=".pdf,.doc,.docx", hint="PDF or Word."),
                     field("note", "Anything else we should know?", "textarea", full=True),
                     updates_optin("team"),
-                ], submit="Send")
+                ], submit="Send",
+                fillout="mt7vka5a7bus", dest="People")
     page("get-involved/join-the-team/", "Be part of the team", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Be part of the team</h1>
 <p class="lead">Help make state government work for every Rhode Islander.</p></div></section>

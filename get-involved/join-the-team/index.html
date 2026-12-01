@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script src="../../assets/forms.js" defer></script>
+<script src="https://server.fillout.com/embed/v1/" defer></script>
 <script src="../../assets/translate.js" defer></script>
 </head>
 <body>
@@ -62,29 +63,9 @@
   <section class="form-wrap" aria-labelledby="team-form-h">
   <h2 id="team-form-h">Tell us about yourself</h2>
   
-  <p class="proto-note"><strong>Prototype:</strong> this form doesn't send anything. In production it routes to the Governor's Office HR inbox (hr@, address TBD).</p>
-  <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
-  <form class="mock-form" id="team-form" novalidate data-routes="the Governor&#x27;s Office HR inbox (hr@, address TBD)">
-    <div class="err-summary" role="alert" tabindex="-1" hidden></div>
-    <div class="fields">
-<div class="field"><label for="fname">First name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="fname" name="fname" autocomplete="given-name" required></div>
-<div class="field"><label for="lname">Last name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="lname" name="lname" autocomplete="family-name" required></div>
-<div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
-<div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-<div class="field"><label for="town">City or town <span class="opt">(optional)</span></label><input type="text" id="town" name="town" autocomplete="address-level2"></div>
-<fieldset class="field full group"><legend>I'm interested in <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></legend><div class="choices"><label class="choice" for="interest-0"><input type="radio" id="interest-0" name="interest" value="A specific open position" required> A specific open position</label><label class="choice" for="interest-1"><input type="radio" id="interest-1" name="interest" value="Working in the Governor&#x27;s Office generally" required> Working in the Governor&#x27;s Office generally</label><label class="choice" for="interest-2"><input type="radio" id="interest-2" name="interest" value="A role in a state agency" required> A role in a state agency</label><label class="choice" for="interest-3"><input type="radio" id="interest-3" name="interest" value="A general HR question" required> A general HR question</label></div></fieldset>
-<div class="field full"><label for="position">Position title <span class="opt">(optional)</span></label><p class="hint" id="position-hint">If you're applying for a specific opening.</p><input type="text" id="position" name="position" aria-describedby="position-hint"></div>
-<div class="field full"><label for="resume">Resume or CV <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="resume-hint">PDF or Word.</p><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required aria-describedby="resume-hint"></div>
-<div class="field full"><label for="note">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="note" name="note" rows="6"></textarea></div>
-<div class="field full optin"><label class="choice" for="team-updates"><input type="checkbox" id="team-updates" name="updates" value="yes"> Send me updates from Governor Foulkes</label></div>
-    </div>
-    <button class="btn btn-primary" type="submit">Send</button>
-  </form>
-  <div class="confirm" id="team-form-done" tabindex="-1" hidden>
-    <h3>Thank you. We got it.</h3>
-    <p>We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
-    <p class="proto-note">Prototype: nothing was sent. In production this goes to the Governor's Office HR inbox (hr@, address TBD).</p>
-  </div>
+  <p class="proto-note"><strong>Test environment:</strong> this form is live. Submissions go to a test Notion database (People), not to the Governor's office. Please use made-up details.</p>
+  <div class="fillout-embed" data-fillout-id="mt7vka5a7bus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <p class="hint">Form not loading? <a href="https://forms.fillout.com/t/mt7vka5a7bus">Open it in a new page</a>.</p>
 </section>
 </div></section>
 
