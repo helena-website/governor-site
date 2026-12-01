@@ -127,8 +127,10 @@
     out.results = res;
     // Confidence: a strong top score that matched most of the question's words.
     if (res.length) {
-      var top = res[0].passage, hit = qt.filter(function (w) { return top._tf[w]; }).length;
-      out.confident = res[0].score >= 4 && hit >= Math.max(1, Math.ceil(qt.length * 0.5));
+      // A town's name counts as matched when the top result is that town.
+      var tt = town && res[0].source.id === town.id ? tokens(town.town) : [];
+      var top = res[0].passage, hit = qt.filter(function (w) { return top._tf[w] || tt.indexOf(w) >= 0; }).length;
+      out.confident = res[0].score >= 4 && hit >= Math.max(1, Math.ceil(qt.length * 0.6));
     }
     out.route = res.length ? res[0].source : null;
     return out;

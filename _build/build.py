@@ -579,7 +579,7 @@ def build():
 
     # ---- Concierge prototype pages (Ask, Brain, Desk) ----
     from lab import build_lab
-    build_lab(page)
+    build_lab(page, proto_links)
 
 if __name__ == "__main__":
     build()
