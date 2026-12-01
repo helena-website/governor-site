@@ -339,7 +339,7 @@ AGENCY_LINKS = [
 
 TOPICS = ["Health & Human Services", "Education & Workforce", "Economy", "Housing", "Public Safety & Justice",
           "Environment & Energy", "Infrastructure / Transportation", "Government Operations / Budget & Technology", "Other"]
-PROBLEM_TOPICS = ["Food, health coverage or family support (DHS / SNAP)", "Unemployment or work (DLT)", "Starting or running a business", "Driving or vehicles (DMV)",
+PROBLEM_TOPICS = ["Food / health coverage / family support (DHS and SNAP)", "Unemployment or work (DLT)", "Starting or running a business", "Driving or vehicles (DMV)",
                   "Housing", "Health (DOH)", "Child support", "Veterans", "Older Rhode Islanders", "Citation or proclamation request", "Something else"]
 
 NEWS = [
