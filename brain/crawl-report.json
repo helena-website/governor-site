@@ -1,5 +1,5 @@
 {
- "crawled": "2026-11-30T17:41Z",
+ "crawled": "2026-12-01T21:34Z",
  "sources": [
   {
    "id": "gov-today",
@@ -17,7 +17,7 @@
    "name": "Department of Health",
    "url": "https://health.ri.gov/",
    "pages": 15,
-   "passages": 133,
+   "passages": 156,
    "errors": [
     "https://healthri.mylicense.com/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
    ],
@@ -43,16 +43,19 @@
    "name": "Department of Labor and Training (DLT)",
    "url": "https://dlt.ri.gov/",
    "pages": 15,
-   "passages": 81,
+   "passages": 134,
    "errors": [
-    "https://dlt.ri.gov/tdi/: Too Many Requests",
-    "https://dlt.ri.gov/wc/: Too Many Requests",
-    "https://dlt.ri.gov/forms/: Too Many Requests",
-    "https://dlt.ri.gov/about-us: Too Many Requests",
-    "https://dlt.ri.gov/about-us/language-access-assistance: Too Many Requests",
-    "https://dlt.ri.gov/about-us/public-records-requests: Too Many Requests",
+    "https://dlt.ri.gov/about-us/program-compliance-technical-assistance: Too Many Requests",
+    "https://dlt.ri.gov/about-us/laws-rules-and-regulations: Too Many Requests",
+    "https://dlt.ri.gov/about-us/proposed-regulations: Too Many Requests",
+    "https://dlt.ri.gov/wds/program-funding: Too Many Requests",
+    "https://dlt.ri.gov/about-us/annual-reports: Too Many Requests",
+    "https://dlt.ri.gov/individuals/jobseeker-resources-2026: Too Many Requests",
     "https://dlt.ri.gov/career-services: Too Many Requests",
-    "https://dlt.ri.gov/individuals/youth-employment-resources: Too Many Requests"
+    "https://dlt.ri.gov/individuals/jobseeker-resources/resources-veterans: Too Many Requests",
+    "https://dlt.ri.gov/individuals/youth-employment-resources: Too Many Requests",
+    "https://dlt.ri.gov/individuals/unemployment-insurance: Too Many Requests",
+    "https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance: Too Many Requests"
    ],
    "robots": "robots.txt allows it",
    "final_url": "https://dlt.ri.gov/",
@@ -62,9 +65,10 @@
    "id": "agency-ri-commerce-department-of-state-division",
    "name": "RI Commerce, Department of State, Division of Taxation",
    "url": "https://www.ri.gov/SOS/businessassistant/",
-   "pages": 12,
-   "passages": 44,
+   "pages": 11,
+   "passages": 42,
    "errors": [
+    "https://tax.ri.gov/online-services/register-your-business-online: Too Many Requests",
     "https://www.ri.gov/SOS/businessassistant/wizard/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
     "https://www.ri.gov/SOS/businessassistant/tasks/: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
    ],
@@ -169,7 +173,7 @@
    "name": "Department of Education (RIDE)",
    "url": "https://ride.ri.gov/",
    "pages": 12,
-   "passages": 243,
+   "passages": 242,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://ride.ri.gov/",
@@ -180,7 +184,7 @@
    "name": "Division of Taxation",
    "url": "https://tax.ri.gov/",
    "pages": 12,
-   "passages": 74,
+   "passages": 75,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://tax.ri.gov/",
@@ -247,7 +251,7 @@
    "name": "Town of Barrington",
    "url": "https://www.barrington.ri.gov/",
    "pages": 10,
-   "passages": 14,
+   "passages": 15,
    "errors": [
     "https://www.barrington.ri.gov/twitter: Forbidden",
     "robots.txt disallows https://www.barrington.ri.gov/Search/Results"
@@ -261,7 +265,7 @@
    "name": "Town of Bristol",
    "url": "https://www.bristolri.gov/",
    "pages": 10,
-   "passages": 28,
+   "passages": 27,
    "errors": [
     "robots.txt disallows https://www.bristolri.gov/Search/Results",
     "https://www.bristolri.gov/CivicAlerts.aspx?AID=136: Not Found"
@@ -311,7 +315,7 @@
    "name": "Town of Coventry",
    "url": "https://www.coventryri.gov/",
    "pages": 10,
-   "passages": 68,
+   "passages": 66,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://coventryri.gov/",
@@ -378,7 +382,7 @@
    "name": "Town of Foster",
    "url": "https://www.townoffoster.com/",
    "pages": 10,
-   "passages": 39,
+   "passages": 40,
    "errors": [
     "robots.txt disallows https://www.townoffosterri.gov/Search/Results"
    ],
@@ -484,14 +488,13 @@
    "id": "town-new-shoreham",
    "name": "Town of New Shoreham",
    "url": "https://www.newshorehamri.gov/",
-   "pages": 10,
-   "passages": 19,
+   "pages": 0,
+   "passages": 0,
    "errors": [
-    "robots.txt disallows https://www.newshorehamri.gov/Search/Results"
+    "https://www.newshorehamri.gov/: The read operation timed out"
    ],
    "robots": "robots.txt allows it",
-   "final_url": "https://www.newshorehamri.gov/",
-   "ok": true
+   "ok": false
   },
   {
    "id": "town-newport",
@@ -544,7 +547,7 @@
    "name": "City of Pawtucket",
    "url": "https://pawtucketri.gov/",
    "pages": 10,
-   "passages": 62,
+   "passages": 61,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://pawtucketri.gov/",
@@ -554,12 +557,13 @@
    "id": "town-portsmouth",
    "name": "Town of Portsmouth",
    "url": "https://www.portsmouthri.gov/",
-   "pages": 10,
-   "passages": 11,
-   "errors": [],
+   "pages": 0,
+   "passages": 0,
+   "errors": [
+    "https://www.portsmouthri.gov/: The read operation timed out"
+   ],
    "robots": "robots.txt allows it",
-   "final_url": "https://www.portsmouthri.gov/",
-   "ok": true
+   "ok": false
   },
   {
    "id": "town-providence",
@@ -578,7 +582,7 @@
    "name": "Town of Richmond",
    "url": "https://www.richmondri.gov/",
    "pages": 10,
-   "passages": 14,
+   "passages": 15,
    "errors": [
     "robots.txt disallows https://www.richmondri.gov/Search/Results"
    ],
@@ -614,7 +618,7 @@
    "name": "Town of South Kingstown",
    "url": "https://www.southkingstownri.gov/",
    "pages": 10,
-   "passages": 17,
+   "passages": 54,
    "errors": [
     "robots.txt disallows https://www.southkingstownri.gov/Search/Results"
    ],
@@ -677,7 +681,7 @@
    "name": "Town of West Warwick",
    "url": "https://www.westwarwickri.org/",
    "pages": 10,
-   "passages": 29,
+   "passages": 25,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://westwarwickri.gov/",
@@ -688,7 +692,7 @@
    "name": "Town of Westerly",
    "url": "https://www.westerlyri.gov/",
    "pages": 10,
-   "passages": 23,
+   "passages": 30,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.westerlyri.gov/",
