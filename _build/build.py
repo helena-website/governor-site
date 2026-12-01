@@ -214,7 +214,7 @@ def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None,
         return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
   <h2 id="{fid}-h">{title}</h2>
   {f'<p class="lead-sm">{intro}</p>' if intro else ''}
-  <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:360px"></div>
+  <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
 </section>"""
     body = "\n".join(fields)
     return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
