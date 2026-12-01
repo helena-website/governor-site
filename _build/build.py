@@ -208,13 +208,13 @@ def field(fid, label, kind="text", req=False, hint="", options=None, auto="", fu
     return f'<div class="{cls}"><label for="{fid}">{label}{star}</label>{hint_html}{ctl}</div>'
 
 
-def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None, dest=""):
+def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None, dest="", room=0):
     if fillout:
         # Live test form: a Zite (Fillout) embed that writes to a test Notion database.
         return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
   <h2 id="{fid}-h">{title}</h2>
   {f'<p class="lead-sm">{intro}</p>' if intro else ''}
-  <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <div class="fillout-embed" data-fillout-id="{fillout}" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize{f' data-room="{room}"' if room else ''} style="width:100%;min-height:600px"></div>
 </section>"""
     body = "\n".join(fields)
     return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
@@ -557,7 +557,7 @@ def build():
                     field("note", "Anything else we should know?", "textarea", full=True),
                     updates_optin("team"),
                 ], submit="Send",
-                fillout="mt7vka5a7bus", dest="People")
+                fillout="mt7vka5a7bus", dest="People", room=340)
     page("get-involved/join-the-team/", "Be part of the team", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow"><a href="{{pre}}get-involved/">Get involved</a></p><h1>Be part of the team</h1>
 <p class="lead">Help make state government work for every Rhode Islander.</p></div></section>

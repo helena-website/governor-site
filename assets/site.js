@@ -84,3 +84,32 @@
     done.focus();
   });
 })();
+
+/* Zite (Fillout) embeds: extra room under the form so long dropdowns (e.g. State Agencies)
+   aren't cut off by the iframe's bottom edge. Fillout's dynamic resize sets the iframe height
+   to fit the form; we keep a min-height of that height plus data-room pixels. */
+(function () {
+  "use strict";
+  if (!window.MutationObserver) return;
+  Array.prototype.forEach.call(document.querySelectorAll(".fillout-embed[data-room]"), function (box) {
+    var room = parseInt(box.getAttribute("data-room"), 10) || 0;
+    function fit(frame) {
+      var h = parseInt(frame.style.height, 10);
+      if (!h) return;
+      var want = (h + room) + "px";
+      if (frame.style.minHeight !== want) frame.style.minHeight = want;
+    }
+    function watch(frame) {
+      if (frame._roomWatched) return;
+      frame._roomWatched = true;
+      fit(frame);
+      new MutationObserver(function () { fit(frame); }).observe(frame, { attributes: true, attributeFilter: ["style"] });
+    }
+    new MutationObserver(function () {
+      var f = box.querySelector("iframe");
+      if (f) watch(f);
+    }).observe(box, { childList: true, subtree: true });
+    var f0 = box.querySelector("iframe");
+    if (f0) watch(f0);
+  });
+})();
