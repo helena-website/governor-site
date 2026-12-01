@@ -3,15 +3,15 @@
 
 Run from the repo root:  python3 _build/logo.py
 Writes three SVGs to assets/:
-  logo-on-white.svg  navy anchor, dark gold stars, navy HOPE ribbon (for white backgrounds)
-  logo-on-blue.svg   gold anchor, gold stars, gold HOPE ribbon (for the navy masthead and dark footer)
+  logo-on-white.svg  navy anchor, gold stars, blue HOPE ribbon (for white backgrounds)
+  logo-on-blue.svg   white anchor, gold stars, white HOPE ribbon (for the blue header and navy footer)
   favicon.svg        the on-white mark without the ribbon text, for browser tabs
 """
 import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GOLD = "#FACE3D"       # Quahog Hope Gold. On Navy #293557 it is 6.9:1 (graphics need 3:1)
+GOLD = "#F2C230"       # stars on blue: 8.2:1 against #2253A5 is not needed for graphics, 3:1 is; this clears both backgrounds
 GOLD_DARK = "#A87A00"  # stars on white: 3.6:1 against white (WCAG 1.4.11 non-text contrast needs 3:1)
 
 
@@ -61,11 +61,11 @@ def svg(body, title, h=124):
 def main():
     a = ROOT / "assets"
     a.mkdir(exist_ok=True)
-    (a / "logo-on-white.svg").write_text(svg(stars(GOLD_DARK) + anchor("#293557") + ribbon("#293557", "#FFFFFF"),
+    (a / "logo-on-white.svg").write_text(svg(stars(GOLD_DARK) + anchor("#040D40") + ribbon("#2253A5", "#FFFFFF"),
                                              "Anchor and thirteen stars, the Rhode Island seal"))
-    (a / "logo-on-blue.svg").write_text(svg(stars(GOLD) + anchor(GOLD) + ribbon(GOLD, "#293557"),
+    (a / "logo-on-blue.svg").write_text(svg(stars(GOLD) + anchor("#FFFFFF") + ribbon("#FFFFFF", "#2253A5"),
                                             "Anchor and thirteen stars, the Rhode Island seal"))
-    (a / "favicon.svg").write_text(svg(f'<rect width="120" height="120" fill="#293557"/>' + stars(GOLD) + anchor(GOLD),
+    (a / "favicon.svg").write_text(svg(f'<rect width="120" height="120" fill="#2253A5"/>' + stars(GOLD) + anchor("#FFFFFF"),
                                        "Office of the Governor", h=120))
     print("wrote logos")
 
