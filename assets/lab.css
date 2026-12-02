@@ -247,3 +247,7 @@ body.lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubb
 .sim-form label{display:grid;gap:4px;font-weight:600;font-size:.88rem}
 .sim-form input,.sim-form select,.sim-form textarea{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px}
 @media (max-width:760px){.m-cards{grid-template-columns:1fr}.m-v{font-size:1.6rem}.desk-right{margin-left:0}}
+
+.m-tests{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px 12px;font-size:.85rem;color:var(--muted,#555);cursor:pointer}
+.m-tests input{width:16px;height:16px}
+.d-test{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#eef0f4;color:#4a5568;border-radius:4px;padding:1px 6px;margin-left:6px}
