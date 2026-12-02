@@ -158,7 +158,7 @@ def desk_body():
 
 
 # The Worker that writes AI answers (_worker/). Empty means search mode (Layer A) only.
-ASK_ENDPOINT = ""
+ASK_ENDPOINT = "https://governor-concierge.governor-concierge-worker.workers.dev"
 
 SEAL = '<img class="seal" src="{pre}assets/logo-on-white.svg" alt="" width="40" height="41">'
 

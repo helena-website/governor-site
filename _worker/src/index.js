@@ -49,6 +49,7 @@ function buildUser(body) {
 }
 
 async function ask(request, env, headers) {
+  if (!env.ANTHROPIC_API_KEY) return new Response("AI not configured", { status: 503, headers });
   let body;
   try { body = await request.json(); } catch { return new Response("Bad JSON", { status: 400, headers }); }
   if (!clean(body.question, MAX_Q)) return new Response("Missing question", { status: 400, headers });

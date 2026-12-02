@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "check": "node --check src/index.js" },
-  "dependencies": { "@anthropic-ai/sdk": "^0.140.0" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.16.0" },
   "devDependencies": { "wrangler": "^4.40.0" }
 }
