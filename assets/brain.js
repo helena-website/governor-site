@@ -217,6 +217,41 @@
       '" target="_blank" rel="noopener">' + B.esc(u.title) + "</a>" + (u.from && u.from !== u.title ? ' <span class="msg-small">(' + B.esc(u.from) + ")</span>" : "") + "</p></div>";
   };
 
+  // Quick reply (12/2): the Worker's /problem answers with newline-delimited JSON when sent stream=1:
+  // {id, fileNote} first, then {t: "..."} pieces of a short AI reply, then {done: true}.
+  // Resolves with the first object; onText(textSoFar, done) gets the reply as it arrives.
+  B.readProblem = function (res, onText) {
+    var cb = onText || function () {}, ended = false;
+    var end = function (t) { if (!ended) { ended = true; cb(t, true); } };
+    if (!/ndjson/.test(res.headers.get("Content-Type") || "") || !res.body || !window.TextDecoder) {
+      return res.json().then(function (j) { setTimeout(function () { end(""); }, 0); return j; });
+    }
+    var rd = res.body.getReader(), dec = new TextDecoder(), buf = "", text = "", first = null;
+    return new Promise(function (resolve, reject) {
+      function pump() {
+        rd.read().then(function (r) {
+          if (!r.done) buf += dec.decode(r.value, { stream: true });
+          var lines = buf.split("\n"); buf = r.done ? "" : lines.pop();
+          lines.forEach(function (l) {
+            var o; try { o = JSON.parse(l); } catch (e) { return; }
+            if (!first) { first = o; resolve(o); return; }
+            if (o.t) { text += o.t; cb(text, false); }
+            if (o.done) end(text);
+          });
+          if (r.done) { if (!first) reject(new Error("empty")); else end(text); } else pump();
+        }).catch(function (e) { if (!first) reject(e); else end(text); });
+      }
+      pump();
+    });
+  };
+  // Plain text to safe HTML: escape, then link full URLs and Rhode Island phone numbers.
+  B.quickHtml = function (t) {
+    return B.esc(String(t || "").trim())
+      .replace(/https?:\/\/[^\s<"]+[^\s<".,;:!?)]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + "</a>"; })
+      .replace(/\(?(\d{3})\)?[ -.]?(\d{3})-(\d{4})/g, function (m, a, b, c) { return '<a href="tel:+1' + a + b + c + '">' + m + "</a>"; })
+      .replace(/\n+/g, "<br>");
+  };
+
   B.esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   };

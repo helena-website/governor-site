@@ -216,6 +216,7 @@
         (transcribing(r) ? '<p class="desk-empty">Transcribing the message. This takes about a minute after the call.</p>' : "<p>" + esc(r.Problem).replace(/\n/g, "<br>") + "</p>") +
         (r.Recording ? '<audio controls preload="none" src="' + esc(r.Recording) + '"></audio>' : "") +
         (files ? '<p class="d-files"><strong>Attachment:</strong> ' + files + "</p>" : "") + "</section>" +
+      (r["Quick reply"] && !/^\(none/.test(r["Quick reply"]) ? '<section class="d-quick"><h4>What the resident saw right away</h4><p>' + esc(r["Quick reply"]) + "</p></section>" : "") +
       '<details class="d-ai"' + (pending(r) ? "" : " open") + '><summary><h4>What the AI found</h4>' +
         (r["AI Review"] ? '<span class="d-review">AI review: ' + pill(r["AI Review"], "rev") + "</span>" : "") +
         (pending(r) ? "" : '<span class="d-conf">' + (r["Brain confident"] ? "Brain confident" : "Brain not confident") + "</span>") + "</summary>" +

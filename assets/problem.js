@@ -54,10 +54,20 @@
         d.append("confident", r.confident ? "1" : "0"); d.append("passages", JSON.stringify(passages));
         if (r.safety) d.append("safety", r.safety);
         if (file) d.append("file", file, file.name);
+        d.append("stream", "1");
+        // "While you wait": a short AI reply streams in under the confirmation. If none comes, fall back to the best link.
+        var slot = "quick-" + Date.now(), last = null, tries = 0;
+        var paint = function () {
+          var el = document.getElementById(slot);
+          if (!el) { if (!r.safety && tries++ < 40) setTimeout(paint, 150); return; }
+          if (last.text) el.innerHTML = "<br><br><strong>While you wait, this may help:</strong> " + B.quickHtml(last.text);
+          else if (last.done) el.innerHTML = B.usefulHtml ? B.usefulHtml(r, true) : "";
+        };
+        var onText = function (text, done) { last = { text: text, done: done }; paint(); };
         return fetch(ENDPOINT + "/problem", { method: "POST", body: d }).then(function (res) {
           if (res.status === 429) throw new Error("Too many messages from this connection. Please wait a few minutes, or call (401) 222-2080.");
           if (!res.ok) throw new Error("Something went wrong. Please try again, or call (401) 222-2080.");
-          return res.json();
+          return B.readProblem(res, onText);
         }).then(function (j) {
           var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
           var email = esc(get("p-email")), h = hours();
@@ -67,7 +77,7 @@
           if (r.safety === "911") note = "<strong>If this is an emergency, call 911 now.</strong> " + note;
           else if (r.safety === "988") note = "<strong>You're not alone. Call or text 988</strong>, any time, day or night. " + note;
           if (j.fileNote) note += (note ? " " : "") + "Your attachment couldn't be saved, so please have it ready when we follow up.";
-          if (B.usefulHtml) note += B.usefulHtml(r, true);
+          note += r.safety ? "" : '<span id="' + slot + '" class="quick-slot"><br><br><strong>While you wait, this may help:</strong> <em>Looking for the right office…</em></span>';
           return { id: j.id, note: note };
         });
       });

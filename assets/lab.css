@@ -114,20 +114,22 @@ body.lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubb
 .starter:hover{background:#fff;color:var(--ink)}
 .chat-foot{font-size:.72rem;color:var(--ink-2);text-align:center;margin:10px auto 12px;max-width:40rem}
 .chat-foot a{color:var(--ink-2)}
-.person{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);border:0;border-radius:16px;padding:0;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(41,38,27,.25);box-sizing:border-box}
-.person::backdrop{background:rgba(41,38,27,.35)}
-.person-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
-.person-head h2{font-family:var(--serif);font-weight:600;text-transform:none;font-size:1.35rem;margin:0;color:var(--ink)}
+.person{margin:4px 0 18px;border:1px solid var(--rule);border-radius:14px;background:#fff;color:var(--ink);box-sizing:border-box;width:100%;max-width:640px}
+.person[hidden]{display:none}
+.act-person[aria-expanded=true]{background:var(--bubble)}
+.quick-body a{word-break:break-word}
+.person-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
+.person-head h2{font-family:var(--serif);font-weight:600;text-transform:none;font-size:1.15rem;margin:0;color:var(--ink)}
 .person-x{width:36px;height:36px;border:0;border-radius:8px;background:none;font-size:1.6rem;line-height:1;color:var(--ink-2);cursor:pointer}
 .person-x:hover{background:var(--bubble)}
-.person-call{margin:12px 20px 0;padding:12px 14px;background:var(--paper);border-radius:10px;font-size:.9rem}
+.person-call{margin:10px 16px 0;padding:12px 14px;background:var(--paper);border-radius:10px;font-size:.9rem}
 .person-call p{margin:0}
 .person-call a{color:var(--ink);font-weight:700}
 .open-now{display:flex;align-items:center;gap:8px;margin-top:6px!important;font-weight:700;font-size:.85rem}
 .open-now .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
 .open-now.is-open .dot{background:#1E7A3A}
 .open-now.is-closed .dot{background:var(--err)}
-.person-form,.person-done{display:grid;gap:10px;padding:14px 20px 20px}
+.person-form,.person-done{display:grid;gap:10px;padding:12px 16px 16px}
 .person-or{margin:0;font-size:.9rem;color:var(--ink-2)}
 .person-form label{display:grid;gap:4px;font-weight:600;font-size:.82rem}
 .person-form input,.person-form select,.person-form textarea{font:inherit;font-weight:400;font-size:.95rem;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:42px;box-sizing:border-box;width:100%;background:#fff;color:var(--ink)}
@@ -264,3 +266,4 @@ body.lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubb
 .dir-check span{white-space:nowrap;display:inline-block;font-size:.75rem;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:4px}
 
 @media (max-width:640px){.dir-table,.dir-table tbody{display:block;width:100%}.dir-table colgroup,.dir-table thead{display:none}.dir-table tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,#e2e2e2)}.dir-table tbody th,.dir-table td{display:block;border:0;padding:4px 0;width:auto}}
+.d-quick{background:#EEF6F0;border-radius:10px;padding:10px 14px;margin:10px 0}.d-quick h4{margin:0 0 4px}.d-quick p{margin:0;font-size:.92rem}

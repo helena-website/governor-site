@@ -216,29 +216,48 @@
     fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat: CHAT, rating: b.getAttribute("data-r") }) }).catch(function () {});
   });
+  // Talk to a person opens a box right under the answer (12/2: was a popup, which rendered badly on phones).
+  // A second click on the same button closes it.
+  function closeBox() {
+    if (!dlg) return;
+    dlg.hidden = true;
+    log.querySelectorAll(".act-person").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+  }
   log.addEventListener("click", function (e) {
     var b = e.target.closest(".act-person");
     if (!b || !dlg) return;
     var m = b.closest(".msg");
+    if (!dlg.hidden && dlg._for === m) { closeBox(); return; }
     // Log the click on this chat's GS-Questions row (only AI-answered chats are logged).
     if (ENDPOINT && history.length) fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat: CHAT, person: true }) }).catch(function () {});
+    closeBox();
     pform.hidden = false; pdone.hidden = true; pform.reset(); dlg.classList.remove("is-sent");
     pform.elements.problem.value = (m && m.getAttribute("data-q")) || "";
     openNow();
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    pform.elements.name.focus();
+    dlg._for = m;
+    if (m) m.insertAdjacentElement("afterend", dlg);
+    dlg.hidden = false; b.setAttribute("aria-expanded", "true");
+    dlg.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    pform.elements.name.focus({ preventScroll: true });
   });
   if (dlg) {
-    dlg.querySelector(".person-x").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector(".person-x").addEventListener("click", closeBox);
     pform.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var d = new FormData(pform), id = "CS-" + String(Date.now()).slice(-5);
       var t = { id: id, created: new Date().toISOString(), channel: "Chat", status: "New", name: d.get("name"), email: d.get("email"),
                 phone: d.get("phone"), town: d.get("town"), question: d.get("problem"), transcript: history.slice() };
       var btn = pform.querySelector("button[type=submit]");
-      var help = "";
+      var help = "", rr = null, last = null;
+      // The short AI reply streams into the confirmation; with none, show the best link instead.
+      var paint = function () {
+        var el = document.getElementById("ask-quick");
+        if (!el || !last) return;
+        if (last.text) el.querySelector(".quick-body").innerHTML = B.quickHtml(last.text);
+        else if (last.done) { var u = B.usefulHtml ? B.usefulHtml(rr) : ""; if (u) el.outerHTML = u; else el.remove(); }
+      };
+      var onText = function (text, done) { last = { text: text, done: done }; paint(); };
       var done = function (note) {
         btn.disabled = false;
         dlg.classList.add("is-sent");
@@ -252,7 +271,7 @@
           '<div class="sent-next"><p class="sent-label">What happens next</p><p>' + next + "</p>" +
           "<p>If it gets more urgent, call us at <a href=\"tel:+14012222080\">(401) 222-2080</a>, weekdays 8am to 5pm. In an emergency, call 911.</p></div>" + help +
           '<p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
-        document.getElementById("person-ok").addEventListener("click", function () { dlg.close(); });
+        document.getElementById("person-ok").addEventListener("click", closeBox);
         document.getElementById("person-ok").focus();
       };
       if (!ENDPOINT) { keep(t); done("Prototype: nothing was sent. This request is saved in your browser."); return; }
@@ -260,17 +279,19 @@
       // Same path as the website's "Have a problem" form: it lands in GS-Problems for the Service Desk.
       B.load(pre).then(function () { return B.ask(t.question, { max: 5 }); }).catch(function () { return { results: [] }; })
         .then(function (r) {
-          help = B.usefulHtml ? B.usefulHtml(r) : "";
+          rr = r;
+          help = r.safety ? "" : '<div class="sent-help" id="ask-quick"><p class="sent-label">While you wait, this may help</p><p class="quick-body"><em>Looking for the right office…</em></p></div>';
           var f = new FormData();
           f.append("name", t.name || ""); f.append("email", t.email || ""); f.append("phone", t.phone || ""); f.append("city", t.town || "");
           f.append("problem", t.question || ""); f.append("from", "Ask"); f.append("chat", CHAT); f.append("confident", r.confident ? "1" : "0");
           f.append("passages", JSON.stringify((r.results || []).map(function (x, i) {
             return { n: i + 1, source: x.source.name, title: x.passage.title, url: x.passage.url, text: passageText(x.passage, 1500) }; })));
           if (r.safety) f.append("safety", r.safety);
+          f.append("stream", "1");
           return fetch(ENDPOINT + "/problem", { method: "POST", body: f });
         })
-        .then(function (res) { if (!res.ok) throw 0; return res.json(); })
-        .then(function (j) { id = j.id || id; done("Prototype: this went to the test Service Desk."); })
+        .then(function (res) { if (!res.ok) throw 0; return B.readProblem(res, onText); })
+        .then(function (j) { id = j.id || id; done("Prototype: this went to the test Service Desk."); paint(); })
         .catch(function () { keep(t); done("Prototype: saved in your browser (the desk couldn't be reached)."); });
     });
   }
