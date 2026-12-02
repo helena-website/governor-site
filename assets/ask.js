@@ -246,7 +246,7 @@
       if (!ENDPOINT) { keep(t); done("Prototype: nothing was sent. This request is saved in your browser."); return; }
       btn.disabled = true;
       // Same path as the website's "Have a problem" form: it lands in GS-Problems for the Service Desk.
-      B.load(pre).then(function () { return B.ask(t.question + (t.town ? " " + t.town : ""), { max: 5 }); }).catch(function () { return { results: [] }; })
+      B.load(pre).then(function () { return B.ask(t.question, { max: 5 }); }).catch(function () { return { results: [] }; })
         .then(function (r) {
           var f = new FormData();
           f.append("name", t.name || ""); f.append("email", t.email || ""); f.append("phone", t.phone || ""); f.append("city", t.town || "");

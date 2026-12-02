@@ -96,7 +96,9 @@
     return out;
   }
   function renderAnswer(t, src) {
+    var held = [];
     var h = esc(t || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (m, label, u) { held.push('<a href="' + u + '" target="_blank" rel="noopener">' + label + "</a>"); return "\u0000" + (held.length - 1) + "\u0000"; })
       .replace(/(https?:\/\/[^\s<)]+[^\s<).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
       .replace(/\[(\d+)\]/g, function (m, n) { return src[n] ? '<a class="cite" href="' + esc(src[n].url) + '" target="_blank" rel="noopener" title="' + esc(src[n].label) + '">' + n + "</a>" : ""; });
     var blocks = h.split(/\n{2,}/).map(function (b) {
@@ -104,7 +106,7 @@
       if (lines.every(function (l) { return /^\s*- /.test(l); })) return "<ul>" + lines.map(function (l) { return "<li>" + l.replace(/^\s*- /, "") + "</li>"; }).join("") + "</ul>";
       return "<p>" + lines.join("<br>") + "</p>";
     });
-    return blocks.join("");
+    return blocks.join("").replace(/\u0000(\d+)\u0000/g, function (m, i) { return held[+i]; });
   }
 
   function subjectFor(r) { return "Your message to the Governor's office (" + (r["Problem ID"] || "") + ")"; }

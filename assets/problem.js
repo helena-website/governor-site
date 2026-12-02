@@ -18,7 +18,7 @@
 
   function search(text, city) {
     if (!B) return Promise.resolve({ results: [] });
-    return B.load(pre).then(function () { return B.ask(text + (city ? " " + city : ""), { max: 5 }); })
+    return B.load(pre).then(function () { return B.ask(text, { max: 5 }); })
       .catch(function () { return { results: [] }; });
   }
 
@@ -30,7 +30,8 @@
       if (file && !/^(image\/|application\/pdf$)/.test(file.type)) return Promise.reject(new Error("Please attach a PDF or an image."));
       if (!ENDPOINT) return Promise.reject(new Error("The service desk isn't connected."));
       var text = get("p-problem"), city = get("p-city");
-      return search(text, city).then(function (r) {
+      // Search on the problem alone: adding the city pulls in town home pages over the agency that can help.
+      return search(text).then(function (r) {
         var passages = (r.results || []).map(function (x, i) {
           var t = x.passage.text.replace(/\s+/g, " ").trim().slice(0, 1500);
           return { n: i + 1, source: x.source.name, title: x.passage.title, url: x.passage.url, text: t };

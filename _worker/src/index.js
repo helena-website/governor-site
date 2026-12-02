@@ -65,6 +65,7 @@ const REVIEW = `You review answers from a government website's AI assistant, and
 - Good: the resident now knows what to do or which office handles it, and every fact is supported by the sources.
 - Okay: honest and on topic, but only a partial path (no clear office or next step), or it asked a fair clarifying question.
 - Bad: wrong office, unsupported or misleading facts, filler unrelated to the question, or no useful route at all.
+The Constituent Services phone number and hours ((401) 222-2080, weekdays 8am to 5pm) come from the assistant's instructions, so they count as supported.
 
 2. Area. Pick the ONE Area whose agency would own the resident's issue. When it spans two, pick the one that names the action. A tax aimed at a group goes to that group's Area (a pension tax is Pensions & Retirement); general tax rates are Taxes & Budget. Use a team's Other only when the question clearly belongs to that team but none of its Areas fit. Areas, grouped by review team:
 ${AREA_LIST}

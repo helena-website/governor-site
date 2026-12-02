@@ -46,7 +46,9 @@
     [/\bsocial security\b/g, "social security retirement income modification"], [/\bright of way\b/g, "right-of-way public access shoreline crmc"],
     [/\be-?bikes?\b/g, "ebike electric bicycle bike"], [/\bprimary care\b/g, "primary care pcp"],
     [/\bmarriage penalty\b/g, "married filing jointly personal income tax"], [/\bpremium pay\b/g, "premium pay wage labor standards"],
-    [/\bwind turbines?\b/g, "wind turbine zoning planning"], [/\blong[- ]term care\b/g, "long term services supports ltss"]
+    [/\bwind turbines?\b/g, "wind turbine zoning planning"], [/\blong[- ]term care\b/g, "long term services supports ltss"],
+    [/\b(electric|electricity|gas|heating|utility|energy|power) bills?\b/g, "energy assistance programs heating liheap"],
+    [/\bshut ?offs?\b|\bshut-offs?\b|\btermination notice\b/g, "energy assistance programs liheap shutoff"]
   ];
 
   // Villages and neighborhoods residents name instead of their city or town.
