@@ -234,6 +234,17 @@ const CALL_NOTE = `
 
 This came in as a phone call, not the website. The text is a transcript of the caller's voicemail and may have small transcription errors. The caller will not see a "Talk to a person" button: a Constituent Services staff member will read your answer and use it to help the caller on a call back. Don't mention buttons or tell them to call the office; staff are the ones calling.`;
 
+// The short reply the resident sees on the confirmation screen right after sending (12/2, Scott:
+// "a quick reply in the confirmation screen", instead of an auto-email). Saved as "Quick reply".
+const QUICK_NOTE = `
+
+These instructions override the citation and Constituent Services rules above.
+The resident just sent the problem below through the website. A staff member will follow up with them by email. Write the short reply they see right away on the confirmation screen, while they wait:
+- 1 to 3 short sentences, at most 60 words. Plain text: no markdown, lists, headings or [1]-style citations.
+- Lead with the single most useful next step from the sources: the office that handles it, its website as a full URL, and its phone only if a source lists it.
+- Don't repeat their problem back, don't thank them, and don't say someone will follow up (the screen already says that). Never mention Constituent Services, its phone number or any button.
+- If the sources don't point to anything useful, reply with exactly: NONE`;
+
 const PROBLEM_REVIEW = REVIEW.replace("Reply with exactly three lines and nothing else:", `3. Urgency. How sensitive and time-critical is it for the Governor's office to respond to this resident?
 - High: risk to someone's safety or health; abuse or neglect; someone about to lose housing, heat, power, water, food or medical care; a deadline within about a week; a very vulnerable person (a child, an elder, someone in crisis); or a matter likely to draw press or official attention.
 - Medium: a real hardship or a time-bound problem that needs action in the next few weeks, such as a delayed benefit, an unresolved case with an agency, or a repeat complaint that got no response.
@@ -309,7 +320,39 @@ async function problem(request, env, headers, ctx) {
   const uid = page.properties["Problem ID"] && page.properties["Problem ID"].unique_id;
   const id = uid ? `${uid.prefix ? uid.prefix + "-" : ""}${uid.number}` : page.id.slice(0, 8);
   if (env.ANTHROPIC_API_KEY) ctx.waitUntil(triage(env, page.id, p, passages).catch((e) => console.error("triage failed", e && e.message)));
-  return Response.json({ id, fileNote }, { headers });
+  if (f.get("stream") !== "1" || !env.ANTHROPIC_API_KEY || p.safety) return Response.json({ id, fileNote }, { headers });
+  return quickReply(env, ctx, headers, page.id, { id, fileNote }, p, passages);
+}
+
+// Streams newline-delimited JSON: first {id, fileNote} so the confirmation shows at once, then {t: text}
+// pieces of the quick reply as Claude writes them, then {done: true}. The full reply is saved to Notion.
+function quickReply(env, ctx, headers, pageId, first, p, passages) {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const { readable, writable } = new TransformStream();
+  const writer = writable.getWriter(), enc = new TextEncoder(), line = (o) => writer.write(enc.encode(JSON.stringify(o) + "\n"));
+  (async () => {
+    let quick = "";
+    try {
+      await line(first);
+      const stream = client.beta.messages.stream({ ...ai(env, false), max_tokens: 600, system: SYSTEM + QUICK_NOTE,
+        messages: [{ role: "user", content: buildUser({ question: p.text, town: p.city, passages }) }] });
+      let held = "";
+      for await (const ev of stream) {
+        if (ev.type !== "content_block_delta" || ev.delta.type !== "text_delta") continue;
+        quick += ev.delta.text;
+        if (quick.trim().length < 5) { held = quick; continue; } // wait until we know it isn't "NONE"
+        if (/^\s*NONE\b/.test(quick)) continue;
+        await line({ t: held + ev.delta.text }); held = "";
+      }
+      quick = quick.trim();
+      if (held && !/^NONE\b/.test(quick)) await line({ t: held });
+    } catch (e) { console.error("quick reply failed", e && e.status, e && e.message); quick = ""; }
+    try { await line({ done: true }); } catch {}
+    await writer.close().catch(() => {});
+    ctx.waitUntil(notion(env, "PATCH", `pages/${pageId}`, { properties: { "Quick reply": txt(/^NONE\b/.test(quick) ? "(none: no useful source)" : quick) } })
+      .catch((e) => console.error("quick save failed", e && e.message)));
+  })();
+  return new Response(readable, { headers: { ...headers, "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 async function triage(env, pageId, p, passages) {

@@ -229,7 +229,7 @@ STARTERS = [("Lost my job", "I lost my job. What do I do?"), ("Pothole in Warwic
 
 
 def person_dialog():
-    return f"""<dialog class="person" id="person" aria-labelledby="person-h">
+    return f"""<section class="person" id="person" aria-labelledby="person-h" hidden>
   <div class="person-head"><h2 id="person-h">Talk to a person</h2><button type="button" class="person-x" aria-label="Close">&times;</button></div>
   <div class="person-call">
     <p><strong>Call Constituent Services</strong> at <a href="tel:+14012222080">(401) 222-2080</a>, Monday to Friday, 8am to 5pm.</p>
@@ -245,7 +245,7 @@ def person_dialog():
     <div class="pf-go"><button type="submit" class="btn-send-person">Submit</button></div>
   </form>
   <div class="person-done" id="person-done" hidden></div>
-</dialog>"""
+</section>"""
 
 
 def ask_body():
