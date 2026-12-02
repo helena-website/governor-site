@@ -16,8 +16,13 @@
                   In the background Claude writes the Answer (as Ask would), then the review (AI Review, Area,
                   Urgency) and a draft reply email, and the row is updated.
    Desk API (staff only: header X-Desk-Key must match the DESK_KEY secret):
-   GET  /desk/problems  -> the newest 100 GS-Problems rows with every field
-   POST /desk/update {id, draft?, called?, callNotes?} -> saves the draft reply and the call log
+   GET  /desk/problems  -> GS-Problems rows (newest first, up to 1,000) with every field
+   POST /desk/update {id, draft?, called?, callNotes?, email?, status?, feedback?, claimedBy?, claim?, responded?}
+   POST /desk/triage {id, passages, confident} -> AI answer, review and draft for a phone call (brain search runs in the Desk)
+   POST /desk/simulate-call {name, phone, problem, open?} -> creates a call row exactly like the phone line does
+   Phone line (Twilio webhooks): /voice/incoming -> /voice/name -> /voice/number -> /voice/recorded -> /voice/dialed, /voice/transcribed
+   GET  /voice/script -> the words the phone line says (the Desk's call simulator uses the same script)
+   GET/POST /rate?p&c&r -> rating links in reply emails set User Feedback (c = the row's Feedback code)
    Holds ANTHROPIC_API_KEY as a Worker secret. Only the origins in ALLOWED_ORIGINS may call it. */
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -268,6 +273,7 @@ async function problem(request, env, headers, ctx) {
   const props = {
     Problem: titleTxt(p.text), Name: txt(p.name), Email: { email: p.email }, City: txt(p.city),
     "Came from": { select: { name: p.from } }, "Brain confident": { checkbox: p.confident },
+    Status: { select: { name: "Open" } }, Channel: { select: { name: "Message" } }, "Feedback code": txt(code()),
     "Sources used": txt(passages.map((x, i) => `[${i + 1}] ${clean(x.source, 80)}: ${clean(x.title, 80)} (${clean(x.url, 200)})`).join("\n")),
   };
   if (p.phone) props.Phone = { phone_number: p.phone };
@@ -304,7 +310,7 @@ async function triage(env, pageId, p, passages) {
   const [rev, draft] = await Promise.all([
     client.beta.messages.create({ ...opts, max_tokens: 1000, system: PROBLEM_REVIEW, messages: [{ role: "user", content: `${user}\n\n<answer>\n${answer}\n</answer>` }] }),
     client.beta.messages.create({ ...opts, max_tokens: 2000, system: DRAFT, messages: [{ role: "user", content:
-      `<resident name="${clean(p.name, 120)}" city="${clean(p.city, 60)}">\n${p.text}\n</resident>\n\n<assistant_answer>\n${answer}\n</assistant_answer>\n\n<sources>\n${src || "(none)"}\n</sources>` }] }),
+      `${p.channel === "Call" ? "This came in as a phone call; the text is a transcript of the caller's voicemail. Write the follow-up email staff can send if they get the resident's email address.\n\n" : ""}<resident name="${clean(p.name, 120)}" city="${clean(p.city, 60)}">\n${p.text}\n</resident>\n\n<assistant_answer>\n${answer}\n</assistant_answer>\n\n<sources>\n${src || "(none)"}\n</sources>` }] }),
   ]);
   const out = say(rev);
   const field = (k) => ((out.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, "im")) || [])[1] || "").trim();
@@ -321,7 +327,13 @@ async function triage(env, pageId, p, passages) {
 // ---------- Desk API (staff only) ----------
 
 function deskOk(request, env) {
-  const k = request.headers.get("X-Desk-Key") || "", want = env.DESK_KEY || "";
+  // DESK_KEY is the staff passcode. DESK_TEST_KEY (optional) is a separate one for automated tests,
+  // so the daily test run never needs the staff passcode. Delete it in Cloudflare to turn tests off.
+  const k = request.headers.get("X-Desk-Key") || "";
+  return same(k, env.DESK_KEY) || same(k, env.DESK_TEST_KEY);
+}
+function same(k, want) {
+  want = want || "";
   if (!want || k.length !== want.length) return false;
   let d = 0;
   for (let i = 0; i < k.length; i++) d |= k.charCodeAt(i) ^ want.charCodeAt(i);
@@ -336,6 +348,8 @@ function plain(v) {
     case "checkbox": return v.checkbox;
     case "email": return v.email; case "phone_number": return v.phone_number;
     case "created_time": return v.created_time;
+    case "date": return v.date ? v.date.start : null;
+    case "url": return v.url;
     case "unique_id": return v.unique_id ? `${v.unique_id.prefix ? v.unique_id.prefix + "-" : ""}${v.unique_id.number}` : null;
     case "files": return v.files.map((x) => ({ name: x.name, url: (x.file || x.external || {}).url }));
     default: return null;
@@ -345,8 +359,14 @@ function plain(v) {
 async function desk(request, env, headers, url) {
   if (!env.NOTION_TOKEN) return new Response("Desk not configured", { status: 503, headers });
   if (url.pathname === "/desk/problems" && request.method === "GET") {
-    const q = await notion(env, "POST", `databases/${GSP_DB}/query`, { sorts: [{ timestamp: "created_time", direction: "descending" }], page_size: 100 });
-    const rows = q.results.map((pg) => {
+    let results = [], cursor;
+    for (let i = 0; i < 10; i++) { // up to 1,000 rows, enough for the live numbers in a prototype
+      const q = await notion(env, "POST", `databases/${GSP_DB}/query`, { sorts: [{ timestamp: "created_time", direction: "descending" }], page_size: 100, ...(cursor ? { start_cursor: cursor } : {}) });
+      results = results.concat(q.results);
+      if (!q.has_more) break;
+      cursor = q.next_cursor;
+    }
+    const rows = results.map((pg) => {
       const o = { id: pg.id, url: pg.url };
       for (const [k, v] of Object.entries(pg.properties)) o[k] = plain(v);
       return o;
@@ -363,18 +383,208 @@ async function desk(request, env, headers, url) {
     if (typeof b.draft === "string") props["Draft reply"] = txt(b.draft.slice(0, 6000));
     if (typeof b.called === "boolean") props["Called back"] = { checkbox: b.called };
     if (typeof b.callNotes === "string") props["Call notes"] = txt(b.callNotes.slice(0, 6000));
+    if (typeof b.email === "string") props.Email = { email: clean(b.email, 200) || null };
+    if (["Open", "In progress", "Responded", "Closed"].includes(b.status)) props.Status = { select: { name: b.status } };
+    if (RATINGS.includes(b.feedback)) props["User Feedback"] = { select: { name: b.feedback } };
+    if (typeof b.claimedBy === "string") props["Claimed by"] = txt(clean(b.claimedBy, 80));
+    const already = pg.properties["Responded at"] && pg.properties["Responded at"].date;
+    // First reply (email marked sent, or a call picked up / returned) stamps Responded at, which drives Time to respond.
+    if (b.responded === true && !already) props["Responded at"] = { date: { start: new Date().toISOString() } };
+    if (b.claim === true) {
+      props.Status = { select: { name: "In progress" } };
+      if (!already) props["Responded at"] = { date: { start: new Date().toISOString() } };
+      const ch = pg.properties.Channel && pg.properties.Channel.select;
+      const out = pg.properties["Call outcome"] && pg.properties["Call outcome"].select;
+      if (ch && ch.name === "Call" && !out) props["Call outcome"] = { select: { name: "Answered live" } };
+    }
     if (!Object.keys(props).length) return new Response("Nothing to save", { status: 400, headers });
     await notion(env, "PATCH", `pages/${b.id}`, { properties: props });
     return Response.json({ ok: true }, { headers });
   }
+  if (url.pathname === "/desk/triage" && request.method === "POST") {
+    // Calls have no brain search on the phone line, so the Desk runs it in the browser and sends the passages here.
+    let b;
+    try { b = await request.json(); } catch { return new Response("Bad JSON", { status: 400, headers }); }
+    if (!/^[0-9a-f-]{32,36}$/.test(String(b.id || ""))) return new Response("Bad id", { status: 400, headers });
+    const pg = await notion(env, "GET", `pages/${b.id}`);
+    if (String(pg.parent && pg.parent.database_id).replace(/-/g, "") !== GSP_DB) return new Response("Not a problem row", { status: 404, headers });
+    const P = (k) => plain(pg.properties[k]);
+    if (P("Answer")) return Response.json({ ok: true, skipped: "already done" }, { headers });
+    const passages = (Array.isArray(b.passages) ? b.passages : []).slice(0, MAX_PASSAGES);
+    await notion(env, "PATCH", `pages/${b.id}`, { properties: { "Brain confident": { checkbox: !!b.confident },
+      "Sources used": txt(passages.map((x, i) => `[${i + 1}] ${clean(x.source, 80)}: ${clean(x.title, 80)} (${clean(x.url, 200)})`).join("\n")) } });
+    await triage(env, b.id, { name: P("Name") || "", city: P("City") || "", text: P("Problem") || "", channel: "Call", safety: "" }, passages);
+    return Response.json({ ok: true }, { headers });
+  }
+  if (url.pathname === "/desk/simulate-call" && request.method === "POST") {
+    let b;
+    try { b = await request.json(); } catch { return new Response("Bad JSON", { status: 400, headers }); }
+    const open = typeof b.open === "boolean" ? b.open : officeHours().open;
+    const r = await createCall(env, { name: clean(b.name, 120), phone: clean(b.phone, 40), text: String(b.problem || "").trim().slice(0, 5000),
+                                     sid: "SIM-" + Date.now(), open, simulated: true });
+    return Response.json(r, { headers });
+  }
   return new Response("Not found", { status: 404, headers });
 }
+
+// ---------- Phone line (Twilio) ----------
+// Twilio calls these URLs when someone dials the office number. Each answer is TwiML: short XML
+// that tells Twilio what to say and what to listen for. The caller's name comes from speech
+// recognition, the number from caller ID (they can change it), and the problem is a recorded
+// message that Twilio transcribes. The transcript becomes the Problem on a GS-Problems row.
+
+function code() { const a = new Uint8Array(9); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/[+/=]/g, "x"); }
+
+function officeHours(d = new Date()) {
+  const o = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+    .formatToParts(d).forEach((x) => { o[x.type] = x.value; });
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
+  const wk = day >= 1 && day <= 5, open = wk && mins >= 480 && mins < 1020;
+  const next = wk && mins < 480 ? "this morning" : day >= 1 && day <= 4 ? "tomorrow morning" : "on Monday morning";
+  return { open, next };
+}
+
+const VOICE = "Polly.Joanna-Neural";
+function voiceScript() {
+  return {
+    greeting: "Thank you for calling the Office of Governor Helena Foulkes. You've reached Constituent Services, and we're glad you called. If this is an emergency, please hang up and dial 9 1 1.",
+    name: "To get started, please say your first and last name.",
+    number: "Thanks, {first}. We have your number as {number}. If that's the best number to reach you, press 1. If not, enter the best number, then press pound.",
+    numberAsk: "Thanks, {first}. Please enter the best number to reach you, then press pound.",
+    problem: "Last step. After the tone, tell us what you need help with, in your own words. Please include your city or town, and any case number. Press pound when you're done.",
+    open: "Thank you, {first}. We've saved your message. Please hold while we connect you with a member of our team.",
+    closed: "Thank you, {first}. Our office is closed right now, but your message is saved. A member of our team will call you back at {number} {next}. If this is an emergency, please hang up and dial 9 1 1. Goodbye.",
+    missed: "We're sorry, everyone on our team is helping other callers. Your message is saved, and we'll call you back at {number} today. Thank you for your patience. Goodbye.",
+    noOffice: "Thank you, {first}. Your message is saved, and a member of our team will call you back at {number} today. Goodbye.",
+  };
+}
+const xesc = (s) => String(s || "").replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c]));
+const say = (t) => `<Say voice="${VOICE}">${xesc(t)}</Say>`;
+const twiml = (body) => new Response(`<?xml version="1.0" encoding="UTF-8"?><Response>${body}</Response>`, { headers: { "Content-Type": "text/xml" } });
+const spokenNumber = (n) => { const d = String(n || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `${d.slice(0, 3).split("").join(" ")}, ${d.slice(3, 6).split("").join(" ")}, ${d.slice(6).split("").join(" ")}` : d.split("").join(" "); };
+const prettyPhone = (n) => { const d = String(n || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : String(n || ""); };
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => v[k] || "");
+
+async function twilioOk(request, env, url, form) {
+  if (!env.TWILIO_AUTH_TOKEN) return true; // not set up yet: prototype accepts calls (rate limited)
+  const sig = request.headers.get("X-Twilio-Signature") || "";
+  let data = url.toString();
+  if (form) for (const k of [...new Set([...form.keys()])].sort()) data += k + form.get(k);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.TWILIO_AUTH_TOKEN), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const mac = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data)))));
+  return mac === sig;
+}
+
+async function createCall(env, c) {
+  const props = {
+    Problem: titleTxt(c.text || "(Transcribing the caller's message…)"), Name: txt(c.name || "Caller"), City: txt(""),
+    "Came from": { select: { name: "Phone" } }, Channel: { select: { name: "Call" } }, Status: { select: { name: "Open" } },
+    "Feedback code": txt(code()), "Chat ID": txt(c.sid || ""),
+  };
+  if (c.phone) props.Phone = { phone_number: prettyPhone(c.phone) };
+  if (c.recording) props.Recording = { url: c.recording };
+  if (!c.open) props["Call outcome"] = { select: { name: "Voicemail (after hours)" } };
+  const page = await notion(env, "POST", "pages", { parent: { database_id: GSP_DB }, properties: props });
+  const uid = page.properties["Problem ID"] && page.properties["Problem ID"].unique_id;
+  return { pageId: page.id, id: uid ? `${uid.prefix}-${uid.number}` : page.id.slice(0, 8), open: c.open };
+}
+
+async function voice(request, env, url, ctx) {
+  if (!env.NOTION_TOKEN) return twiml(say("Sorry, this line isn't set up yet. Please call back later.") + "<Hangup/>");
+  if (request.method !== "POST") return new Response("Twilio posts here", { status: 405 });
+  if (limited("voice:" + (request.headers.get("CF-Connecting-IP") || "?"), 120)) return new Response("Too many requests", { status: 429 });
+  const form = await request.formData();
+  if (!(await twilioOk(request, env, url, form))) return new Response("Bad signature", { status: 403 });
+  const S = voiceScript(), q = url.searchParams, from = form.get("From") || "";
+  const name = clean(q.get("n") || "", 120), first = name.split(" ")[0] || "", phone = q.get("ph") || from;
+  const qs = (o) => "?" + new URLSearchParams(o).toString().replace(/&/g, "&amp;");
+  switch (url.pathname) {
+    case "/voice/incoming":
+      return twiml(say(S.greeting) + `<Gather input="speech" action="/voice/name" method="POST" speechTimeout="auto" timeout="6" speechModel="phone_call" enhanced="true" hints="my name is">${say(S.name)}</Gather><Redirect method="POST">/voice/name</Redirect>`);
+    case "/voice/name": {
+      const n = clean((form.get("SpeechResult") || "").replace(/^(hi|hello)[, ]+/i, "").replace(/^(my name is|this is|it's|i am|i'm)\s+/i, "").replace(/[.?!]+$/, ""), 120);
+      const f = n.split(" ")[0] || "there";
+      const p = /\d{7,}/.test(from.replace(/\D/g, ""))
+        ? fill(S.number, { first: f, number: spokenNumber(from) }) : fill(S.numberAsk, { first: f });
+      return twiml(`<Gather input="dtmf" action="/voice/number${qs({ n })}" method="POST" finishOnKey="#" timeout="7">${say(p)}</Gather><Redirect method="POST">/voice/number${qs({ n })}</Redirect>`);
+    }
+    case "/voice/number": {
+      const d = (form.get("Digits") || "").replace(/\D/g, "");
+      const ph = d.length >= 10 ? d : from;
+      return twiml(say(S.problem) + `<Record action="/voice/recorded${qs({ n: name, ph })}" method="POST" maxLength="120" finishOnKey="#" playBeep="true" transcribe="true" transcribeCallback="/voice/transcribed"/>` +
+        `<Redirect method="POST">/voice/recorded${qs({ n: name, ph })}</Redirect>`);
+    }
+    case "/voice/recorded": {
+      const hours = officeHours(), canDial = hours.open && env.OFFICE_PHONE;
+      const rec = form.get("RecordingUrl"), r = await createCall(env, { name, phone, sid: form.get("CallSid"), recording: rec ? rec + ".mp3" : "", open: hours.open });
+      const v = { first: first || "there", number: spokenNumber(phone), next: hours.next };
+      if (canDial) return twiml(say(fill(S.open, v)) + `<Dial timeout="25" action="/voice/dialed${qs({ pid: r.pageId, ph: phone })}" method="POST">${xesc(env.OFFICE_PHONE)}</Dial>`);
+      if (hours.open) return twiml(say(fill(S.noOffice, v)) + "<Hangup/>");
+      return twiml(say(fill(S.closed, v)) + "<Hangup/>");
+    }
+    case "/voice/dialed": {
+      const pid = q.get("pid") || "", ok = form.get("DialCallStatus") === "completed";
+      if (/^[0-9a-f-]{32,36}$/.test(pid)) {
+        const props = { "Call outcome": { select: { name: ok ? "Answered live" : "Missed" } } };
+        if (ok) { props["Responded at"] = { date: { start: new Date().toISOString() } }; props.Status = { select: { name: "In progress" } }; }
+        ctx.waitUntil(notion(env, "PATCH", `pages/${pid}`, { properties: props }).catch((e) => console.error("dial patch", e && e.message)));
+      }
+      return twiml(ok ? "<Hangup/>" : say(fill(S.missed, { number: spokenNumber(phone) })) + "<Hangup/>");
+    }
+    case "/voice/transcribed": {
+      const sid = form.get("CallSid"), text = clean(form.get("TranscriptionText"), 5000);
+      if (sid) ctx.waitUntil((async () => {
+        for (let i = 0; i < 5; i++) {
+          const found = await notion(env, "POST", `databases/${GSP_DB}/query`, { filter: { property: "Chat ID", rich_text: { equals: sid } }, page_size: 1 });
+          if (found.results.length) {
+            await notion(env, "PATCH", `pages/${found.results[0].id}`, { properties: { Problem: titleTxt(text || "(The message couldn't be transcribed. Listen to the recording.)") } });
+            return;
+          }
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+      })().catch((e) => console.error("transcript", e && e.message)));
+      return new Response("ok");
+    }
+  }
+  return new Response("Not found", { status: 404 });
+}
+
+// ---------- Rating links in reply emails ----------
+const RATE_PAGE = (title, body) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title>
+<style>body{margin:0;background:#EEF0F7;font:16px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:#040D40}main{max-width:520px;margin:48px auto;padding:0 16px}.card{background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 2px 10px rgba(4,13,64,.08)}h1{font-size:1.5rem;margin:0 0 8px}p{margin:0 0 14px}textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #C4C9DE;border-radius:8px;padding:10px;font:inherit}button{margin-top:12px;background:#2253A5;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}.seal{font-size:.85rem;color:#4A5278;margin-top:18px}</style></head>
+<body><main><div class="card">${body}</div><p class="seal">Constituent Services, Office of Governor Helena Foulkes · (401) 222-2080</p></main></body></html>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+
+async function rate(request, env, url) {
+  if (limited("rate:" + (request.headers.get("CF-Connecting-IP") || "?"), 30)) return new Response("Too many requests", { status: 429 });
+  let p = url.searchParams.get("p") || "", c = url.searchParams.get("c") || "", r = url.searchParams.get("r") || "", note = null;
+  if (request.method === "POST") { const f = await request.formData(); p = f.get("p") || ""; c = f.get("c") || ""; note = clean(f.get("note"), 2000); }
+  if (!/^[0-9a-f-]{32,36}$/.test(p) || !c) return RATE_PAGE("Link problem", "<h1>That link didn't work</h1><p>Please reply to our email instead. We'd love to hear from you.</p>");
+  const pg = await notion(env, "GET", `pages/${p}`).catch(() => null);
+  if (!pg || String(pg.parent && pg.parent.database_id).replace(/-/g, "") !== GSP_DB || plain(pg.properties["Feedback code"]) !== c)
+    return RATE_PAGE("Link problem", "<h1>That link didn't work</h1><p>Please reply to our email instead. We'd love to hear from you.</p>");
+  const first = esc1((plain(pg.properties.Name) || "").split(" ")[0]);
+  if (note !== null) {
+    if (note) await notion(env, "PATCH", `pages/${p}`, { properties: { "Feedback note": txt(note) } });
+    return RATE_PAGE("Thank you", `<h1>Thank you${first ? ", " + first : ""}.</h1><p>We read every note, and yours will help us serve Rhode Islanders better.</p>`);
+  }
+  if (!RATINGS.includes(r)) return RATE_PAGE("Link problem", "<h1>That link didn't work</h1><p>Please reply to our email instead.</p>");
+  await notion(env, "PATCH", `pages/${p}`, { properties: { "User Feedback": { select: { name: r } } } });
+  const lead = r === "Good" ? "We're so glad we could help." : r === "Okay" ? "Thanks for telling us. We want every answer to be a great one." : "We're sorry we let you down, and we want to make it right.";
+  const ask = r === "Bad" ? "What went wrong? If you still need help, tell us here and a member of our team will follow up." : "Anything we could do better? (optional)";
+  return RATE_PAGE("Thank you", `<h1>Thank you${first ? ", " + first : ""}.</h1><p>${lead}</p><form method="post" action="/rate"><input type="hidden" name="p" value="${esc1(p)}"><input type="hidden" name="c" value="${esc1(c)}"><label for="note">${ask}</label><textarea id="note" name="note" maxlength="2000"></textarea><button type="submit">Send</button></form>`);
+}
+function esc1(s) { return String(s || "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), origin = request.headers.get("Origin") || "";
     const headers = cors(origin, env);
     if (url.pathname === "/health") return new Response("ok");
+    // Twilio and the rating links in emails call these directly (no browser Origin).
+    if (url.pathname === "/voice/script") return Response.json(voiceScript(), { headers: { "Access-Control-Allow-Origin": "*" } });
+    if (url.pathname.startsWith("/voice/")) return voice(request, env, url, ctx);
+    if (url.pathname === "/rate") return rate(request, env, url);
     if (!headers) return new Response("Forbidden", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     // Staff with the right passcode skip the rate limit; wrong passcodes count against it.

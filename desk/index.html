@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/logo-on-white.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/brain.js" defer></script>
 <script src="../assets/desk.js" defer></script>
 </head>
 <body class="lab lab-desk">
@@ -44,17 +45,36 @@
     <p class="gate-err" id="desk-err" role="alert" hidden></p>
   </form>
   <div class="desk-app" id="desk-app" data-endpoint="https://governor-concierge.governor-concierge-worker.workers.dev" hidden>
+    <div class="desk-metrics">
+      <div class="m-period" role="group" aria-label="Period"><button type="button" data-p="today">Today</button><button type="button" data-p="month">This month</button><button type="button" data-p="all" class="is-on">All time</button></div>
+      <div class="m-cards">
+        <div class="m-card"><p class="m-k">1 · Volume</p><p class="m-v" id="m-vol">–</p><p class="m-s" id="m-vol-s"></p></div>
+        <div class="m-card"><p class="m-k">2 · Time to respond</p><p class="m-v" id="m-ttr">–</p><p class="m-s" id="m-ttr-s"></p></div>
+        <div class="m-card"><p class="m-k">3 · Satisfaction</p><p class="m-v" id="m-sat">–</p><p class="m-s" id="m-sat-s"></p></div>
+      </div>
+    </div>
+    <div class="desk-ring" id="desk-ring" hidden></div>
     <div class="desk-bar">
-      <button type="button" class="desk-btn" id="desk-refresh">Refresh</button>
+      <label class="desk-filter">Show <select id="desk-view"><option value="open">Open</option><option value="all">All</option><option value="done">Responded and closed</option></select></label>
+      <label class="desk-filter">Type <select id="desk-ch"><option value="">Calls and messages</option><option>Call</option><option>Message</option></select></label>
       <label class="desk-filter">Urgency <select id="desk-urg"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
       <span class="desk-count" id="desk-count"></span>
-      <button type="button" class="desk-btn desk-out" id="desk-out">Lock</button>
+      <span class="desk-right"><button type="button" class="desk-btn" id="desk-sim">Simulate a call</button>
+      <button type="button" class="desk-btn" id="desk-refresh">Refresh</button>
+      <button type="button" class="desk-link" id="desk-me"></button>
+      <button type="button" class="desk-btn" id="desk-out">Lock</button></span>
     </div>
     <div class="desk-panes">
       <ul class="desk-list" id="desk-list" aria-label="Problems"></ul>
       <article class="desk-detail" id="desk-detail" aria-live="polite"><p class="desk-empty">Select a problem to see the details.</p></article>
     </div>
   </div>
+  <dialog class="sim" id="sim" aria-labelledby="sim-h">
+    <div class="sim-head"><h2 id="sim-h">Simulate an inbound call</h2><button type="button" class="sim-x" aria-label="Close">&times;</button></div>
+    <p class="lab-note">Plays the phone line's real script. You answer as the caller. The call lands in the desk exactly like a real one.</p>
+    <div class="sim-log" id="sim-log"></div>
+    <form class="sim-form" id="sim-form"></form>
+  </dialog>
 </div></section>
 
 </main>

@@ -192,6 +192,7 @@
   }
 
   // Talk to a person: a small version of the site's "Call us / Tell us about your problem" box.
+  var officeOpen = true, nextOpen = "tomorrow";
   var dlg = document.getElementById("person"), pform = document.getElementById("person-form"), pdone = document.getElementById("person-done");
   function openNow() {
     var el = document.getElementById("open-now");
@@ -202,6 +203,7 @@
     var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
     var wk = day >= 1 && day <= 5, open = wk && mins >= 480 && mins < 1020;
     var next = wk && mins < 480 ? "today" : day >= 1 && day <= 4 ? "tomorrow" : "Monday";
+    officeOpen = open; nextOpen = next;
     el.className = "open-now " + (open ? "is-open" : "is-closed");
     el.querySelector(".open-txt").textContent = open ? "Open now until 5pm" : "Closed now. We open " + next + " at 8am";
   }
@@ -221,7 +223,7 @@
     // Log the click on this chat's GS-Questions row (only AI-answered chats are logged).
     if (ENDPOINT && history.length) fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat: CHAT, person: true }) }).catch(function () {});
-    pform.hidden = false; pdone.hidden = true; pform.reset();
+    pform.hidden = false; pdone.hidden = true; pform.reset(); dlg.classList.remove("is-sent");
     pform.elements.problem.value = (m && m.getAttribute("data-q")) || "";
     openNow();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -238,10 +240,19 @@
       var btn = pform.querySelector("button[type=submit]");
       var done = function (note) {
         btn.disabled = false;
+        dlg.classList.add("is-sent");
         pform.hidden = true; pdone.hidden = false;
-        pdone.innerHTML = '<p class="sent"><strong>Thanks, ' + esc(t.name) + ".</strong> We got your message. Your reference number is " + esc(id) +
-          '.</p><p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
+        var first = esc(String(t.name || "").split(" ")[0]);
+        var next = officeOpen ? "A member of our Constituent Services team will email you at <strong>" + esc(t.email) + "</strong>, usually within one business day."
+          : "We're closed right now. A member of our team will email you at <strong>" + esc(t.email) + "</strong> after we open " + (nextOpen === "Monday" ? "on Monday" : nextOpen) + " at 8am.";
+        pdone.innerHTML = '<div class="sent-check" aria-hidden="true">&#10003;</div>' +
+          '<h3 class="sent-h">Thanks, ' + first + ". We've got it.</h3>" +
+          '<p class="sent-ref">Your reference number is <strong>' + esc(id) + "</strong>.</p>" +
+          '<div class="sent-next"><p class="sent-label">What happens next</p><p>' + next + "</p>" +
+          "<p>If it gets more urgent, call us at <a href=\"tel:+14012222080\">(401) 222-2080</a>, weekdays 8am to 5pm. In an emergency, call 911.</p></div>" +
+          '<p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
         document.getElementById("person-ok").addEventListener("click", function () { dlg.close(); });
+        document.getElementById("person-ok").focus();
       };
       if (!ENDPOINT) { keep(t); done("Prototype: nothing was sent. This request is saved in your browser."); return; }
       btn.disabled = true;
