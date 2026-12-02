@@ -234,19 +234,31 @@
       ev.preventDefault();
       var d = new FormData(pform), id = "CS-" + String(Date.now()).slice(-5);
       var t = { id: id, created: new Date().toISOString(), channel: "Chat", status: "New", name: d.get("name"), email: d.get("email"),
-                phone: d.get("phone"), town: d.get("town"), topic: d.get("topic"), question: d.get("problem"), transcript: history.slice() };
+                phone: d.get("phone"), town: d.get("town"), question: d.get("problem"), transcript: history.slice() };
+      var btn = pform.querySelector("button[type=submit]");
       var done = function (note) {
+        btn.disabled = false;
         pform.hidden = true; pdone.hidden = false;
         pdone.innerHTML = '<p class="sent"><strong>Thanks, ' + esc(t.name) + ".</strong> We got your message. Your reference number is " + esc(id) +
           '.</p><p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
         document.getElementById("person-ok").addEventListener("click", function () { dlg.close(); });
       };
-      if (ENDPOINT) {
-        fetch(ENDPOINT + "/handoff", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t) })
-          .then(function (res) { if (!res.ok) throw 0; return res.json(); })
-          .then(function (j) { id = j.id || id; done("Prototype: this went to the test Service Desk."); })
-          .catch(function () { keep(t); done("Prototype: saved in your browser (the desk couldn't be reached)."); });
-      } else { keep(t); done("Prototype: nothing was sent. This request is saved in your browser for the Desk."); }
+      if (!ENDPOINT) { keep(t); done("Prototype: nothing was sent. This request is saved in your browser."); return; }
+      btn.disabled = true;
+      // Same path as the website's "Have a problem" form: it lands in GS-Problems for the Service Desk.
+      B.load(pre).then(function () { return B.ask(t.question + (t.town ? " " + t.town : ""), { max: 5 }); }).catch(function () { return { results: [] }; })
+        .then(function (r) {
+          var f = new FormData();
+          f.append("name", t.name || ""); f.append("email", t.email || ""); f.append("phone", t.phone || ""); f.append("city", t.town || "");
+          f.append("problem", t.question || ""); f.append("from", "Ask"); f.append("chat", CHAT); f.append("confident", r.confident ? "1" : "0");
+          f.append("passages", JSON.stringify((r.results || []).map(function (x, i) {
+            return { n: i + 1, source: x.source.name, title: x.passage.title, url: x.passage.url, text: passageText(x.passage, 1500) }; })));
+          if (r.safety) f.append("safety", r.safety);
+          return fetch(ENDPOINT + "/problem", { method: "POST", body: f });
+        })
+        .then(function (res) { if (!res.ok) throw 0; return res.json(); })
+        .then(function (j) { id = j.id || id; done("Prototype: this went to the test Service Desk."); })
+        .catch(function () { keep(t); done("Prototype: saved in your browser (the desk couldn't be reached)."); });
     });
   }
   function keep(t) {

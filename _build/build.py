@@ -29,7 +29,7 @@ APRA = "https://governor.ri.gov/apra-request"
 # Prototype links: Home, Ask, Brain, Desk, inside the yellow prototype strip at the top of
 # every page. Not part of the proposed public design. _build/check_public.py strips them
 # when it checks that the public pages are unchanged.
-PROTO = [("", "Home"), ("ask/", "Ask"), ("brain/", "Brain"), ("desk/", "Desk")]
+PROTO = [("", "Home"), ("ask/", "Ask"), ("desk/", "Desk"), ("brain/", "Brain")]
 
 
 def proto_links(path, pre):
@@ -42,7 +42,7 @@ def proto_links(path, pre):
     return f'<nav class="proto-links" aria-label="Prototype pages"><ul>{"".join(items)}</ul></nav>'
 
 
-def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
+def page(path, title, body, desc="", forms=False, pre=None, out_file=None, extra_js=()):
     depth = path.count("/")
     if pre is None:
         pre = "../" * depth
@@ -60,6 +60,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None):
     nav_html = "\n          ".join(nav)
     full_title = SITE if not title else f"{title} | {SITE}"
     script = f'\n<script src="{pre}assets/forms.js" defer></script>' if forms else ""
+    script += "".join(f'\n<script src="{pre}assets/{j}" defer></script>' for j in extra_js)
     # Every page has the footer "Get updates" Zite embed, so always load the Fillout script.
     script += '\n<script src="https://server.fillout.com/embed/v1/" defer></script>'
     html = f"""<!doctype html>
@@ -223,6 +224,43 @@ def form(fid, title, routes_to, fields, submit="Submit", intro="", fillout=None,
     <h3>Thank you. We got it.</h3>
     <p>We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
     <p class="proto-note">Prototype: nothing was sent. In production this goes to {routes_to}.</p>
+  </div>
+</section>"""
+
+
+PROBLEM_ENDPOINT = "https://governor-concierge.governor-concierge-worker.workers.dev"
+
+
+def live_problem_form():
+    """Have a problem: a live prototype form. Posts to the Worker, which saves a GS-Problems row in
+    Notion and has Claude draft the answer, review, Area, urgency and a reply for the Desk."""
+    fid = "problem-form"
+    fields = "\n".join([
+        field("p-name", "Name", req=True, auto="name"),
+        field("p-email", "Email", "email", req=True, auto="email"),
+        field("p-phone", "Phone", "tel", auto="tel"),
+        field("p-city", "City or town", auto="address-level2"),
+        field("p-problem", "What's going on?", "textarea", req=True, full=True,
+              hint="Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number."),
+        field("p-file", "Attachment", "file", full=True, accept="image/*,application/pdf",
+              hint="A photo, letter or screenshot can help. PDF or image, up to 5 MB."),
+    ])
+    return f"""<section class="form-wrap" aria-labelledby="{fid}-h">
+  <h2 id="{fid}-h">Tell us about your problem</h2>
+  <p class="lead-sm">Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.</p>
+  <p class="proto-note"><strong>Prototype:</strong> this form saves to a test database for the Service Desk. Please use test details only.</p>
+  <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
+  <form class="mock-form" id="{fid}" novalidate data-live="problem" data-endpoint="{PROBLEM_ENDPOINT}">
+    <div class="err-summary" role="alert" tabindex="-1" hidden></div>
+    <div class="fields">
+{fields}
+    </div>
+    <button class="btn btn-blue" type="submit">Send to the Governor's office</button>
+  </form>
+  <div class="confirm" id="{fid}-done" tabindex="-1" hidden>
+    <h3>Thank you. We got it.</h3>
+    <p>Your reference number is <strong class="ref-id"></strong>. We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
+    <p class="confirm-extra"></p>
   </div>
 </section>"""
 
@@ -419,16 +457,7 @@ def build():
         lis = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in links)
         groups.append(f'<details class="acc"><summary>{icon(ico, "ico ico-sm")}<span class="acc-t"><h3>{name}</h3>'
                       f'<span class="acc-sub">{agency}</span></span></summary><ul class="link-list">{lis}</ul></details>')
-    problem = form("problem-form", "Tell us about your problem",
-                   "the Governor's Constituent Services Office (today this form feeds the office's IQ case system)",
-                   contact_fields() + [
-                       field("method", "How should we reach you?", "radios", req=True, options=["Email", "Phone"]),
-                       field("topic", "What is it about?", "select", req=True, options=PROBLEM_TOPICS),
-                       field("message", "What's going on?", "textarea", req=True, full=True,
-                             hint="Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number."),
-                   ], submit="Send to the Governor's office",
-                   intro="Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.",
-                   fillout="x6gg5xL18gus", dest="Constituent Requests")
+    problem = live_problem_form()
     page("how-can-we-help/", "How Can We Help You", f"""
 <section class="page-head"><div class="wrap"><p class="eyebrow">Constituent services</p><h1>How can we help you?</h1>
 <p class="lead">Our Constituent Services Office is here to serve all Rhode Islanders. Choose what you need below.</p></div></section>
@@ -457,7 +486,7 @@ def build():
   {"".join(groups)}
 </div></section>
 
-""", desc="Get help from the Governor's Constituent Services Office.", forms=True)
+""", desc="Get help from the Governor's Constituent Services Office.", forms=True, extra_js=("brain.js", "problem.js"))
 
     invite = form("invite-form", "Event request", "the Governor's Scheduling Office",
                   [field("host", "Host or organization", req=True, full=True, auto="organization"),

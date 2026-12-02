@@ -1,0 +1,58 @@
+/* Have a problem (live prototype form).
+
+   1. The brain (assets/brain.js) finds the best passages for the problem, the same way Ask does.
+   2. The form, any attachment and those passages go to the Worker (POST /problem).
+   3. The Worker saves a GS-Problems row in Notion and returns its reference number right away.
+      Claude then writes the answer, review, Area, urgency and a draft reply in the background,
+      for staff to see in the Service Desk. */
+(function () {
+  "use strict";
+  var B = window.Brain, form = document.getElementById("problem-form");
+  if (!form) return;
+  var pre = (document.querySelector('link[rel="stylesheet"][href$="assets/site.css"]') || {}).getAttribute("href").replace("assets/site.css", "");
+  var ENDPOINT = (form.getAttribute("data-endpoint") || "").replace(/\/$/, "");
+  var MAX = 5 * 1024 * 1024;
+  // Load the brain once the resident starts typing, so it's ready by the time they send.
+  var warm = function () { if (B) B.load(pre).catch(function () {}); form.removeEventListener("focusin", warm); };
+  form.addEventListener("focusin", warm);
+
+  function search(text, city) {
+    if (!B) return Promise.resolve({ results: [] });
+    return B.load(pre).then(function () { return B.ask(text + (city ? " " + city : ""), { max: 5 }); })
+      .catch(function () { return { results: [] }; });
+  }
+
+  window.ProblemForm = {
+    submit: function (f) {
+      var get = function (id) { var el = f.querySelector("#" + id); return el ? el.value.trim() : ""; };
+      var fileEl = f.querySelector("#p-file"), file = fileEl && fileEl.files[0];
+      if (file && file.size > MAX) return Promise.reject(new Error("The attachment is over 5 MB. Please send a smaller file."));
+      if (file && !/^(image\/|application\/pdf$)/.test(file.type)) return Promise.reject(new Error("Please attach a PDF or an image."));
+      if (!ENDPOINT) return Promise.reject(new Error("The service desk isn't connected."));
+      var text = get("p-problem"), city = get("p-city");
+      return search(text, city).then(function (r) {
+        var passages = (r.results || []).map(function (x, i) {
+          var t = x.passage.text.replace(/\s+/g, " ").trim().slice(0, 1500);
+          return { n: i + 1, source: x.source.name, title: x.passage.title, url: x.passage.url, text: t };
+        });
+        var d = new FormData();
+        d.append("name", get("p-name")); d.append("email", get("p-email")); d.append("phone", get("p-phone"));
+        d.append("city", city || (r.town ? r.town.town : "")); d.append("problem", text); d.append("from", "Website form");
+        d.append("confident", r.confident ? "1" : "0"); d.append("passages", JSON.stringify(passages));
+        if (r.safety) d.append("safety", r.safety);
+        if (file) d.append("file", file, file.name);
+        return fetch(ENDPOINT + "/problem", { method: "POST", body: d }).then(function (res) {
+          if (res.status === 429) throw new Error("Too many messages from this connection. Please wait a few minutes, or call (401) 222-2080.");
+          if (!res.ok) throw new Error("Something went wrong. Please try again, or call (401) 222-2080.");
+          return res.json();
+        }).then(function (j) {
+          var note = "";
+          if (r.safety === "911") note = "<strong>If this is an emergency, call 911 now.</strong>";
+          else if (r.safety === "988") note = "<strong>You're not alone. Call or text 988</strong>, any time, day or night.";
+          if (j.fileNote) note += (note ? " " : "") + "Your attachment couldn't be saved, so please have it ready when we follow up.";
+          return { id: j.id, note: note };
+        });
+      });
+    }
+  };
+})();

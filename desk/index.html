@@ -12,12 +12,13 @@
 <link rel="icon" type="image/svg+xml" href="../assets/logo-on-white.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/lab.css">
+<script src="../assets/desk.js" defer></script>
 </head>
-<body class="lab ">
+<body class="lab lab-desk">
 <a class="skip" href="#main">Skip to main content</a>
 
 <section class="proto-banner" aria-label="Prototype notice">
-  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.<nav class="proto-links" aria-label="Prototype pages"><ul><li><a href="../">Home</a></li><li><a href="../ask/">Ask</a></li><li><a href="../brain/">Brain</a></li><li><a href="../desk/" aria-current="page">Desk</a></li></ul></nav></div>
+  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.<nav class="proto-links" aria-label="Prototype pages"><ul><li><a href="../">Home</a></li><li><a href="../ask/">Ask</a></li><li><a href="../desk/" aria-current="page">Desk</a></li><li><a href="../brain/">Brain</a></li></ul></nav></div>
 </section>
 
 <header class="lab-top">
@@ -27,18 +28,32 @@
 <main id="main" tabindex="-1" class="lab-main">
 
 <section class="band desk-uc-band"><div class="wrap">
-  <details class="desk-uc" open>
+  <details class="desk-uc">
     <summary><h2>What the desk does</h2><span class="uc-count">12 use cases</span></summary>
     <p class="lab-note">Draft for review. Each use case says how the desk handles it and the value it adds.</p>
     <ol class="uc-list"><li class="uc"><h3><span class="uc-n">1</span>One queue for every channel</h3><p><strong>How it works:</strong> Web form messages, Ask hand-offs, phone calls, email, mail and walk-ins all land in one list, each with an owner and a status.</p><p><strong>Value:</strong> Nothing gets lost in an inbox or on a sticky note, and anyone on the team can see what&#x27;s open.</p></li><li class="uc"><h3><span class="uc-n">2</span>AI triage</h3><p><strong>How it works:</strong> When a request arrives, the desk suggests a topic, the agency, the city or town, an urgency level and who should own it. Staff confirm or change it.</p><p><strong>Value:</strong> Requests reach the right person faster, without someone hand-sorting every message.</p></li><li class="uc"><h3><span class="uc-n">3</span>AI-drafted replies, approved by staff</h3><p><strong>How it works:</strong> For each request the brain drafts a reply from the approved sources, with citations. Staff edit and send it. Nothing goes out without a person.</p><p><strong>Value:</strong> Faster, consistent and accurate answers, with the time saved going to the hard cases.</p></li><li class="uc"><h3><span class="uc-n">4</span>Warm referrals to agencies, towns and 211</h3><p><strong>How it works:</strong> Refer a case to a named liaison at an agency, a city or town, or 211. The desk keeps it open until the liaison reports back.</p><p><strong>Value:</strong> Residents aren&#x27;t just handed a phone number, and the office can show the issue actually got resolved.</p></li><li class="uc"><h3><span class="uc-n">5</span>Phone calls, logged live</h3><p><strong>How it works:</strong> Staff log a call while they're on it, with an "Ask the brain" panel beside the call notes for quick answers.</p><p><strong>Value:</strong> More questions answered on the first call, and phone work counts in the numbers.</p></li><li class="uc"><h3><span class="uc-n">6</span>Constituent history</h3><p><strong>How it works:</strong> Opening a request shows that person's earlier requests and how each one was resolved.</p><p><strong>Value:</strong> Staff have context right away, and residents don&#x27;t have to repeat themselves.</p></li><li class="uc"><h3><span class="uc-n">7</span>Status, response clock and follow-ups</h3><p><strong>How it works:</strong> Every request shows how long it has waited. The desk flags anything near the response target and reminds owners about follow-ups.</p><p><strong>Value:</strong> Nobody waits too long, and the office can meet a published response standard.</p></li><li class="uc"><h3><span class="uc-n">8</span>Special requests routed to the right team</h3><p><strong>How it works:</strong> Citations, proclamations and invitations to the Governor go to their own queues: scheduling, citations and so on.</p><p><strong>Value:</strong> Constituent Services stays focused on problems, and these requests still get tracked.</p></li><li class="uc"><h3><span class="uc-n">9</span>Escalation flags</h3><p><strong>How it works:</strong> Flag cases that are urgent, sensitive, involve an elected official or the press, or need the Governor's attention. Flagged cases go to senior staff.</p><p><strong>Value:</strong> The right people see the right cases early, before anything is a surprise.</p></li><li class="uc"><h3><span class="uc-n">10</span>Approved replies teach the brain</h3><p><strong>How it works:</strong> When staff send a good reply to a common question, they can add it to the brain's approved answers in one click.</p><p><strong>Value:</strong> Ask and the drafts get better every week, from the team&#x27;s real work.</p></li><li class="uc"><h3><span class="uc-n">11</span>Insights</h3><p><strong>How it works:</strong> Live view of the three numbers (volume, time to respond, satisfaction), what people ask about by topic and town, and what the brain couldn't answer.</p><p><strong>Value:</strong> Leadership sees what Rhode Islanders need, where agencies are falling short, and where to fix the website or the brain.</p></li><li class="uc"><h3><span class="uc-n">12</span>Privacy and access</h3><p><strong>How it works:</strong> Sign-in with helenatransition.com accounts, access by role, an audit trail of who did what, and only the personal details needed.</p><p><strong>Value:</strong> Resident information is protected and the office can show it handles it responsibly.</p></li></ol>
   </details>
 </div></section>
 
-<section class="band band-alt"><div class="wrap">
-  <h2>Service desk</h2>
-  <div class="desk-gate">
-    <p><strong>Sign-in required.</strong> The working desk will sit here for people with a helenatransition.com account. It reads and writes the Governor-site [TEST] Constituent Requests database, so requests from the website form and from Ask show up here.</p>
-    <p class="lab-note">Being set up. It's built against the use cases above once they're agreed.</p>
+<section class="band band-alt desk-band"><div class="wrap">
+  <div class="desk-head"><h2>Service desk</h2><p class="lab-note">Problems from the website form and from Ask. Test data only.</p></div>
+  <form class="desk-gate" id="desk-gate" hidden>
+    <p><strong>Staff only.</strong> Enter the desk passcode.</p>
+    <div class="gate-row"><label class="sr" for="desk-key">Passcode</label><input id="desk-key" type="password" autocomplete="current-password" required>
+    <button class="btn btn-blue" type="submit">Open desk</button></div>
+    <p class="gate-err" id="desk-err" role="alert" hidden></p>
+  </form>
+  <div class="desk-app" id="desk-app" data-endpoint="https://governor-concierge.governor-concierge-worker.workers.dev" hidden>
+    <div class="desk-bar">
+      <button type="button" class="desk-btn" id="desk-refresh">Refresh</button>
+      <label class="desk-filter">Urgency <select id="desk-urg"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <span class="desk-count" id="desk-count"></span>
+      <button type="button" class="desk-btn desk-out" id="desk-out">Lock</button>
+    </div>
+    <div class="desk-panes">
+      <ul class="desk-list" id="desk-list" aria-label="Problems"></ul>
+      <article class="desk-detail" id="desk-detail" aria-live="polite"><p class="desk-empty">Select a problem to see the details.</p></article>
+    </div>
   </div>
 </div></section>
 

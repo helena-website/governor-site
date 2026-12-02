@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 <script src="../assets/forms.js" defer></script>
+<script src="../assets/brain.js" defer></script>
+<script src="../assets/problem.js" defer></script>
 <script src="https://server.fillout.com/embed/v1/" defer></script>
 <script src="../assets/translate.js" defer></script>
 </head>
@@ -20,7 +22,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 
 <section class="proto-banner" aria-label="Prototype notice">
-  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.<nav class="proto-links" aria-label="Prototype pages"><ul><li><a href="../">Home</a></li><li><a href="../ask/">Ask</a></li><li><a href="../brain/">Brain</a></li><li><a href="../desk/">Desk</a></li></ul></nav></div>
+  <div class="wrap"><strong>Prototype for review.</strong> Not an official State of Rhode Island website.<nav class="proto-links" aria-label="Prototype pages"><ul><li><a href="../">Home</a></li><li><a href="../ask/">Ask</a></li><li><a href="../desk/">Desk</a></li><li><a href="../brain/">Brain</a></li></ul></nav></div>
 </section>
 
 <header class="top">
@@ -68,7 +70,25 @@
   <section class="form-wrap" aria-labelledby="problem-form-h">
   <h2 id="problem-form-h">Tell us about your problem</h2>
   <p class="lead-sm">Tell us what's going on. A real person on our Constituent Services team reads every message, and we will look into it and get back to you.</p>
-  <div class="fillout-embed" data-fillout-id="x6gg5xL18gus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize style="width:100%;min-height:600px"></div>
+  <p class="proto-note"><strong>Prototype:</strong> this form saves to a test database for the Service Desk. Please use test details only.</p>
+  <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
+  <form class="mock-form" id="problem-form" novalidate data-live="problem" data-endpoint="https://governor-concierge.governor-concierge-worker.workers.dev">
+    <div class="err-summary" role="alert" tabindex="-1" hidden></div>
+    <div class="fields">
+<div class="field"><label for="p-name">Name <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="text" id="p-name" name="p-name" autocomplete="name" required></div>
+<div class="field"><label for="p-email">Email <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><input type="email" id="p-email" name="p-email" autocomplete="email" required></div>
+<div class="field"><label for="p-phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="p-phone" name="p-phone" autocomplete="tel"></div>
+<div class="field"><label for="p-city">City or town <span class="opt">(optional)</span></label><input type="text" id="p-city" name="p-city" autocomplete="address-level2"></div>
+<div class="field full"><label for="p-problem">What's going on? <span class="req" aria-hidden="true">*</span><span class="sr">(required)</span></label><p class="hint" id="p-problem-hint">Tell us what happened, which agency you've worked with, and any case or confirmation number. Please don't include your full Social Security number.</p><textarea id="p-problem" name="p-problem" rows="6" required aria-describedby="p-problem-hint"></textarea></div>
+<div class="field full"><label for="p-file">Attachment <span class="opt">(optional)</span></label><p class="hint" id="p-file-hint">A photo, letter or screenshot can help. PDF or image, up to 5 MB.</p><input type="file" id="p-file" name="p-file" accept="image/*,application/pdf" aria-describedby="p-file-hint"></div>
+    </div>
+    <button class="btn btn-blue" type="submit">Send to the Governor's office</button>
+  </form>
+  <div class="confirm" id="problem-form-done" tabindex="-1" hidden>
+    <h3>Thank you. We got it.</h3>
+    <p>Your reference number is <strong class="ref-id"></strong>. We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
+    <p class="confirm-extra"></p>
+  </div>
 </section>
 </div></section>
 
