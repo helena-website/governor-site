@@ -87,6 +87,10 @@ body.lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubb
 .msg-actions{display:flex;align-items:center;gap:2px;margin-top:2px}
 .act-person{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.85rem;font-weight:500;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:8px;padding:5px 10px;min-height:32px;cursor:pointer}
 .act-person:hover{background:var(--bubble)}
+.survey{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:.85rem;color:var(--muted,#6b6a65)}
+.survey>span{margin-right:4px}
+.survey-b{font:inherit;font-size:.85rem;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
+.survey-b:hover{background:var(--bubble)}
 .safety{background:#FCE8E6;border-left:4px solid var(--err);border-radius:8px;padding:12px 14px;font-size:.95rem}
 .msg-small{font-size:.85rem;color:var(--ink-2)}
 .btn-send-person{font:inherit;font-weight:600;font-size:.9rem;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:42px;cursor:pointer}

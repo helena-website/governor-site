@@ -8,6 +8,8 @@
       (Layer A), so the prototype always works.
 
    Emergencies (911) and crisis (988) are answered here and never reach the model.
+   The first answer of each chat is logged by the Worker (GS-Questions in Notion) and gets a one-click
+   "Was this helpful?" survey; the click goes to the Worker's /feedback with this chat's random id.
    "Talk to a person" saves a request in this browser (localStorage "concierge.tickets"), or sends it
    to the Desk through the Worker when one is set. */
 (function () {
@@ -21,6 +23,8 @@
   var meta = document.querySelector('meta[name="ask-endpoint"]');
   var ENDPOINT = meta && meta.content ? meta.content.replace(/\/$/, "") : "";
   var esc = B.esc, answers = {}, history = [], busy = false;
+  // A random id for this chat only: no name, no tracking across visits. Links survey clicks to the logged row.
+  var CHAT = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).toLowerCase();
 
   var mode = document.getElementById("chat-mode");
   if (mode) mode.textContent = ENDPOINT ? "AI answers from the brain" : "Search mode: answers quote the brain's sources (AI not connected yet)";
@@ -120,7 +124,8 @@
     var hist = history.slice(-6).map(function (m) { return { role: m.role, content: m.content }; });
     fetch(ENDPOINT + "/ask", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text, town: r.town ? r.town.town : null, passages: passages, history: hist })
+      body: JSON.stringify({ question: text, town: r.town ? r.town.town : null, passages: passages, history: hist,
+                             chat: CHAT, first: history.length === 0, confident: !!r.confident })
     }).then(function (res) {
       if (!res.ok || !res.body) throw new Error("ask " + res.status);
       var reader = res.body.getReader(), dec = new TextDecoder();
@@ -145,8 +150,10 @@
     bot.setAttribute("data-q", text);
     body.innerHTML = '<div class="thinking"><img class="seal" src="' + pre + 'assets/logo-on-white.svg" alt=""><span class="sr">Thinking</span></div>';
 
-    function finish(answerText, cites) {
-      body.innerHTML = '<div class="answer">' + render(answerText, cites) + "</div>" + sourcesHtml(cites) + actions();
+    function finish(answerText, cites, viaAI) {
+      var survey = viaAI && history.length === 0 ? '<div class="survey" role="group" aria-label="Was this helpful?"><span>Was this helpful?</span>' +
+        RATINGS.map(function (x) { return '<button type="button" class="survey-b" data-r="' + x + '">' + x + "</button>"; }).join("") + "</div>" : "";
+      body.innerHTML = '<div class="answer">' + render(answerText, cites) + "</div>" + sourcesHtml(cites) + actions() + survey;
       bot.setAttribute("data-text", answerText);
       history.push({ role: "user", content: text }, { role: "assistant", content: answerText });
       busy = false; send.disabled = false; scrollDown();
@@ -170,7 +177,7 @@
         scrollDown();
       }
       function local() { acc = ""; started = false; typeOut(localAnswer(r), chunk, function () { finish(acc, cites); }); }
-      if (ENDPOINT) aiAnswer(text, r, chunk, function () { finish(acc, cites); }, function () { if (!acc) local(); else finish(acc, cites); });
+      if (ENDPOINT) aiAnswer(text, r, chunk, function () { finish(acc, cites, true); }, function () { if (!acc) local(); else finish(acc, cites); });
       else setTimeout(local, 350);
     }).catch(function () {
       body.innerHTML = "<p>Sorry, I couldn't load my sources. Please call Constituent Services at (401) 222-2080.</p>";
@@ -192,6 +199,15 @@
     el.className = "open-now " + (open ? "is-open" : "is-closed");
     el.querySelector(".open-txt").textContent = open ? "Open now until 5pm" : "Closed now. We open " + next + " at 8am";
   }
+  var RATINGS = ["Good", "Okay", "Bad"];
+  log.addEventListener("click", function (e) {
+    var b = e.target.closest(".survey-b");
+    if (!b) return;
+    var box = b.closest(".survey");
+    box.innerHTML = "<span>Thanks for the feedback.</span>";
+    fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat: CHAT, rating: b.getAttribute("data-r") }) }).catch(function () {});
+  });
   log.addEventListener("click", function (e) {
     var b = e.target.closest(".act-person");
     if (!b || !dlg) return;
