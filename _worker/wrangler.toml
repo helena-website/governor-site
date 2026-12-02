@@ -1,0 +1,11 @@
+# Cloudflare Worker for the concierge prototype: AI answers for /ask/ (and, next, the Desk API).
+# Deploy under the helenatransition.com Cloudflare account:  npx wrangler deploy
+# Secrets (never in the repo):  npx wrangler secret put ANTHROPIC_API_KEY
+name = "governor-concierge"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://helena-website.github.io,http://localhost:8765"
+MODEL = "claude-opus-5-5"

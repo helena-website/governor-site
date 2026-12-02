@@ -104,7 +104,7 @@ def coming_body(points, note):
 """
 
 
-# The Worker that writes AI answers (worker/). Empty means search mode (Layer A) only.
+# The Worker that writes AI answers (_worker/). Empty means search mode (Layer A) only.
 ASK_ENDPOINT = ""
 
 SPARK = ('<svg class="spark-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" '
