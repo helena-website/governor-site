@@ -160,12 +160,35 @@ def desk_body():
 # The Worker that writes AI answers (_worker/). Empty means search mode (Layer A) only.
 ASK_ENDPOINT = ""
 
-SPARK = ('<svg class="spark-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" '
-         'stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>')
+SEAL = '<img class="seal" src="{pre}assets/logo-on-white.svg" alt="" width="40" height="41">'
 
 STARTERS = [("Lost my job", "I lost my job. What do I do?"), ("Pothole in Warwick", "There's a pothole on my street in Warwick. Who fixes it?"),
             ("Renew a license", "How do I renew my driver's license?"), ("Heating bill help", "Can I get help paying my heating bill?"),
             ("Apply for SNAP", "How do I apply for SNAP?")]
+
+
+def person_dialog():
+    import sys
+    topics = getattr(sys.modules.get("__main__"), "PROBLEM_TOPICS", []) or ["Something else"]
+    opts = '<option value="">Choose one</option>' + "".join(f"<option>{esc(t)}</option>" for t in topics)
+    return f"""<dialog class="person" id="person" aria-labelledby="person-h">
+  <div class="person-head"><h2 id="person-h">Talk to a person</h2><button type="button" class="person-x" aria-label="Close">&times;</button></div>
+  <div class="person-call">
+    <p><strong>Call Constituent Services</strong> at <a href="tel:+14012222080">(401) 222-2080</a>, Monday to Friday, 8am to 5pm.</p>
+    <p class="open-now" id="open-now"><span class="dot" aria-hidden="true"></span><span class="open-txt"></span></p>
+  </div>
+  <form class="person-form" id="person-form">
+    <p class="person-or">Or send us a message. A real person reads every one and gets back to you.</p>
+    <div class="pf-row"><label>Name *<input name="name" autocomplete="name" required></label>
+    <label>Email *<input name="email" type="email" autocomplete="email" required></label></div>
+    <div class="pf-row"><label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Your city or town *<input name="town" autocomplete="address-level2" required></label></div>
+    <label>What is it about? *<select name="topic" required>{opts}</select></label>
+    <label>What's the problem? *<textarea name="problem" rows="3" required></textarea></label>
+    <div class="pf-go"><button type="submit" class="btn-send-person">Submit</button></div>
+  </form>
+  <div class="person-done" id="person-done" hidden></div>
+</dialog>"""
 
 
 def ask_body():
@@ -174,7 +197,7 @@ def ask_body():
 <div class="chat" id="chat">
   <div class="chat-log" id="chat-log" aria-live="polite">
     <div class="chat-empty" id="chat-empty">
-      <p class="chat-hello">{SPARK}<span>How can we help you today?</span></p>
+      <p class="chat-hello">{SEAL}<span>How can we help you today?</span></p>
     </div>
   </div>
   <div class="chat-dock">
@@ -187,9 +210,10 @@ def ask_body():
       </div>
     </form>
     <div class="chat-starters">{starters}</div>
-    <p class="chat-foot">Automated assistant. It answers only from the brain's approved sources and can make mistakes, so check the sources. For an emergency, call 911. Prototype: nothing you type is stored.</p>
+    <p class="chat-foot">AI can make mistakes. It only uses official Rhode Island state, city and town websites (<a href="{{pre}}brain/">see the list</a>). In an emergency, call 911.</p>
   </div>
 </div>
+{person_dialog()}
 """
 
 

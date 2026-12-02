@@ -83,14 +83,10 @@
   }
 
   var ICON = {
-    copy: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
-    retry: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     person: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
   };
   function actions() {
-    return '<div class="msg-actions"><button type="button" class="act act-copy" title="Copy">' + ICON.copy + '<span class="sr">Copy</span></button>' +
-      '<button type="button" class="act act-retry" title="Retry">' + ICON.retry + '<span class="sr">Retry</span></button>' +
-      '<button type="button" class="act-person">' + ICON.person + "Talk to a person</button></div>";
+    return '<div class="msg-actions"><button type="button" class="act-person">' + ICON.person + "Talk to a person</button></div>";
   }
 
   // Layer A: write the answer from the passages without a model.
@@ -147,7 +143,7 @@
     }
     var bot = reuse || row("bot"), body = bot.querySelector(".msg-body");
     bot.setAttribute("data-q", text);
-    body.innerHTML = '<div class="thinking"><span class="spark" aria-hidden="true"></span><span class="sr">Thinking</span></div>';
+    body.innerHTML = '<div class="thinking"><img class="seal" src="' + pre + 'assets/logo-on-white.svg" alt=""><span class="sr">Thinking</span></div>';
 
     function finish(answerText, cites) {
       body.innerHTML = '<div class="answer">' + render(answerText, cites) + "</div>" + sourcesHtml(cites) + actions();
@@ -182,45 +178,52 @@
     });
   }
 
-  // Copy, retry and Talk to a person.
+  // Talk to a person: a small version of the site's "Call us / Tell us about your problem" box.
+  var dlg = document.getElementById("person"), pform = document.getElementById("person-form"), pdone = document.getElementById("person-done");
+  function openNow() {
+    var el = document.getElementById("open-now");
+    if (!el || !window.Intl) return;
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
+    var wk = day >= 1 && day <= 5, open = wk && mins >= 480 && mins < 1020;
+    var next = wk && mins < 480 ? "today" : day >= 1 && day <= 4 ? "tomorrow" : "Monday";
+    el.className = "open-now " + (open ? "is-open" : "is-closed");
+    el.querySelector(".open-txt").textContent = open ? "Open now until 5pm" : "Closed now. We open " + next + " at 8am";
+  }
   log.addEventListener("click", function (e) {
-    var m = e.target.closest(".msg");
-    if (!m) return;
-    if (e.target.closest(".act-copy")) {
-      var t = (m.getAttribute("data-text") || "").replace(/\s*\[\d+\]/g, "");
-      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
-      var b = e.target.closest(".act-copy"); b.classList.add("done"); setTimeout(function () { b.classList.remove("done"); }, 1200);
-      return;
-    }
-    if (e.target.closest(".act-retry")) { history.splice(-2, 2); ask(m.getAttribute("data-q") || "", m); return; }
-    if (!e.target.closest(".act-person") || log.querySelector(".handoff")) return;
-    var r = row("bot");
-    r.querySelector(".msg-body").innerHTML =
-      "<p>I'll send this to the Governor's Constituent Services team. A real person reads every message and gets back to you, usually within 2 business days.</p>" +
-      '<form class="handoff">' +
-      '<label>What do you need help with?<textarea name="q" rows="3" required>' + esc(m.getAttribute("data-q") || "") + "</textarea></label>" +
-      '<div class="handoff-row"><label>Your name<input name="name" autocomplete="name" required></label>' +
-      '<label>Email or phone<input name="contact" autocomplete="email" required></label></div>' +
-      '<label><span>City or town <span class="opt">(optional)</span></span><input name="town" autocomplete="address-level2"></label>' +
-      '<div class="handoff-go"><button type="submit" class="btn-send-person">Send to a person</button></div></form>';
-    var f = r.querySelector("form");
-    f.addEventListener("submit", function (ev) {
+    var b = e.target.closest(".act-person");
+    if (!b || !dlg) return;
+    var m = b.closest(".msg");
+    pform.hidden = false; pdone.hidden = true; pform.reset();
+    pform.elements.problem.value = (m && m.getAttribute("data-q")) || "";
+    openNow();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    pform.elements.name.focus();
+  });
+  if (dlg) {
+    dlg.querySelector(".person-x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    pform.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var d = new FormData(f), id = "CS-" + String(Date.now()).slice(-5);
-      var t = { id: id, created: new Date().toISOString(), channel: "Chat", status: "New", question: d.get("q"),
-                name: d.get("name"), contact: d.get("contact"), town: d.get("town"), transcript: history.slice() };
-      var saved = function (where) {
-        f.outerHTML = '<p class="sent"><strong>Sent.</strong> Your reference number is ' + esc(id) + '.</p><p class="msg-small">' + where + "</p>";
+      var d = new FormData(pform), id = "CS-" + String(Date.now()).slice(-5);
+      var t = { id: id, created: new Date().toISOString(), channel: "Chat", status: "New", name: d.get("name"), email: d.get("email"),
+                phone: d.get("phone"), town: d.get("town"), topic: d.get("topic"), question: d.get("problem"), transcript: history.slice() };
+      var done = function (note) {
+        pform.hidden = true; pdone.hidden = false;
+        pdone.innerHTML = '<p class="sent"><strong>Thanks, ' + esc(t.name) + ".</strong> We got your message. Your reference number is " + esc(id) +
+          '.</p><p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
+        document.getElementById("person-ok").addEventListener("click", function () { dlg.close(); });
       };
       if (ENDPOINT) {
         fetch(ENDPOINT + "/handoff", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t) })
           .then(function (res) { if (!res.ok) throw 0; return res.json(); })
-          .then(function (j) { id = j.id || id; saved("Prototype: this went to the test Service Desk."); })
-          .catch(function () { keep(t); saved("Prototype: saved in your browser (the desk couldn't be reached)."); });
-      } else { keep(t); saved("Prototype: nothing was sent. This request is saved in your browser."); }
+          .then(function (j) { id = j.id || id; done("Prototype: this went to the test Service Desk."); })
+          .catch(function () { keep(t); done("Prototype: saved in your browser (the desk couldn't be reached)."); });
+      } else { keep(t); done("Prototype: nothing was sent. This request is saved in your browser for the Desk."); }
     });
-    f.querySelector("[name=name]").focus();
-  });
+  }
   function keep(t) {
     try { var all = JSON.parse(localStorage.getItem("concierge.tickets") || "[]"); all.push(t); localStorage.setItem("concierge.tickets", JSON.stringify(all)); } catch (err) {}
   }
