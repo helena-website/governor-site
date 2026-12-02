@@ -57,14 +57,20 @@
 
   // Tiny renderer for the model's plain text: paragraphs, **bold**, "- " lists, [n] citations, links.
   function render(text, cites) {
+    // Markdown links [text](https://...) become links first, held aside so the bare-URL and phone rules skip them.
+    var held = [];
     var h = esc(text)
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, t, u) {
+        held.push('<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>"); return "\u0000" + (held.length - 1) + "\u0000";
+      })
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\b(https?:\/\/[^\s<)]+[^\s<).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-      .replace(/\b(\(?\d{3}\)?[ -.]?\d{3}[ -.]\d{4})\b/g, function (m) { return '<a href="tel:+1' + m.replace(/\D/g, "") + '">' + m + "</a>"; })
+      .replace(/((?:\(\d{3}\) ?|\b\d{3}[ -.])\d{3}[ -.]\d{4})\b/g, function (m) { return '<a href="tel:+1' + m.replace(/\D/g, "") + '">' + m + "</a>"; })
       .replace(/\[(\d+)\]/g, function (m, n) {
         var c = cites[n - 1];
         return c ? '<a class="cite-ref" href="' + esc(c.passage.url) + '" target="_blank" rel="noopener" title="' + esc(c.source.name) + '">' + n + "</a>" : "";
       });
+    h = h.replace(/\u0000(\d+)\u0000/g, function (m, i) { return held[i]; });
     var out = [], list = null;
     h.split(/\n/).forEach(function (line) {
       var li = /^\s*(?:[-*•]|\d+\.)\s+(.*)/.exec(line);
