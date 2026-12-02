@@ -67,7 +67,7 @@ Area: <one Area name exactly as written above>
 Notes: <one or two short sentences on why the rating, and what was missing>`;
 
 const MAX_PASSAGES = 8, MAX_PASSAGE_CHARS = 2000, MAX_Q = 1000, MAX_HISTORY = 6;
-const hits = new Map(); // best-effort per-instance rate limit: 20 requests / 10 minutes per IP
+const hits = new Map(); // best-effort per-instance rate limit: RATE_LIMIT (default 20) requests / 10 minutes per IP
 
 function cors(origin, env) {
   const ok = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).includes(origin);
@@ -75,10 +75,10 @@ function cors(origin, env) {
                 "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" } : null;
 }
 
-function limited(ip) {
+function limited(ip, max) {
   const now = Date.now(), w = (hits.get(ip) || []).filter((t) => now - t < 600000);
   w.push(now); hits.set(ip, w);
-  return w.length > 20;
+  return w.length > max;
 }
 
 function clean(s, n) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, n); }
@@ -206,7 +206,7 @@ export default {
     if (url.pathname === "/health") return new Response("ok");
     if (!headers) return new Response("Forbidden", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    if (limited(request.headers.get("CF-Connecting-IP") || "?")) return new Response("Too many requests", { status: 429, headers });
+    if (limited(request.headers.get("CF-Connecting-IP") || "?", Number(env.RATE_LIMIT) || 20)) return new Response("Too many requests", { status: 429, headers });
     if (url.pathname === "/ask" && request.method === "POST") return ask(request, env, headers, ctx);
     if (url.pathname === "/feedback" && request.method === "POST") return feedback(request, env, headers);
     return new Response("Not found", { status: 404, headers });
