@@ -206,13 +206,17 @@ async function feedback(request, env, headers) {
   let body;
   try { body = await request.json(); } catch { return new Response("Bad JSON", { status: 400, headers }); }
   const chat = chatId(body.chat), rating = RATINGS.includes(body.rating) ? body.rating : null, person = body.person === true;
-  if (!chat || (!rating && !person)) return new Response("Bad request", { status: 400, headers });
+  const text = typeof body.text === "string" ? String(body.text).trim().slice(0, 2000) : ""; // "Tell us more"
+  if (!chat || (!rating && !person && !text)) return new Response("Bad request", { status: 400, headers });
   if (!env.NOTION_TOKEN) return new Response("Logging not configured", { status: 503, headers });
   // The row is written when the answer finishes; a fast click can beat it, so try a few times.
   for (let i = 0; i < 6; i++) {
     const q = await notion(env, "POST", `databases/${GSQ_DB}/query`, { filter: { property: "Chat ID", rich_text: { equals: chat } }, page_size: 1 });
     if (q.results.length) {
-      const props = person ? { "Talked to a person": { checkbox: true } } : { "User Feedback": { select: { name: rating } } };
+      const props = {};
+      if (person) props["Talked to a person"] = { checkbox: true };
+      if (rating) props["User Feedback"] = { select: { name: rating } };
+      if (text) props["User Feedback (text)"] = txt(text);
       await notion(env, "PATCH", `pages/${q.results[0].id}`, { properties: props });
       return new Response("ok", { headers });
     }
@@ -638,13 +642,14 @@ async function rate(request, env, url) {
     return RATE_PAGE("Link problem", "<h1>That link didn't work</h1><p>Please reply to our email instead. We'd love to hear from you.</p>");
   const first = esc1((plain(pg.properties.Name) || "").split(" ")[0]);
   if (note !== null) {
-    if (note) await notion(env, "PATCH", `pages/${p}`, { properties: { "Feedback note": txt(note) } });
+    if (note) await notion(env, "PATCH", `pages/${p}`, { properties: { "User Feedback (text)": txt(note) } });
     return RATE_PAGE("Thank you", `<h1>Thank you${first ? ", " + first : ""}.</h1><p>We read every note, and yours will help us serve Rhode Islanders better.</p>`);
   }
   if (!RATINGS.includes(r)) return RATE_PAGE("Link problem", "<h1>That link didn't work</h1><p>Please reply to our email instead.</p>");
   await notion(env, "PATCH", `pages/${p}`, { properties: { "User Feedback": { select: { name: r } } } });
   const lead = r === "Good" ? "We're so glad we could help." : r === "Okay" ? "Thanks for telling us. We want every answer to be a great one." : "We're sorry we let you down, and we want to make it right.";
-  const ask = r === "Bad" ? "What went wrong? If you still need help, tell us here and a member of our team will follow up." : "Anything we could do better? (optional)";
+  const ask = r === "Bad" ? "Where did we fall short? If you still need help, tell us here and a member of our team will follow up."
+    : r === "Okay" ? "What would have made this a better experience? (optional)" : "What did we get right? (optional)";
   return RATE_PAGE("Thank you", `<h1>Thank you${first ? ", " + first : ""}.</h1><p>${lead}</p><form method="post" action="/rate"><input type="hidden" name="p" value="${esc1(p)}"><input type="hidden" name="c" value="${esc1(c)}"><label for="note">${ask}</label><textarea id="note" name="note" maxlength="2000"></textarea><button type="submit">Send</button></form>`);
 }
 function esc1(s) { return String(s || "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }

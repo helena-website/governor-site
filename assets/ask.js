@@ -211,11 +211,47 @@
   log.addEventListener("click", function (e) {
     var b = e.target.closest(".survey-b");
     if (!b) return;
-    var box = b.closest(".survey");
-    box.innerHTML = "<span>Thanks for the feedback.</span>";
+    var box = b.closest(".survey"), r = b.getAttribute("data-r");
+    box.setAttribute("data-rated", r);
+    box.innerHTML = '<span>Thanks for the feedback.</span><button type="button" class="survey-more">Tell us more</button>' +
+      '<button type="button" class="survey-x" aria-label="Dismiss">&times;</button>';
     fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat: CHAT, rating: b.getAttribute("data-r") }) }).catch(function () {});
+      body: JSON.stringify({ chat: CHAT, rating: r }) }).catch(function () {});
   });
+  // "Tell us more": optional words that go with the rating, saved as "User Feedback (text)" in GS-Questions.
+  var more = document.getElementById("more"), moreText = document.getElementById("more-text"), moreBox = null;
+  var MORE_HINT = {
+    Good: "\u201CIt pointed me to the right office, and I got help the same day.\u201D",
+    Okay: "\u201CIt helped a little, but I still wasn't sure who to call.\u201D",
+    Bad: "\u201CI needed help with my benefits, and the answer didn't point me anywhere.\u201D"
+  };
+  log.addEventListener("click", function (e) {
+    var x = e.target.closest(".survey-x");
+    if (x) { var sb = x.closest(".survey"); sb.innerHTML = "<span>Thanks for the feedback.</span>"; return; }
+    var m = e.target.closest(".survey-more");
+    if (!m || !more) return;
+    moreBox = m.closest(".survey");
+    moreText.value = ""; moreText.placeholder = MORE_HINT[moreBox.getAttribute("data-rated")] || MORE_HINT.Okay;
+    more.querySelector(".more-send").disabled = true;
+    if (more.showModal) more.showModal(); else more.setAttribute("open", "");
+    moreText.focus();
+  });
+  if (more) {
+    var shut = function () { if (more.close) more.close(); else more.removeAttribute("open"); };
+    more.querySelector(".more-x").addEventListener("click", shut);
+    more.querySelector(".more-cancel").addEventListener("click", shut);
+    more.addEventListener("click", function (e) { if (e.target === more) shut(); });
+    moreText.addEventListener("input", function () { more.querySelector(".more-send").disabled = !moreText.value.trim(); });
+    document.getElementById("more-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = moreText.value.trim();
+      if (!text) return;
+      if (ENDPOINT) fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat: CHAT, text: text, rating: moreBox && moreBox.getAttribute("data-rated") }) }).catch(function () {});
+      if (moreBox) moreBox.innerHTML = "<span>Thank you. We read every note.</span>";
+      shut();
+    });
+  }
   // Talk to a person opens a box right under the answer (12/2: was a popup, which rendered badly on phones).
   // A second click on the same button closes it.
   function closeBox() {
