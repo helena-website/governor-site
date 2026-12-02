@@ -2,6 +2,7 @@
 # Deploy under the helenatransition.com Cloudflare account:  npx wrangler deploy
 # Secrets (never in the repo):  npx wrangler secret put ANTHROPIC_API_KEY
 name = "governor-concierge"
+account_id = "35c72036b1e618a21d8683aafd291910"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
