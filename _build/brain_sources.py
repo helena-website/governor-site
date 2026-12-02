@@ -43,14 +43,38 @@ DIRECTORIES = [
 ]
 
 # A few agencies residents ask about that aren't in the site's "Find state services" list.
+# Added Dec 2 after the 20-question test: RIPTA, ERSRI, CRMC, BHDDH and RITBA were missing.
+# Each: (id, name, start url, about, extra settings). "prefer" words steer the crawl's page budget
+# toward links whose text or address mentions them (see brain_crawl.py).
 EXTRA_AGENCIES = [
-    ("ridot", "Department of Transportation (RIDOT)", "https://www.dot.ri.gov/", "State highways and state roads, bridges, road conditions, construction."),
-    ("dem", "Department of Environmental Management (DEM)", "https://dem.ri.gov/", "Parks and beaches, fishing and hunting licenses, environmental permits and complaints."),
-    ("ride", "Department of Education (RIDE)", "https://ride.ri.gov/", "Statewide K-12 education. Day-to-day school issues go to the local school district."),
-    ("tax", "Division of Taxation", "https://tax.ri.gov/", "State income tax, sales tax, refunds and business tax registration."),
-    ("hsri", "HealthSource RI", "https://healthsourceri.com/", "Health insurance marketplace for individuals, families and small businesses."),
-    ("elections", "Department of State: Elections", "https://vote.sos.ri.gov/", "Voter registration, polling places and mail ballots."),
+    ("ridot", "Department of Transportation (RIDOT)", "https://www.dot.ri.gov/", "State highways and state roads, bridges, road conditions, construction, bike paths, commuter rail.",
+     {"max_pages": 20, "prefer": ["project", "traveler", "rail", "transit", "bike", "construction", "advisor", "closure"]}),
+    ("dem", "Department of Environmental Management (DEM)", "https://dem.ri.gov/", "Parks and beaches, fishing and hunting licenses, environmental permits and complaints.",
+     {"prefer": ["park", "beach", "bike", "complaint", "license", "permit"]}),
+    ("ride", "Department of Education (RIDE)", "https://ride.ri.gov/", "Statewide K-12 education. Day-to-day school issues go to the local school district.", {}),
+    ("tax", "Division of Taxation", "https://tax.ri.gov/", "State income tax, sales tax, refunds and business tax registration.",
+     {"max_pages": 20, "pause": 2.5, "prefer": ["personal income", "individual", "social security", "retire", "modification", "filing", "faq", "refund"]}),
+    ("hsri", "HealthSource RI", "https://healthsourceri.com/", "Health insurance marketplace for individuals, families and small businesses.", {}),
+    ("elections", "Department of State: Elections", "https://vote.sos.ri.gov/", "Voter registration, polling places and mail ballots.", {}),
+    ("ripta", "RI Public Transit Authority (RIPTA)", "https://www.ripta.com/", "Statewide buses and paratransit: routes, schedules, fares, Kennedy Plaza and service changes.",
+     {"max_pages": 15, "prefer": ["kennedy", "plaza", "route", "service change", "news", "fare", "paratransit", "ride", "project"]}),
+    ("ersri", "Employees' Retirement System of RI (ERSRI)", "https://www.ersri.org/", "State employee and teacher pensions: retirement benefits, COLA, retiree services.",
+     {"max_pages": 15, "prefer": ["retire", "cola", "pension", "benefit", "member", "teacher", "faq"]}),
+    ("crmc", "Coastal Resources Management Council (CRMC)", "https://www.crmc.ri.gov/", "The coast and shoreline: public rights-of-way to the shore, coastal permits, enforcement and complaints.",
+     {"max_pages": 15, "prefer": ["right", "way", "access", "complaint", "enforcement", "permit", "shoreline"]}),
+    ("bhddh", "Behavioral Healthcare, Developmental Disabilities and Hospitals (BHDDH)", "https://bhddh.ri.gov/", "Adult services for people with developmental disabilities, mental health and substance use services.",
+     {"max_pages": 15, "prefer": ["developmental", "disabilit", "transition", "adult", "eligib", "apply", "services"]}),
+    ("ritba", "RI Turnpike and Bridge Authority (RITBA)", "https://www.ritba.org/", "The Newport Pell, Mount Hope, Jamestown Verrazzano and Sakonnet River bridges: construction, tolls, traffic.",
+     {"max_pages": 12, "prefer": ["mount hope", "bridge", "construction", "project", "traffic", "news"]}),
 ]
+
+# Crawl steering for the agencies that come from build.py's AGENCY_LINKS (by source id).
+AGENCY_TUNING = {
+    "agency-department-of-human-services-dhs": {"max_pages": 20, "prefer": ["child care", "long term", "apply", "snap", "medicaid", "contact"]},
+    "agency-division-of-motor-vehicles-dmv": {"max_pages": 25, "prefer": ["fee", "registration", "register", "title", "electric", "import", "vehicle", "plate"]},
+    "agency-department-of-health": {"prefer": ["primary care", "find", "records", "license"]},
+    "agency-department-of-labor-and-training-dlt": {"prefer": ["labor standards", "wage", "unemployment", "workers"]},
+}
 
 # All 39 cities and towns (names per the Division of Municipal Finance list).
 TOWNS = [
@@ -85,12 +109,13 @@ def slug(s):
 def main():
     sources = list(GOVERNOR)
     for ico, need, agency, links in AGENCY_LINKS:
-        sources.append({"id": "agency-" + slug(agency)[:40], "name": agency, "kind": "agency", "crawl": "web",
+        sid = "agency-" + slug(agency)[:40]
+        sources.append({"id": sid, "name": agency, "kind": "agency", "crawl": "web",
                         "depth": 1, "max_pages": 15, "url": links[0][1], "about": need,
-                        "links": [{"label": label, "url": url} for label, url in links]})
-    for sid, name, url, about in EXTRA_AGENCIES:
+                        "links": [{"label": label, "url": url} for label, url in links], **AGENCY_TUNING.get(sid, {})})
+    for sid, name, url, about, extra in EXTRA_AGENCIES:
         sources.append({"id": "agency-" + sid, "name": name, "kind": "agency", "crawl": "web",
-                        "depth": 1, "max_pages": 12, "url": url, "about": about})
+                        "depth": 1, "max_pages": 12, "url": url, "about": about, **extra})
     sources += DIRECTORIES
     for town, url in TOWNS:
         kind = "City" if town in CITIES else "Town"

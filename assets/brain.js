@@ -28,8 +28,47 @@
     "electric": ["energy"], "childcare": ["child", "care", "ccap"], "daycare": ["child", "care", "ccap"],
     "disabled": ["disability"], "disability": ["rehabilitation"], "birth": ["vital", "records"], "certificate": ["records"],
     "vote": ["voter", "elections"], "voting": ["voter", "elections"], "ballot": ["elections"], "beach": ["parks", "beaches"],
-    "fishing": ["licenses", "dem"], "governor": ["office"], "helena": ["governor"], "event": ["invite", "scheduling"]
+    "fishing": ["licenses", "dem"], "governor": ["office"], "helena": ["governor"], "event": ["invite", "scheduling"],
+    // Added Dec 2 from the 20-question test.
+    "bus": ["ripta", "transit"], "buses": ["ripta"], "ripta": ["bus", "transit"], "kennedy": ["ripta"], "train": ["rail", "amtrak", "transit"],
+    "trains": ["rail"], "pension": ["retirement", "ersri"], "cola": ["pension", "retirement", "ersri"], "retiree": ["retirement", "ersri"],
+    "seawall": ["shoreline", "coastal", "crmc"], "shore": ["shoreline", "coastal", "crmc"], "coastal": ["crmc"], "crmc": ["coastal"],
+    "developmental": ["bhddh", "disabilities"], "bridge": ["ritba", "bridges"], "toll": ["ritba"], "fee": ["fees"], "fees": ["fee"],
+    "income": ["personal", "tax"], "married": ["filing", "status"], "noise": ["complaint", "zoning"], "turbine": ["wind", "zoning"],
+    "turbines": ["wind", "zoning"], "doctor": ["primary", "care", "provider"], "pcp": ["primary", "care"], "ebike": ["bike", "bicycle", "electric"],
+    "wages": ["wage", "labor", "standards"], "overtime": ["wage", "labor", "standards"], "permit": ["permits", "zoning"]
   };
+
+  // Multi-word phrases residents use, rewritten to the words agencies use before tokenizing.
+  var PHRASES = [
+    [/\bday ?care\b/g, "daycare childcare child care ccap"], [/\bchild care\b/g, "childcare ccap"],
+    [/\bkennedy plaza\b/g, "kennedy plaza ripta bus hub"], [/\bbus (hub|station|terminal)\b/g, "ripta bus hub kennedy plaza"],
+    [/\bsocial security\b/g, "social security retirement income modification"], [/\bright of way\b/g, "right-of-way public access shoreline crmc"],
+    [/\be-?bikes?\b/g, "ebike electric bicycle bike"], [/\bprimary care\b/g, "primary care pcp"],
+    [/\bmarriage penalty\b/g, "married filing jointly personal income tax"], [/\bpremium pay\b/g, "premium pay wage labor standards"],
+    [/\bwind turbines?\b/g, "wind turbine zoning planning"], [/\blong[- ]term care\b/g, "long term services supports ltss"]
+  ];
+
+  // Villages and neighborhoods residents name instead of their city or town.
+  var VILLAGES = {
+    "conimicut": "Warwick", "apponaug": "Warwick", "oakland beach": "Warwick", "pawtuxet village": "Warwick", "warwick neck": "Warwick", "shawomet": "Warwick",
+    "wakefield": "South Kingstown", "peace dale": "South Kingstown", "kingston": "South Kingstown", "matunuck": "South Kingstown",
+    "manville": "Lincoln", "lonsdale": "Lincoln", "saylesville": "Lincoln", "albion": "Lincoln",
+    "riverside": "East Providence", "rumford": "East Providence", "pascoag": "Burrillville", "harrisville": "Burrillville",
+    "chepachet": "Glocester", "greenville": "Smithfield", "esmond": "Smithfield", "slatersville": "North Smithfield",
+    "valley falls": "Cumberland", "wickford": "North Kingstown", "quonset": "North Kingstown", "block island": "New Shoreham",
+    "galilee": "Narragansett", "point judith": "Narragansett", "watch hill": "Westerly", "misquamicut": "Westerly",
+    "ashaway": "Hopkinton", "hope valley": "Hopkinton", "shannock": "Richmond",
+    "washington village": "Coventry", "fiskeville": "Cranston", "edgewood": "Cranston", "knightsville": "Cranston",
+    "olneyville": "Providence", "fox point": "Providence", "federal hill": "Providence", "elmhurst": "Providence", "pvd": "Providence",
+    "island park": "Portsmouth", "prudence island": "Portsmouth", "north scituate": "Scituate", "clayville": "Scituate",
+    "forestdale": "North Smithfield", "touisset": "Warren", "adamsville": "Little Compton"
+  };
+  function rewrite(q) {
+    var s = " " + q.toLowerCase().replace(/[’']/g, "") + " ";
+    PHRASES.forEach(function (p) { s = s.replace(p[0], p[1]); });
+    return s;
+  }
 
   function stem(w) {
     if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
@@ -83,7 +122,9 @@
       var n = s.town.toLowerCase();
       if (ql.indexOf(" " + n + " ") >= 0 && (!best || n.length > best.town.length)) best = s;
     });
-    if (!best && / pvd /.test(ql)) best = B.sources["town-providence"] || null;
+    if (!best) Object.keys(VILLAGES).forEach(function (v) {
+      if (!best && ql.indexOf(" " + v + " ") >= 0) best = B.towns.filter(function (s) { return s.town === VILLAGES[v]; })[0] || null;
+    });
     return best;
   }
 
@@ -93,9 +134,11 @@
     if (CRISIS.test(q)) { out.safety = "988"; return out; }
     if (EMERGENCY.test(q)) { out.safety = "911"; return out; }
     if (!B.ready) return out;
+    var town = findTown(q), qr = rewrite(q);
     var qt = tokens(q), extra = [];
-    words(q).forEach(function (w) { (SYN[w] || []).forEach(function (s) { extra.push(stem(s)); }); });
-    var town = findTown(q);
+    tokens(qr).forEach(function (w) { if (qt.indexOf(w) < 0 && extra.indexOf(w) < 0) extra.push(w); });
+    words(qr).forEach(function (w) { (SYN[w] || []).forEach(function (s) { extra.push(stem(s)); }); });
+    if (town) tokens(town.town).forEach(function (w) { if (qt.indexOf(w) < 0) extra.push(w); });
     out.town = town;
     var k1 = 1.4, b = 0.7;
     var scored = B.passages.map(function (p) {
@@ -110,6 +153,7 @@
       extra.forEach(function (w) { if (qt.indexOf(w) < 0) term(w, 0.5); });
       if (!s) return { p: p, s: 0 };
       if (p.answer) s *= 1.5;
+      if (p.home) s *= 0.5;  // home pages mention everything and answer little
       if (town) {
         if (p.src === town.id) s = s * 2.2 + 2;
         else if (p.src.indexOf("town-") === 0) s *= 0.3;

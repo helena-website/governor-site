@@ -51,6 +51,12 @@
      "label": "WIC / Women and Infants Nutrition",
      "url": "https://health.ri.gov/programs/detail.php?pgm_id=36"
     }
+   ],
+   "prefer": [
+    "primary care",
+    "find",
+    "records",
+    "license"
    ]
   },
   {
@@ -59,7 +65,7 @@
    "kind": "agency",
    "crawl": "web",
    "depth": 1,
-   "max_pages": 15,
+   "max_pages": 20,
    "url": "https://dhs.ri.gov/",
    "about": "Food, health coverage, child care and family support",
    "links": [
@@ -99,6 +105,14 @@
      "label": "Long-term services and supports",
      "url": "https://dhs.ri.gov/programs-and-services/long-term-services-and-supports"
     }
+   ],
+   "prefer": [
+    "child care",
+    "long term",
+    "apply",
+    "snap",
+    "medicaid",
+    "contact"
    ]
   },
   {
@@ -139,6 +153,12 @@
      "label": "Find a DLT form",
      "url": "https://dlt.ri.gov/forms/"
     }
+   ],
+   "prefer": [
+    "labor standards",
+    "wage",
+    "unemployment",
+    "workers"
    ]
   },
   {
@@ -191,7 +211,7 @@
    "kind": "agency",
    "crawl": "web",
    "depth": 1,
-   "max_pages": 15,
+   "max_pages": 25,
    "url": "https://dmv.ri.gov/",
    "about": "Driver's licenses, plates and vehicles",
    "links": [
@@ -215,6 +235,16 @@
      "label": "License plates",
      "url": "https://dmv.ri.gov/plates/overview/"
     }
+   ],
+   "prefer": [
+    "fee",
+    "registration",
+    "register",
+    "title",
+    "electric",
+    "import",
+    "vehicle",
+    "plate"
    ]
   },
   {
@@ -351,9 +381,19 @@
    "kind": "agency",
    "crawl": "web",
    "depth": 1,
-   "max_pages": 12,
+   "max_pages": 20,
    "url": "https://www.dot.ri.gov/",
-   "about": "State highways and state roads, bridges, road conditions, construction."
+   "about": "State highways and state roads, bridges, road conditions, construction, bike paths, commuter rail.",
+   "prefer": [
+    "project",
+    "traveler",
+    "rail",
+    "transit",
+    "bike",
+    "construction",
+    "advisor",
+    "closure"
+   ]
   },
   {
    "id": "agency-dem",
@@ -363,7 +403,15 @@
    "depth": 1,
    "max_pages": 12,
    "url": "https://dem.ri.gov/",
-   "about": "Parks and beaches, fishing and hunting licenses, environmental permits and complaints."
+   "about": "Parks and beaches, fishing and hunting licenses, environmental permits and complaints.",
+   "prefer": [
+    "park",
+    "beach",
+    "bike",
+    "complaint",
+    "license",
+    "permit"
+   ]
   },
   {
    "id": "agency-ride",
@@ -381,9 +429,20 @@
    "kind": "agency",
    "crawl": "web",
    "depth": 1,
-   "max_pages": 12,
+   "max_pages": 20,
    "url": "https://tax.ri.gov/",
-   "about": "State income tax, sales tax, refunds and business tax registration."
+   "about": "State income tax, sales tax, refunds and business tax registration.",
+   "pause": 2.5,
+   "prefer": [
+    "personal income",
+    "individual",
+    "social security",
+    "retire",
+    "modification",
+    "filing",
+    "faq",
+    "refund"
+   ]
   },
   {
    "id": "agency-hsri",
@@ -404,6 +463,102 @@
    "max_pages": 12,
    "url": "https://vote.sos.ri.gov/",
    "about": "Voter registration, polling places and mail ballots."
+  },
+  {
+   "id": "agency-ripta",
+   "name": "RI Public Transit Authority (RIPTA)",
+   "kind": "agency",
+   "crawl": "web",
+   "depth": 1,
+   "max_pages": 15,
+   "url": "https://www.ripta.com/",
+   "about": "Statewide buses and paratransit: routes, schedules, fares, Kennedy Plaza and service changes.",
+   "prefer": [
+    "kennedy",
+    "plaza",
+    "route",
+    "service change",
+    "news",
+    "fare",
+    "paratransit",
+    "ride",
+    "project"
+   ]
+  },
+  {
+   "id": "agency-ersri",
+   "name": "Employees' Retirement System of RI (ERSRI)",
+   "kind": "agency",
+   "crawl": "web",
+   "depth": 1,
+   "max_pages": 15,
+   "url": "https://www.ersri.org/",
+   "about": "State employee and teacher pensions: retirement benefits, COLA, retiree services.",
+   "prefer": [
+    "retire",
+    "cola",
+    "pension",
+    "benefit",
+    "member",
+    "teacher",
+    "faq"
+   ]
+  },
+  {
+   "id": "agency-crmc",
+   "name": "Coastal Resources Management Council (CRMC)",
+   "kind": "agency",
+   "crawl": "web",
+   "depth": 1,
+   "max_pages": 15,
+   "url": "https://www.crmc.ri.gov/",
+   "about": "The coast and shoreline: public rights-of-way to the shore, coastal permits, enforcement and complaints.",
+   "prefer": [
+    "right",
+    "way",
+    "access",
+    "complaint",
+    "enforcement",
+    "permit",
+    "shoreline"
+   ]
+  },
+  {
+   "id": "agency-bhddh",
+   "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals (BHDDH)",
+   "kind": "agency",
+   "crawl": "web",
+   "depth": 1,
+   "max_pages": 15,
+   "url": "https://bhddh.ri.gov/",
+   "about": "Adult services for people with developmental disabilities, mental health and substance use services.",
+   "prefer": [
+    "developmental",
+    "disabilit",
+    "transition",
+    "adult",
+    "eligib",
+    "apply",
+    "services"
+   ]
+  },
+  {
+   "id": "agency-ritba",
+   "name": "RI Turnpike and Bridge Authority (RITBA)",
+   "kind": "agency",
+   "crawl": "web",
+   "depth": 1,
+   "max_pages": 12,
+   "url": "https://www.ritba.org/",
+   "about": "The Newport Pell, Mount Hope, Jamestown Verrazzano and Sakonnet River bridges: construction, tolls, traffic.",
+   "prefer": [
+    "mount hope",
+    "bridge",
+    "construction",
+    "project",
+    "traffic",
+    "news"
+   ]
   },
   {
    "id": "ri-guide",
