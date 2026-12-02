@@ -140,18 +140,32 @@ def desk_body():
         for i, (n, how, val) in enumerate(USE_CASES, 1))
     return f"""
 <section class="band desk-uc-band"><div class="wrap">
-  <details class="desk-uc" open>
+  <details class="desk-uc">
     <summary><h2>What the desk does</h2><span class="uc-count">{len(USE_CASES)} use cases</span></summary>
     <p class="lab-note">Draft for review. Each use case says how the desk handles it and the value it adds.</p>
     <ol class="uc-list">{items}</ol>
   </details>
 </div></section>
 
-<section class="band band-alt"><div class="wrap">
-  <h2>Service desk</h2>
-  <div class="desk-gate">
-    <p><strong>Sign-in required.</strong> The working desk will sit here for people with a helenatransition.com account. It reads and writes the Governor-site [TEST] Constituent Requests database, so requests from the website form and from Ask show up here.</p>
-    <p class="lab-note">Being set up. It's built against the use cases above once they're agreed.</p>
+<section class="band band-alt desk-band"><div class="wrap">
+  <div class="desk-head"><h2>Service desk</h2><p class="lab-note">Problems from the website form and from Ask. Test data only.</p></div>
+  <form class="desk-gate" id="desk-gate" hidden>
+    <p><strong>Staff only.</strong> Enter the desk passcode.</p>
+    <div class="gate-row"><label class="sr" for="desk-key">Passcode</label><input id="desk-key" type="password" autocomplete="current-password" required>
+    <button class="btn btn-blue" type="submit">Open desk</button></div>
+    <p class="gate-err" id="desk-err" role="alert" hidden></p>
+  </form>
+  <div class="desk-app" id="desk-app" data-endpoint="{ASK_ENDPOINT}" hidden>
+    <div class="desk-bar">
+      <button type="button" class="desk-btn" id="desk-refresh">Refresh</button>
+      <label class="desk-filter">Urgency <select id="desk-urg"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <span class="desk-count" id="desk-count"></span>
+      <button type="button" class="desk-btn desk-out" id="desk-out">Lock</button>
+    </div>
+    <div class="desk-panes">
+      <ul class="desk-list" id="desk-list" aria-label="Problems"></ul>
+      <article class="desk-detail" id="desk-detail" aria-live="polite"><p class="desk-empty">Select a problem to see the details.</p></article>
+    </div>
   </div>
 </div></section>
 """
@@ -168,9 +182,6 @@ STARTERS = [("Lost my job", "I lost my job. What do I do?"), ("Pothole in Warwic
 
 
 def person_dialog():
-    import sys
-    topics = getattr(sys.modules.get("__main__"), "PROBLEM_TOPICS", []) or ["Something else"]
-    opts = '<option value="">Choose one</option>' + "".join(f"<option>{esc(t)}</option>" for t in topics)
     return f"""<dialog class="person" id="person" aria-labelledby="person-h">
   <div class="person-head"><h2 id="person-h">Talk to a person</h2><button type="button" class="person-x" aria-label="Close">&times;</button></div>
   <div class="person-call">
@@ -183,7 +194,6 @@ def person_dialog():
     <label>Email *<input name="email" type="email" autocomplete="email" required></label></div>
     <div class="pf-row"><label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
     <label>Your city or town *<input name="town" autocomplete="address-level2" required></label></div>
-    <label>What is it about? *<select name="topic" required>{opts}</select></label>
     <label>What's the problem? *<textarea name="problem" rows="3" required></textarea></label>
     <div class="pf-go"><button type="submit" class="btn-send-person">Submit</button></div>
   </form>
@@ -229,5 +239,5 @@ def build_lab(page, proto_links):
              scripts=("brain.js", "brain-page.js"))
     lab_page(proto_links, "desk/", "Service Desk and Insights", "Service Desk and Insights",
              "The staff tool for Constituent Services. Every request in one queue with a real reply, plus insights on what people ask.",
-             desk_body(),
-             desc="Prototype: the Public Engagement service desk and insights.")
+             desk_body().replace("{ASK_ENDPOINT}", esc(ASK_ENDPOINT)),
+             desc="Prototype: the Public Engagement service desk and insights.", scripts=("desk.js",), cls="lab-desk")

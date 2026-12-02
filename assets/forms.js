@@ -59,9 +59,23 @@
       }
       sum.hidden = true;
       var done = document.getElementById(form.id + "-done");
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
+      var show = function () { form.hidden = true; done.hidden = false; done.focus(); };
+      // Live prototype forms (Have a problem) send to the Worker first (assets/problem.js).
+      if (form.getAttribute("data-live") && window.ProblemForm) {
+        var btn = form.querySelector("button[type=submit]"), label = btn.textContent;
+        btn.disabled = true; btn.textContent = "Sending…";
+        window.ProblemForm.submit(form).then(function (r) {
+          var ref = done.querySelector(".ref-id"), extra = done.querySelector(".confirm-extra");
+          if (ref) ref.textContent = r.id;
+          if (extra) extra.innerHTML = r.note || "";
+          show();
+        }).catch(function (err) {
+          sum.innerHTML = "<h3>We couldn't send that</h3><p>" + String(err && err.message || err) + "</p>";
+          sum.hidden = false; sum.focus();
+        }).then(function () { btn.disabled = false; btn.textContent = label; });
+        return;
+      }
+      show();
     });
   });
 })();
