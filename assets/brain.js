@@ -51,7 +51,7 @@
     B.built = index.built;
     B.mode = index.mode;
     reg.sources.forEach(function (s) { B.sources[s.id] = s; if (s.town && s.kind === "town") B.towns.push(s); });
-    B.sources.answers = { id: "answers", name: "Approved answers (Constituent Services)", kind: "answers" };
+    B.sources.answers = { id: "answers", name: "Constituent Services (approved answers)", kind: "answers" };
     var total = 0;
     B.passages.forEach(function (p) {
       var t = tokens(p.title + " " + p.title + " " + p.text);

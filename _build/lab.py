@@ -14,7 +14,7 @@ KIND_LABEL = [("governor", "Governor's office"), ("agency", "State agencies"),
               ("town", "Cities and towns (all 39)")]
 
 
-def lab_page(proto_links, path, title, name, sub, body, desc="", scripts=(), cls=""):
+def lab_page(proto_links, path, title, name, sub, body, desc="", scripts=(), cls="", head=""):
     """A prototype space (Ask, Brain, Desk). Shares only the yellow prototype strip with the
     site. No site header, nav or footer: each space is its own experiment."""
     pre = "../" * path.count("/")
@@ -32,7 +32,7 @@ def lab_page(proto_links, path, title, name, sub, body, desc="", scripts=(), cls
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;800&family=Montserrat:wght@400;500;700;800&display=swap">
 <link rel="icon" type="image/svg+xml" href="{pre}assets/logo-on-white.svg">
 <link rel="stylesheet" href="{pre}assets/site.css">
-<link rel="stylesheet" href="{pre}assets/lab.css">{js}
+<link rel="stylesheet" href="{pre}assets/lab.css">{head}{js}
 </head>
 <body class="lab {cls}">
 <a class="skip" href="#main">Skip to main content</a>
@@ -104,27 +104,38 @@ def coming_body(points, note):
 """
 
 
+# The Worker that writes AI answers (worker/). Empty means search mode (Layer A) only.
+ASK_ENDPOINT = ""
+
+SPARK = ('<svg class="spark-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9" '
+         'stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>')
+
+STARTERS = [("Lost my job", "I lost my job. What do I do?"), ("Pothole in Warwick", "There's a pothole on my street in Warwick. Who fixes it?"),
+            ("Renew a license", "How do I renew my driver's license?"), ("Heating bill help", "Can I get help paying my heating bill?"),
+            ("Apply for SNAP", "How do I apply for SNAP?")]
+
+
 def ask_body():
-    return """
+    starters = "".join(f'<button type="button" class="starter" data-q="{esc(q)}">{esc(label)}</button>' for label, q in STARTERS)
+    return f"""
 <div class="chat" id="chat">
   <div class="chat-log" id="chat-log" aria-live="polite">
     <div class="chat-empty" id="chat-empty">
-      <p class="chat-hello">How can we help?</p>
-      <p class="chat-disclose">This is an automated assistant. It answers only from the brain's approved sources and shows where each answer came from. It can't see your records. For an emergency, call 911.</p>
-      <div class="chat-starters">
-        <button type="button" class="starter">I lost my job. What do I do?</button>
-        <button type="button" class="starter">There's a pothole on my street in Warwick</button>
-        <button type="button" class="starter">How do I renew my driver's license?</button>
-        <button type="button" class="starter">Help paying my heating bill</button>
-      </div>
+      <p class="chat-hello">{SPARK}<span>How can we help you today?</span></p>
     </div>
   </div>
-  <form class="chat-compose" id="chat-form">
-    <label class="sr" for="chat-q">Ask a question</label>
-    <textarea id="chat-q" rows="1" placeholder="Ask about a state or town service" autocomplete="off"></textarea>
-    <button type="submit" class="chat-send" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </form>
-  <p class="chat-foot">Prototype. Nothing you type leaves this browser. "Talk to a person" saves a sample request here only.</p>
+  <div class="chat-dock">
+    <form class="chat-compose" id="chat-form">
+      <label class="sr" for="chat-q">Ask a question</label>
+      <textarea id="chat-q" rows="1" placeholder="Ask about a state or town service…" autocomplete="off"></textarea>
+      <div class="compose-bar">
+        <span class="compose-mode" id="chat-mode"></span>
+        <button type="submit" class="chat-send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+    <div class="chat-starters">{starters}</div>
+    <p class="chat-foot">Automated assistant. It answers only from the brain's approved sources and can make mistakes, so check the sources. For an emergency, call 911. Prototype: nothing you type is stored.</p>
+  </div>
 </div>
 """
 
@@ -133,7 +144,8 @@ def build_lab(page, proto_links):
     lab_page(proto_links, "ask/", "Ask a question", "Ask a question",
              "Ask about any state or city and town service, in your own words. It answers from <a href=\"../brain/\">the brain</a> only, shows its sources, and hands you to a person when it isn't sure.",
              ask_body(), desc="Prototype: ask the Governor's office a question.",
-             scripts=("brain.js", "ask.js"), cls="lab-ask")
+             scripts=("brain.js", "ask.js"), cls="lab-ask",
+             head=f'\n<meta name="ask-endpoint" content="{esc(ASK_ENDPOINT)}">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">')
     lab_page(proto_links, "brain/", "The Brain", "The Brain",
              "The closed set of approved sources that Ask and the Service Desk answer from. No general web.",
              brain_body(), desc="Prototype: the closed set of sources behind the Governor's office concierge.",
