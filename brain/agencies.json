@@ -1,0 +1,527 @@
+{
+ "note": "Who handles what: the agency directory behind Ask and the Desk. 'helps' comes from each agency's own website (homepage or pages the brain crawled, checked 12/2/2026). 'check' lists common duties staff believe the agency handles but that we haven't confirmed on its site yet. Phones are listed only when the agency's site shows them.",
+ "agencies": [
+  {
+   "id": "ridot",
+   "name": "Department of Transportation (RIDOT)",
+   "url": "https://www.dot.ri.gov/",
+   "phone": "(401) 222-2450; report a road hazard 24/7: (401) 222-2378",
+   "helps": [
+    "potholes and road hazards on state roads and highways",
+    "highway and street lights out on state roads (report as a road hazard)",
+    "traffic, travel advisories and travel cameras",
+    "construction, detours and road work schedules",
+    "the Washington Bridge rebuild",
+    "snow plowing on state roads",
+    "truck and bridge restrictions",
+    "claims for vehicle damage from state roads",
+    "bike paths (BikeRI)",
+    "feedback about state roads and RIDOT"
+   ],
+   "check": []
+  },
+  {
+   "id": "ritba",
+   "name": "RI Turnpike and Bridge Authority (RITBA)",
+   "url": "https://www.ritba.org/",
+   "phone": "",
+   "helps": [
+    "tolls and E-ZPass",
+    "the Newport Pell Bridge and other RITBA bridges",
+    "bridge lane closures and construction restrictions",
+    "overweight and oversize vehicle permits",
+    "bridge weather restrictions"
+   ],
+   "check": [
+    "the Mount Hope, Jamestown Verrazzano and Sakonnet River bridges"
+   ]
+  },
+  {
+   "id": "dmv",
+   "name": "Division of Motor Vehicles (DMV)",
+   "url": "https://dmv.ri.gov/",
+   "phone": "",
+   "helps": [
+    "driver's licenses and state IDs",
+    "REAL ID",
+    "learner's permits and road tests",
+    "commercial driver's licenses (CDL)",
+    "car registration and license plates",
+    "car titles and liens",
+    "safety and emissions inspections",
+    "DMV appointments",
+    "sales tax on vehicle purchases"
+   ],
+   "check": []
+  },
+  {
+   "id": "ripta",
+   "name": "RI Public Transit Authority (RIPTA)",
+   "url": "https://www.ripta.com/",
+   "phone": "",
+   "helps": [
+    "buses, routes and schedules",
+    "holiday bus schedules",
+    "the downtown Providence transit connector",
+    "Drive Less RI"
+   ],
+   "check": [
+    "bus routes and schedules",
+    "fares and bus passes"
+   ]
+  },
+  {
+   "id": "doh",
+   "name": "Department of Health (RIDOH)",
+   "url": "https://health.ri.gov/",
+   "phone": "Health Information Line: (401) 222-2811",
+   "helps": [
+    "birth, death and marriage certificates",
+    "complaints about a licensed doctor, nurse or health facility",
+    "inspections and violations of licensed facilities",
+    "private wells and drinking water",
+    "WIC (food help for women, infants and children)",
+    "finding a primary care doctor",
+    "public health and disease prevention"
+   ],
+   "check": [
+    "secondhand smoke coming into apartments"
+   ]
+  },
+  {
+   "id": "dhs",
+   "name": "Department of Human Services (DHS)",
+   "url": "https://dhs.ri.gov/",
+   "phone": "",
+   "helps": [
+    "SNAP (food stamps)",
+    "RI Works cash assistance",
+    "child care assistance",
+    "help paying heating and electric bills (LIHEAP)",
+    "applying for Medicaid",
+    "SSI state supplement",
+    "help for older adults and veterans"
+   ],
+   "check": []
+  },
+  {
+   "id": "eohhs",
+   "name": "Executive Office of Health and Human Services (EOHHS)",
+   "url": "https://eohhs.ri.gov/",
+   "phone": "",
+   "helps": [
+    "Medicaid",
+    "community mental health and substance use clinics (CCBHCs)",
+    "24/7 behavioral health crisis help (988)",
+    "homelessness prevention grants",
+    "children's health services in schools"
+   ],
+   "check": [
+    "Medicaid long-term care and home care"
+   ]
+  },
+  {
+   "id": "bhddh",
+   "name": "Behavioral Healthcare, Developmental Disabilities and Hospitals (BHDDH)",
+   "url": "https://bhddh.ri.gov/",
+   "phone": "Crisis: call or text 988. Report abuse of a person with a disability, 24/7: (401) 462-2629",
+   "helps": [
+    "mental health or substance use help (BH Link, 988)",
+    "services for adults with developmental disabilities",
+    "autism resources",
+    "jobs and supports for people with developmental disabilities",
+    "Eleanor Slater Hospital",
+    "reporting abuse of people with developmental disabilities"
+   ],
+   "check": [
+    "home-based behavioral health for children"
+   ]
+  },
+  {
+   "id": "oha",
+   "name": "Office of Healthy Aging (OHA)",
+   "url": "https://oha.ri.gov/",
+   "phone": "",
+   "helps": [
+    "services for older Rhode Islanders and adults with disabilities",
+    "help for family caregivers",
+    "advocacy for older adults",
+    "aging resources from partner organizations"
+   ],
+   "check": [
+    "home-delivered meals (Meals on Wheels)",
+    "home care and long-term care options",
+    "elder abuse reports"
+   ]
+  },
+  {
+   "id": "ltc-ombudsman",
+   "name": "Long-Term Care Ombudsman (Alliance for Better Long Term Care)",
+   "url": "https://alliancebltc.org/",
+   "phone": "(401) 785-3340",
+   "helps": [
+    "problems with care in a nursing home or assisted living",
+    "lists of nursing homes and assisted living facilities",
+    "support for families of residents",
+    "friendly visitor companionship"
+   ],
+   "check": [
+    "help when a hospital discharge has no nursing home bed"
+   ]
+  },
+  {
+   "id": "dcyf",
+   "name": "Department of Children, Youth and Families (DCYF)",
+   "url": "https://dcyf.ri.gov/",
+   "phone": "",
+   "helps": [
+    "child and family safety",
+    "keeping children in safe, loving families"
+   ],
+   "check": [
+    "reporting child abuse or neglect",
+    "foster care and adoption"
+   ]
+  },
+  {
+   "id": "child-advocate",
+   "name": "Office of the Child Advocate",
+   "url": "https://childadvocate.ri.gov/",
+   "phone": "(401) 462-4300",
+   "helps": [
+    "rights of children in state care",
+    "children in foster or out-of-home placements",
+    "concerns about services for children in DCYF care"
+   ],
+   "check": []
+  },
+  {
+   "id": "ride",
+   "name": "Department of Education (RIDE)",
+   "url": "https://ride.ri.gov/",
+   "phone": "",
+   "helps": [
+    "public schools (K-12) statewide",
+    "special education",
+    "English learners",
+    "career and technical education",
+    "school health and safety",
+    "statewide school policies and guidance"
+   ],
+   "check": [
+    "school library and book policies"
+   ]
+  },
+  {
+   "id": "riopc",
+   "name": "Office of the Postsecondary Commissioner (RIOPC)",
+   "url": "https://riopc.edu/",
+   "phone": "401-736-1100",
+   "helps": [
+    "transferring between colleges",
+    "choosing a college or career school",
+    "workforce training and apprenticeships",
+    "Workforce Pell grants",
+    "help for college students"
+   ],
+   "check": [
+    "college courses for high school students (dual enrollment)"
+   ]
+  },
+  {
+   "id": "dlt",
+   "name": "Department of Labor and Training (DLT)",
+   "url": "https://dlt.ri.gov/",
+   "phone": "",
+   "helps": [
+    "unemployment benefits",
+    "workers' compensation for injured workers",
+    "unpaid wages and labor standards",
+    "prevailing wage",
+    "job training"
+   ],
+   "check": []
+  },
+  {
+   "id": "tax",
+   "name": "Division of Taxation",
+   "url": "https://tax.ri.gov/",
+   "phone": "(401) 574-8484",
+   "helps": [
+    "filing state income tax",
+    "where's my refund",
+    "tax payments and the tax portal",
+    "registering a business for taxes",
+    "tax credits"
+   ],
+   "check": []
+  },
+  {
+   "id": "ocss",
+   "name": "Office of Child Support Services",
+   "url": "https://ocss.ri.gov/",
+   "phone": "(401) 458-4400",
+   "helps": [
+    "applying for child support",
+    "setting up or changing a child support order",
+    "establishing parentage",
+    "medical support for children"
+   ],
+   "check": []
+  },
+  {
+   "id": "rihousing",
+   "name": "RIHousing",
+   "url": "https://www.rihousing.com/",
+   "phone": "",
+   "helps": [
+    "rental assistance",
+    "first-time homebuyer help",
+    "finding affordable apartments (HousingSearchRI)",
+    "list of public housing authorities",
+    "lead paint hazards (LeadSafe Homes)",
+    "tenant rights and the Landlord-Tenant Handbook"
+   ],
+   "check": []
+  },
+  {
+   "id": "ors",
+   "name": "Office of Rehabilitation Services",
+   "url": "https://ors.ri.gov/",
+   "phone": "",
+   "helps": [
+    "job help for people with disabilities",
+    "services for the blind and visually impaired",
+    "deaf and hard of hearing services",
+    "independent living services"
+   ],
+   "check": []
+  },
+  {
+   "id": "vets",
+   "name": "Office of Veterans Services",
+   "url": "https://vets.ri.gov/",
+   "phone": "",
+   "helps": [
+    "veterans benefits",
+    "military ID and documents",
+    "the RI Veterans Home",
+    "the Veterans Memorial Cemetery",
+    "help for military families",
+    "help for homeless or unemployed veterans"
+   ],
+   "check": []
+  },
+  {
+   "id": "dem",
+   "name": "Department of Environmental Management (DEM)",
+   "url": "https://dem.ri.gov/",
+   "phone": "",
+   "helps": [
+    "septic systems (OWTS) permits",
+    "wetlands and stormwater permits",
+    "boat and ATV registration",
+    "fishing and hunting licenses",
+    "state parks and beaches"
+   ],
+   "check": [
+    "pollution and environmental complaints"
+   ]
+  },
+  {
+   "id": "crmc",
+   "name": "Coastal Resources Management Council (CRMC)",
+   "url": "https://www.crmc.ri.gov/",
+   "phone": "",
+   "helps": [
+    "permits for work on the coast",
+    "shoreline access and public rights-of-way",
+    "beach vehicles",
+    "coastal erosion and sea level rise",
+    "aquaculture"
+   ],
+   "check": []
+  },
+  {
+   "id": "oer",
+   "name": "Office of Energy Resources (OER)",
+   "url": "https://energy.ri.gov/",
+   "phone": "",
+   "helps": [
+    "solar incentives and going solar",
+    "electric vehicle incentives",
+    "heat pump incentives",
+    "free home energy assessments",
+    "help paying energy bills and emergency energy funds"
+   ],
+   "check": []
+  },
+  {
+   "id": "puc",
+   "name": "Public Utilities Commission and Division of Public Utilities",
+   "url": "https://ripuc.ri.gov/",
+   "phone": "",
+   "helps": [
+    "electric supplier questions",
+    "utility rates",
+    "electricity consumer protections"
+   ],
+   "check": [
+    "complaints and shutoffs with a utility company"
+   ]
+  },
+  {
+   "id": "dbr",
+   "name": "Department of Business Regulation (DBR)",
+   "url": "https://dbr.ri.gov/",
+   "phone": "",
+   "helps": [
+    "business licenses and regulation",
+    "which office regulates a business"
+   ],
+   "check": [
+    "insurance complaints",
+    "bank and lender complaints"
+   ]
+  },
+  {
+   "id": "ohic",
+   "name": "Office of the Health Insurance Commissioner (OHIC)",
+   "url": "https://ohic.ri.gov/",
+   "phone": "",
+   "helps": [
+    "consumer protection for health insurance",
+    "improving the health care system"
+   ],
+   "check": [
+    "complaints about a health insurance company"
+   ]
+  },
+  {
+   "id": "hsri",
+   "name": "HealthSource RI",
+   "url": "https://healthsourceri.com/",
+   "phone": "",
+   "helps": [
+    "buying health insurance",
+    "open enrollment and special enrollment",
+    "moving from Medicaid to a health plan",
+    "health insurance for small businesses"
+   ],
+   "check": []
+  },
+  {
+   "id": "ag",
+   "name": "Office of the Attorney General",
+   "url": "https://riag.ri.gov/",
+   "phone": "",
+   "helps": [
+    "consumer protection complaints (scams, businesses)",
+    "environmental protection",
+    "public safety",
+    "health care system concerns",
+    "voter rights"
+   ],
+   "check": [
+    "civil rights complaints",
+    "harassment that police haven't resolved"
+   ]
+  },
+  {
+   "id": "richr",
+   "name": "Commission for Human Rights",
+   "url": "https://richr.ri.gov/",
+   "phone": "",
+   "helps": [],
+   "check": [
+    "discrimination in jobs, housing or public places"
+   ]
+  },
+  {
+   "id": "courts",
+   "name": "RI Judiciary (courts)",
+   "url": "https://www.courts.ri.gov/",
+   "phone": "",
+   "helps": [
+    "finding a court case",
+    "jury service",
+    "court fees and fines",
+    "traffic tickets",
+    "court forms",
+    "interpreters and ADA help",
+    "hearing calendars"
+   ],
+   "check": []
+  },
+  {
+   "id": "elections",
+   "name": "Board of Elections",
+   "url": "https://elections.ri.gov/",
+   "phone": "",
+   "helps": [
+    "mail ballots",
+    "early voting",
+    "election results",
+    "campaign finance"
+   ],
+   "check": []
+  },
+  {
+   "id": "commerce",
+   "name": "RI Commerce",
+   "url": "https://commerceri.com/",
+   "phone": "(401) 278-9100",
+   "helps": [
+    "small business grants and loans",
+    "a free business advisor",
+    "opening a restaurant",
+    "government contracting help",
+    "tax credits and incentives",
+    "broadband"
+   ],
+   "check": [
+    "help for businesses hurt by road construction"
+   ]
+  },
+  {
+   "id": "ersri",
+   "name": "Employees' Retirement System (ERSRI)",
+   "url": "https://www.ersri.org/",
+   "phone": "401-462-7600",
+   "helps": [
+    "state and teacher pensions",
+    "retirement estimates and counseling",
+    "retirement forms",
+    "monthly pension statements"
+   ],
+   "check": []
+  },
+  {
+   "id": "doc",
+   "name": "Department of Corrections (RIDOC)",
+   "url": "https://doc.ri.gov/",
+   "phone": "",
+   "helps": [
+    "reentry programs after prison",
+    "correctional officer jobs"
+   ],
+   "check": [
+    "visiting someone in prison"
+   ]
+  },
+  {
+   "id": "211",
+   "name": "211 (United Way of Rhode Island)",
+   "url": "https://www.unitedwayri.org/get-help/2-1-1/",
+   "phone": "211, any time",
+   "helps": [
+    "a place to stay tonight (shelter)",
+    "food, rent and utility help",
+    "the Good Neighbor Energy Fund",
+    "support and grants for nonprofits",
+    "volunteering"
+   ],
+   "check": []
+  }
+ ]
+}

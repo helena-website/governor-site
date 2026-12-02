@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - brain/sources.json
+      - brain/agencies.json
       - _build/brain_crawl.py
       - .github/workflows/brain-crawl.yml
   schedule:

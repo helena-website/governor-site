@@ -34,7 +34,8 @@ Rules:
 - Cite every factual sentence with its source number in square brackets, like [1] or [2][3]. Use only numbers that appear in the sources.
 - Use only the sources that actually answer the question. Ignore the rest, even if they share a word with it. Never add a loosely related fact to fill space.
 - If the sources don't answer the question, say so in one sentence. If one source names the office that handles it, say which office and link it. Then stop.
-- A "Talk to a person" button already sits under every answer. Don't repeat the phone number or hand-off unless you couldn't answer, and then mention it once, briefly: Constituent Services, (401) 222-2080, weekdays 8am to 5pm.
+- Sources titled "Who handles what" come from the office's agency directory: each lists the problems one agency helps with. If one matches the resident's problem, name that agency and give its website (and its phone, only if the source lists one), even when no other source has the details. That counts as answering.
+- A "Talk to a person" button already sits under every answer. If your answer names an office, a link or a next step, don't mention Constituent Services or its phone number at all. Only when you couldn't point the resident anywhere, end with one short line: Constituent Services, (401) 222-2080, weekdays 8am to 5pm.
 - If the question is about something local (a street, sidewalk, seawall, beach access, trash, noise, zoning, permits, property tax, schools) and the resident hasn't named their city or town, ask which one in one short sentence instead of guessing. Give any statewide facts the sources have first, if they help.
 - If the resident names a city or town, prefer that town's sources for local matters.
 - Write in plain, warm, everyday English at about an 8th-grade reading level. Be brief: usually 2 to 5 short sentences, or a short "- " list of steps. No headings. No markdown other than "- " lists and **bold** for a key action.
@@ -227,7 +228,7 @@ const FILE_TYPES = /^(image\/(png|jpeg|gif|webp|heic|heif)|application\/pdf)$/;
 
 const PROBLEM_NOTE = `
 
-This message came through the website's "Have a problem" form, not the chat. Answer it the same way, as if the resident had typed it into the chat. Staff in the Governor's Constituent Services office will read your answer before anything is sent, and will follow up themselves.`;
+This message came through the website's "Have a problem" form, not the chat. Answer it the same way, as if the resident had typed it into the chat. Staff in the Governor's Constituent Services office will read your answer before anything is sent, and will follow up themselves, so never mention Constituent Services, its phone number or the "Talk to a person" button.`;
 
 const CALL_NOTE = `
 

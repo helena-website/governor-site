@@ -74,6 +74,7 @@ def brain_body():
                   '<ul class="src-list">' + "".join(f'<li><strong>{esc(a["q"])}</strong><span class="src-about">{esc(a["a"])}</span></li>' for a in answers)
                   + '</ul></details>')
     total = len(reg["sources"])
+    directory = directory_table()
     return f"""
 <section class="band"><div class="wrap narrow">
     <h2>A closed world</h2>
@@ -89,6 +90,32 @@ def brain_body():
   <p class="lab-meta" id="brain-meta">Loading the index…</p>
   {"".join(groups)}
   <p class="lab-note">Each source has an owner who keeps it current (to set). The crawl runs on GitHub (brain-crawl) and reads each source's start page plus one level of pages below it, honoring robots.txt.</p>
+</div></section>
+{directory}
+"""
+
+
+def directory_table():
+    """Idea 1 (12/2): "Who handles what". One row per agency with the common problems it helps with,
+    taken from the agency's own website. The same rows are searchable passages in the brain."""
+    data = json.loads((ROOT / "brain" / "agencies.json").read_text(encoding="utf-8"))
+    rows = []
+    for a in data["agencies"]:
+        helps = "".join(f"<li>{esc(h)}</li>" for h in a.get("helps", []))
+        helps += "".join(f'<li class="dir-check">{esc(h)} <span>to check</span></li>' for h in a.get("check", []))
+        phone = esc(a.get("phone") or "")
+        rows.append(f'<tr><th scope="row"><a href="{esc(a["url"])}">{esc(a["name"])}</a></th>'
+                    f'<td><ul>{helps}</ul></td><td class="dir-phone">{phone}</td></tr>')
+    return f"""
+<section class="band" id="directory"><div class="wrap">
+  <h2>Who handles what</h2>
+  <p>The office's agency directory: {len(rows)} agencies and the common problems each one helps residents with, taken from the agency's own website. Ask and the Desk use it to point residents to the right office, even when no other source has the details.</p>
+  <p class="lab-note">Items marked <em>to check</em> are duties we expect but couldn't confirm on the agency's site yet. Edit <code>brain/agencies.json</code> to change the list.</p>
+  <div class="dir-wrap"><table class="dir-table">
+    <colgroup><col class="c-a"><col class="c-h"><col class="c-p"></colgroup>
+    <thead><tr><th scope="col">Agency</th><th scope="col">Common areas they help with</th><th scope="col">Phone</th></tr></thead>
+    <tbody>{"".join(rows)}</tbody>
+  </table></div>
 </div></section>
 """
 

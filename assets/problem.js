@@ -67,6 +67,7 @@
           if (r.safety === "911") note = "<strong>If this is an emergency, call 911 now.</strong> " + note;
           else if (r.safety === "988") note = "<strong>You're not alone. Call or text 988</strong>, any time, day or night. " + note;
           if (j.fileNote) note += (note ? " " : "") + "Your attachment couldn't be saved, so please have it ready when we follow up.";
+          if (B.usefulHtml) note += B.usefulHtml(r, true);
           return { id: j.id, note: note };
         });
       });

@@ -190,10 +190,25 @@ def local_entries(index, sources):
             parts.append(f"{l['label']}.")
         index.append({"id": f"card:{s['id']}", "src": s["id"], "title": s["name"], "url": s["url"],
                       "text": " ".join(x for x in parts if x), "card": True})
+    directory_entries(index)
     answers = json.loads((BRAIN / "answers.json").read_text(encoding="utf-8"))["answers"]
     for a in answers:
         index.append({"id": f"answer:{a['id']}", "src": "answers", "title": a["q"], "url": (a.get("links") or [{}])[0].get("url", ""),
                       "text": a["a"] + " " + " ".join(a.get("alt", [])), "answer": a["id"]})
+
+
+def directory_entries(index):
+    """One passage per agency from brain/agencies.json ("who handles what"), so a question about a
+    problem finds the agency that handles it even when no crawled page covers the details."""
+    for a in json.loads((BRAIN / "agencies.json").read_text(encoding="utf-8"))["agencies"]:
+        helps = a["helps"] + a.get("check", [])
+        if not helps:
+            continue
+        text = f"Who handles what. {a['name']} helps residents with: " + "; ".join(helps) + f". Website: {a['url']}."
+        if a.get("phone"):
+            text += f" Phone: {a['phone']}."
+        index.append({"id": f"dir:{a['id']}", "src": "directory", "title": f"Who handles what: {a['name']}",
+                      "url": a["url"], "text": text, "directory": True})
 
 
 def fetch(url):

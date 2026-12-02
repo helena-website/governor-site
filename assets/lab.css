@@ -251,3 +251,16 @@ body.lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubb
 .m-tests{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px 12px;font-size:.85rem;color:var(--muted,#555);cursor:pointer}
 .m-tests input{width:16px;height:16px}
 .d-test{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#eef0f4;color:#4a5568;border-radius:4px;padding:1px 6px;margin-left:6px}
+.sent-help{text-align:left;border:1px solid var(--line,#e2e2e2);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:.92rem;margin-top:10px}
+.sent-help a{font-weight:600}
+.dir-wrap{overflow-x:auto;margin-top:12px}
+.dir-table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+.dir-table col.c-a{width:26%}.dir-table col.c-h{width:52%}.dir-table col.c-p{width:22%}
+.dir-table th,.dir-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line,#e2e2e2)}
+.dir-table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.dir-table tbody th{font-weight:600}
+.dir-table ul{margin:0;padding-left:18px;display:grid;gap:2px}
+.dir-check{color:var(--ink-2)}
+.dir-check span{white-space:nowrap;display:inline-block;font-size:.75rem;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:4px}
+
+@media (max-width:640px){.dir-table,.dir-table tbody{display:block;width:100%}.dir-table colgroup,.dir-table thead{display:none}.dir-table tr{display:block;padding:10px 0;border-bottom:1px solid var(--line,#e2e2e2)}.dir-table tbody th,.dir-table td{display:block;border:0;padding:4px 0;width:auto}}

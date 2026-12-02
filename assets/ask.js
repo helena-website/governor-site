@@ -238,6 +238,7 @@
       var t = { id: id, created: new Date().toISOString(), channel: "Chat", status: "New", name: d.get("name"), email: d.get("email"),
                 phone: d.get("phone"), town: d.get("town"), question: d.get("problem"), transcript: history.slice() };
       var btn = pform.querySelector("button[type=submit]");
+      var help = "";
       var done = function (note) {
         btn.disabled = false;
         dlg.classList.add("is-sent");
@@ -249,7 +250,7 @@
           '<h3 class="sent-h">Thanks, ' + first + ". We've got it.</h3>" +
           '<p class="sent-ref">Your reference number is <strong>' + esc(id) + "</strong>.</p>" +
           '<div class="sent-next"><p class="sent-label">What happens next</p><p>' + next + "</p>" +
-          "<p>If it gets more urgent, call us at <a href=\"tel:+14012222080\">(401) 222-2080</a>, weekdays 8am to 5pm. In an emergency, call 911.</p></div>" +
+          "<p>If it gets more urgent, call us at <a href=\"tel:+14012222080\">(401) 222-2080</a>, weekdays 8am to 5pm. In an emergency, call 911.</p></div>" + help +
           '<p class="msg-small">' + note + '</p><div class="pf-go"><button type="button" class="btn-send-person" id="person-ok">Done</button></div>';
         document.getElementById("person-ok").addEventListener("click", function () { dlg.close(); });
         document.getElementById("person-ok").focus();
@@ -259,6 +260,7 @@
       // Same path as the website's "Have a problem" form: it lands in GS-Problems for the Service Desk.
       B.load(pre).then(function () { return B.ask(t.question, { max: 5 }); }).catch(function () { return { results: [] }; })
         .then(function (r) {
+          help = B.usefulHtml ? B.usefulHtml(r) : "";
           var f = new FormData();
           f.append("name", t.name || ""); f.append("email", t.email || ""); f.append("phone", t.phone || ""); f.append("city", t.town || "");
           f.append("problem", t.question || ""); f.append("from", "Ask"); f.append("chat", CHAT); f.append("confident", r.confident ? "1" : "0");

@@ -48,7 +48,15 @@
     [/\bmarriage penalty\b/g, "married filing jointly personal income tax"], [/\bpremium pay\b/g, "premium pay wage labor standards"],
     [/\bwind turbines?\b/g, "wind turbine zoning planning"], [/\blong[- ]term care\b/g, "long term services supports ltss"],
     [/\b(electric|electricity|gas|heating|utility|energy|power) bills?\b/g, "energy assistance programs heating liheap"],
-    [/\bshut ?offs?\b|\bshut-offs?\b|\btermination notice\b/g, "energy assistance programs liheap shutoff"]
+    [/\bshut ?offs?\b|\bshut-offs?\b|\btermination notice\b/g, "energy assistance programs liheap shutoff"],
+    [/\b(street ?lights?|highway lights?|lights? (are |is )?out)\b/g, "street lights road hazard ridot highway lights"],
+    [/\bharass\w*|\bstalk\w*/g, "harassment police attorney general"],
+    [/\bnon-?profits?\b/g, "nonprofit nonprofits grants"],
+    [/\blandlords?\b/g, "landlord tenant rights landlord-tenant"],
+    [/\b(second ?hand )?smok(e|ing)\b/g, "smoke smoking secondhand"],
+    [/\b(nursing home|nursing facility|rehab facility|assisted living)\b/g, "nursing home assisted living long term care ombudsman"],
+    [/\bmeals on wheels\b/g, "meals on wheels home-delivered meals older adults healthy aging"],
+    [/\bdual enrollment\b/g, "dual enrollment college courses high school"]
   ];
 
   // Villages and neighborhoods residents name instead of their city or town.
@@ -138,10 +146,18 @@
     if (!B.ready) return out;
     var town = findTown(q), qr = rewrite(q);
     var qt = tokens(q), extra = [];
+    // opts.noTown: search for the agency that can help, not the town the resident lives in
+    // (used for calls, where the caller names their town but the problem is usually a state matter).
+    var named = town;
+    if (town && opts.noTown) {
+      var tw = tokens(town.town);
+      qt = qt.filter(function (w) { return tw.indexOf(w) < 0; });
+      town = null;
+    }
     tokens(qr).forEach(function (w) { if (qt.indexOf(w) < 0 && extra.indexOf(w) < 0) extra.push(w); });
     words(qr).forEach(function (w) { (SYN[w] || []).forEach(function (s) { extra.push(stem(s)); }); });
     if (town) tokens(town.town).forEach(function (w) { if (qt.indexOf(w) < 0) extra.push(w); });
-    out.town = town;
+    out.town = named;
     var k1 = 1.4, b = 0.7;
     var scored = B.passages.map(function (p) {
       var s = 0;
@@ -156,6 +172,7 @@
       if (!s) return { p: p, s: 0 };
       if (p.answer) s *= 1.5;
       if (p.home) s *= 0.5;  // home pages mention everything and answer little
+      if (p.directory) s *= 1.3;  // "who handles what": the agency directory entry for this kind of problem
       if (town) {
         if (p.src === town.id) s = s * 2.2 + 2;
         else if (p.src.indexOf("town-") === 0) s *= 0.3;
@@ -180,6 +197,24 @@
     }
     out.route = res.length ? res[0].source : null;
     return out;
+  };
+
+  // "While you wait, this may help": the one link most likely to help, for confirmation screens.
+  // Prefers an agency-directory match in the top 3, else the top result when the match is confident.
+  B.useful = function (r) {
+    if (!r || r.safety || !r.results || !r.results.length) return null;
+    var top = r.results.slice(0, 3), d = top.filter(function (x) { return x.passage.directory; })[0];
+    if (d) return { title: d.passage.title.replace(/^Who handles what:\s*/, ""), url: d.passage.url };
+    if (!r.confident) return null;
+    var x = r.results[0];
+    return { title: x.passage.title || x.source.name, url: x.passage.url, from: x.source.name };
+  };
+  B.usefulHtml = function (r, inline) {
+    var u = B.useful(r);
+    if (!u || !/^https?:/.test(u.url || "")) return "";
+    if (inline) return '<br><br><strong>While you wait, this may help:</strong> <a href="' + B.esc(u.url) + '" target="_blank" rel="noopener">' + B.esc(u.title) + "</a>";
+    return '<div class="sent-help"><p class="sent-label">While you wait, this may help</p><p><a href="' + B.esc(u.url) +
+      '" target="_blank" rel="noopener">' + B.esc(u.title) + "</a>" + (u.from && u.from !== u.title ? ' <span class="msg-small">(' + B.esc(u.from) + ")</span>" : "") + "</p></div>";
   };
 
   B.esc = function (s) {
