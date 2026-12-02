@@ -242,6 +242,7 @@
     pform.elements.name.focus({ preventScroll: true });
   });
   if (dlg) {
+    if (B.phoneDashes) B.phoneDashes(pform.elements.phone);
     dlg.querySelector(".person-x").addEventListener("click", closeBox);
     pform.addEventListener("submit", function (ev) {
       ev.preventDefault();

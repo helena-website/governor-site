@@ -252,6 +252,19 @@
       .replace(/\n+/g, "<br>");
   };
 
+  // Phone fields: show dashes as the resident types (4015551234 -> 401-555-1234). A leading 1 is dropped.
+  B.phoneDashes = function (el) {
+    if (!el || el._dashes) return;
+    el._dashes = true;
+    el.addEventListener("input", function () {
+      var d = el.value.replace(/\D/g, "");
+      if (d.length === 11 && d[0] === "1") d = d.slice(1);
+      if (d.length > 10) return; // leave longer numbers (extensions, international) as typed
+      var v = d.length > 6 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : d.length > 3 ? d.slice(0, 3) + "-" + d.slice(3) : d;
+      if (v !== el.value) el.value = v;
+    });
+  };
+
   B.esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   };

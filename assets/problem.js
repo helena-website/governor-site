@@ -15,6 +15,7 @@
   // Load the brain once the resident starts typing, so it's ready by the time they send.
   var warm = function () { if (B) B.load(pre).catch(function () {}); form.removeEventListener("focusin", warm); };
   form.addEventListener("focusin", warm);
+  if (B && B.phoneDashes) B.phoneDashes(document.getElementById("p-phone"));
 
   function search(text, city) {
     if (!B) return Promise.resolve({ results: [] });
