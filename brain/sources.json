@@ -12,6 +12,14 @@
    "about": "Constituent Services, inviting the Governor, sharing an idea, jobs in the office, boards and commissions."
   },
   {
+   "id": "directory",
+   "name": "Who handles what (agency directory)",
+   "kind": "governor",
+   "crawl": "local",
+   "url": "https://helena-website.github.io/governor-site/brain/#directory",
+   "about": "Which state agency handles which everyday problems, from each agency's own website. Kept by Constituent Services in brain/agencies.json."
+  },
+  {
    "id": "gov-today",
    "name": "Office of the Governor (today's governor.ri.gov)",
    "kind": "governor",

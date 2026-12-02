@@ -259,7 +259,7 @@ def live_problem_form():
   </form>
   <div class="confirm" id="{fid}-done" tabindex="-1" hidden>
     <h3>Thank you. We got it.</h3>
-    <p>Your reference number is <strong class="ref-id"></strong>. We'll review what you sent and get back to you. <span class="ph">Response-time promise TBD</span></p>
+    <p>Your reference number is <strong class="ref-id"></strong>.</p>
     <p class="confirm-extra"></p>
   </div>
 </section>"""

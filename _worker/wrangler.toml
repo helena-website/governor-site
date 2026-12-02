@@ -9,4 +9,5 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ALLOWED_ORIGINS = "https://helena-website.github.io,http://localhost:8765"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"        # answers residents read
+MODEL_LIGHT = "claude-haiku-5-5"   # review, area, urgency, email drafts

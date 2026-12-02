@@ -22,6 +22,18 @@
       .catch(function () { return { results: [] }; });
   }
 
+  // Office hours in Rhode Island time (weekdays 8am to 5pm), for the "what happens next" line.
+  function hours() {
+    var o = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+        .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    } catch (e) { return { open: true, next: "tomorrow" }; }
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), mins = (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10);
+    var wk = day >= 1 && day <= 5;
+    return { open: wk && mins >= 480 && mins < 1020, next: wk && mins < 480 ? "today" : day >= 1 && day <= 4 ? "tomorrow" : "Monday" };
+  }
+
   window.ProblemForm = {
     submit: function (f) {
       var get = function (id) { var el = f.querySelector("#" + id); return el ? el.value.trim() : ""; };
@@ -47,10 +59,15 @@
           if (!res.ok) throw new Error("Something went wrong. Please try again, or call (401) 222-2080.");
           return res.json();
         }).then(function (j) {
-          var note = "";
-          if (r.safety === "911") note = "<strong>If this is an emergency, call 911 now.</strong>";
-          else if (r.safety === "988") note = "<strong>You're not alone. Call or text 988</strong>, any time, day or night.";
+          var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+          var email = esc(get("p-email")), h = hours();
+          var note = h.open ? "A member of our Constituent Services team will email you at <strong>" + email + "</strong>, usually within one business day."
+            : "We're closed right now. A member of our team will email you at <strong>" + email + "</strong> after we open " + (h.next === "Monday" ? "on Monday" : h.next) + " at 8am.";
+          note += " If it gets more urgent, call (401) 222-2080, weekdays 8am to 5pm.";
+          if (r.safety === "911") note = "<strong>If this is an emergency, call 911 now.</strong> " + note;
+          else if (r.safety === "988") note = "<strong>You're not alone. Call or text 988</strong>, any time, day or night. " + note;
           if (j.fileNote) note += (note ? " " : "") + "Your attachment couldn't be saved, so please have it ready when we follow up.";
+          if (B.usefulHtml) note += B.usefulHtml(r, true);
           return { id: j.id, note: note };
         });
       });

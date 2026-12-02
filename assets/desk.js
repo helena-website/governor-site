@@ -96,7 +96,8 @@
     return period === "today" ? a === b : a.slice(0, 7) === b.slice(0, 7);
   }
   function renderMetrics() {
-    var rs = rows.filter(inPeriod), calls = rs.filter(isCall).length;
+    var withTests = !$("m-tests") || $("m-tests").checked;
+    var rs = rows.filter(inPeriod).filter(function (r) { return withTests || !r.Test; }), calls = rs.filter(isCall).length;
     $("m-vol").textContent = rs.length;
     $("m-vol-s").textContent = calls + (calls === 1 ? " call" : " calls") + " · " + (rs.length - calls) + (rs.length - calls === 1 ? " message" : " messages");
     var t = rs.filter(function (r) { return r["Responded at"]; }).map(function (r) { return new Date(r["Responded at"]) - new Date(r.Submitted); }).sort(function (a, b) { return a - b; });
@@ -136,16 +137,16 @@
       var snip = transcribing(r) ? "Transcribing the caller's message…" : (r.Problem || "").replace(/\s+/g, " ").slice(0, 120);
       var tags = pending(r) ? '<span class="pill pill-wait">' + (isCall(r) ? "Analyzing call…" : "AI working…") + "</span>" : pill(r.Urgency, "urg") + (r.Area ? '<span class="row-area">' + esc(r.Area) + "</span>" : "");
       return '<li><button type="button" class="desk-row' + (r.id === current ? " is-sel" : "") + (isOpen(r) ? "" : " is-done") + '" data-id="' + esc(r.id) + '">' +
-        '<span class="row-top"><span class="row-name">' + (ICON[r.Channel] || ICON.Message) + esc(r.Name || "(no name)") + '</span><span class="row-time">' + esc(when(r.Submitted)) + "</span></span>" +
+        '<span class="row-top"><span class="row-name">' + (ICON[r.Channel] || ICON.Message) + esc(r.Name || "(no name)") + (r.Test ? '<span class="d-test">Test</span>' : "") + '</span><span class="row-time">' + esc(when(r.Submitted)) + "</span></span>" +
         '<span class="row-snip">' + esc(snip) + "</span>" +
         '<span class="row-tags">' + tags + (isOpen(r) ? "" : pill(status(r), "st")) + "</span></button></li>";
     }).join("");
   }
 
-  // Calls: search the brain here, then ask the Worker to write the answer and draft.
+  // Calls are analyzed by the Worker. If one is still waiting after 3 minutes, search the brain here and ask again.
   function triageCalls() {
     if (!B) return;
-    rows.filter(function (r) { return isCall(r) && pending(r) && !transcribing(r) && !triaging[r.id]; }).forEach(function (r) {
+    rows.filter(function (r) { return isCall(r) && pending(r) && !transcribing(r) && !triaging[r.id] && Date.now() - new Date(r.Submitted) > 180000; }).forEach(function (r) {
       triaging[r.id] = 1;
       B.load(PRE).then(function () { return B.ask(r.Problem || "", { max: 5 }); }).catch(function () { return { results: [] }; }).then(function (res) {
         var passages = (res.results || []).map(function (x, i) {
@@ -192,7 +193,10 @@
     var toNow = soft && detail.querySelector("#d-to") ? detail.querySelector("#d-to").value : (r.Email || "");
     var notesNow = soft && detail.querySelector("#d-notes") ? detail.querySelector("#d-notes").value : (r["Call notes"] || "");
     var files = (r.Attachment || []).map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + "</a>"; }).join(", ");
-    var srcList = Object.keys(src).map(function (n) { return '<li><a href="' + esc(src[n].url) + '" target="_blank" rel="noopener">' + esc(src[n].label) + "</a></li>"; }).join("");
+    // List only the sources the answer actually cites (numbered to match), so staff aren't sent to unrelated pages.
+    var cited = {}; String(r.Answer || "").replace(/\[(\d+)\]/g, function (m, n) { cited[n] = 1; return m; });
+    var srcKeys = Object.keys(src).filter(function (n) { return cited[n]; });
+    var srcList = srcKeys.map(function (n) { return '<li value="' + n + '"><a href="' + esc(src[n].url) + '" target="_blank" rel="noopener">' + esc(src[n].label) + "</a></li>"; }).join("");
     var call = isCall(r), st = status(r);
     var owner = r["Claimed by"] ? '<span class="d-owner">Owner: <strong>' + esc(r["Claimed by"]) + "</strong></span>" : "";
     var actions = '<div class="d-actions">' + owner +
@@ -324,6 +328,10 @@
     }
   });
   ["desk-view", "desk-ch", "desk-urg"].forEach(function (i) { $(i).addEventListener("change", renderList); });
+  if ($("m-tests")) {
+    $("m-tests").checked = store.get("desk.tests") !== "0";
+    $("m-tests").addEventListener("change", function () { store.set("desk.tests", this.checked ? "1" : "0"); renderMetrics(); });
+  }
   document.querySelectorAll(".m-period button").forEach(function (b) {
     b.addEventListener("click", function () {
       period = b.getAttribute("data-p");
