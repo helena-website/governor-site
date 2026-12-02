@@ -30,6 +30,20 @@ body.lab{min-height:100vh;display:flex;flex-direction:column;background:var(--wh
 .src-status.err{color:var(--err)}
 .src-group .lab-note{padding:0 16px}
 
+/* Desk */
+.desk-uc{background:var(--white);border:1px solid var(--line);border-top:6px solid var(--gold)}
+.desk-uc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;cursor:pointer;min-height:48px}
+.desk-uc summary h2{margin:0;font-size:1.6rem}
+.uc-count{font-weight:700;color:var(--muted);white-space:nowrap}
+.desk-uc > .lab-note{padding:0 20px;margin-top:0}
+.uc-list{list-style:none;margin:0;padding:0 20px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+@media (min-width:900px){.uc-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.uc{padding:14px 0;border-top:1px solid var(--lav)}
+.uc h3{display:flex;align-items:baseline;gap:10px;font-size:1.25rem;margin:0 0 6px}
+.uc-n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lav);font-family:var(--body);font-size:.8rem}
+.uc p{margin:0 0 4px;font-size:.92rem}
+.desk-gate{background:var(--white);border:1px dashed var(--line);padding:20px}
+
 /* Ask: a Claude-style chat */
 .lab-ask{--paper:#FAF9F5;--ink:#29261B;--ink-2:#5E5D59;--rule:#E3DFD3;--bubble:#F0EEE6;--accent:#C96442;--accent-dk:#A9523A;--serif:"Source Serif 4",Georgia,serif;background:var(--paper)}
 .lab-ask .lab-main{background:var(--paper);color:var(--ink)}

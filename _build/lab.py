@@ -93,14 +93,67 @@ def brain_body():
 """
 
 
-def coming_body(points, note):
-    lis = "".join(f"<li>{p}</li>" for p in points)
+# Desk use cases: (name, how the desk handles it, value). Draft for Scott's review, 12/2.
+USE_CASES = [
+    ("One queue for every channel",
+     "Web form messages, Ask hand-offs, phone calls, email, mail and walk-ins all land in one list, each with an owner and a status.",
+     "Nothing gets lost in an inbox or on a sticky note, and anyone on the team can see what's open."),
+    ("AI triage",
+     "When a request arrives, the desk suggests a topic, the agency, the city or town, an urgency level and who should own it. Staff confirm or change it.",
+     "Requests reach the right person faster, without someone hand-sorting every message."),
+    ("AI-drafted replies, approved by staff",
+     "For each request the brain drafts a reply from the approved sources, with citations. Staff edit and send it. Nothing goes out without a person.",
+     "Faster, consistent and accurate answers, with the time saved going to the hard cases."),
+    ("Warm referrals to agencies, towns and 211",
+     "Refer a case to a named liaison at an agency, a city or town, or 211. The desk keeps it open until the liaison reports back.",
+     "Residents aren't just handed a phone number, and the office can show the issue actually got resolved."),
+    ("Phone calls, logged live",
+     "Staff log a call while they're on it, with an \"Ask the brain\" panel beside the call notes for quick answers.",
+     "More questions answered on the first call, and phone work counts in the numbers."),
+    ("Constituent history",
+     "Opening a request shows that person's earlier requests and how each one was resolved.",
+     "Staff have context right away, and residents don't have to repeat themselves."),
+    ("Status, response clock and follow-ups",
+     "Every request shows how long it has waited. The desk flags anything near the response target and reminds owners about follow-ups.",
+     "Nobody waits too long, and the office can meet a published response standard."),
+    ("Special requests routed to the right team",
+     "Citations, proclamations and invitations to the Governor go to their own queues: scheduling, citations and so on.",
+     "Constituent Services stays focused on problems, and these requests still get tracked."),
+    ("Escalation flags",
+     "Flag cases that are urgent, sensitive, involve an elected official or the press, or need the Governor's attention. Flagged cases go to senior staff.",
+     "The right people see the right cases early, before anything is a surprise."),
+    ("Approved replies teach the brain",
+     "When staff send a good reply to a common question, they can add it to the brain's approved answers in one click.",
+     "Ask and the drafts get better every week, from the team's real work."),
+    ("Insights",
+     "Live view of the three numbers (volume, time to respond, satisfaction), what people ask about by topic and town, and what the brain couldn't answer.",
+     "Leadership sees what Rhode Islanders need, where agencies are falling short, and where to fix the website or the brain."),
+    ("Privacy and access",
+     "Sign-in with helenatransition.com accounts, access by role, an audit trail of who did what, and only the personal details needed.",
+     "Resident information is protected and the office can show it handles it responsibly."),
+]
+
+
+def desk_body():
+    items = "".join(
+        f'<li class="uc"><h3><span class="uc-n">{i}</span>{esc(n)}</h3><p><strong>How it works:</strong> {how}</p><p><strong>Value:</strong> {esc(val)}</p></li>'
+        for i, (n, how, val) in enumerate(USE_CASES, 1))
     return f"""
-<section class="band"><div class="wrap narrow">
-  <p class="lab-flag">Coming next. Here's what this page will do.</p>
-  <ul class="lab-points">{lis}</ul>
-  <p class="lab-note">{note}</p>
-  </div></section>
+<section class="band desk-uc-band"><div class="wrap">
+  <details class="desk-uc" open>
+    <summary><h2>What the desk does</h2><span class="uc-count">{len(USE_CASES)} use cases</span></summary>
+    <p class="lab-note">Draft for review. Each use case says how the desk handles it and the value it adds.</p>
+    <ol class="uc-list">{items}</ol>
+  </details>
+</div></section>
+
+<section class="band band-alt"><div class="wrap">
+  <h2>Service desk</h2>
+  <div class="desk-gate">
+    <p><strong>Sign-in required.</strong> The working desk will sit here for people with a helenatransition.com account. It reads and writes the Governor-site [TEST] Constituent Requests database, so requests from the website form and from Ask show up here.</p>
+    <p class="lab-note">Being set up. It's built against the use cases above once they're agreed.</p>
+  </div>
+</div></section>
 """
 
 
@@ -152,12 +205,5 @@ def build_lab(page, proto_links):
              scripts=("brain.js", "brain-page.js"))
     lab_page(proto_links, "desk/", "Service Desk and Insights", "Service Desk and Insights",
              "The staff tool for Constituent Services. Every request in one queue with a real reply, plus insights on what people ask.",
-             coming_body(
-        ["<strong>Service desk:</strong> one queue for forms, chat hand-offs, calls and email, each with an owner, a status and a reply",
-         "The brain drafts each reply with its sources; staff edit and approve",
-         "Route it: answer, refer to an agency, or refer to a city, town or 211, with a named contact",
-         "Log a phone call, and ask the brain anything while on the call",
-         "<strong>Insights:</strong> the three numbers (volume, time to respond, satisfaction)",
-         "What people ask about by topic and town, and what the brain couldn't answer"],
-        "Prototype: made-up sample requests only. Anything you do is saved in your own browser."),
+             desk_body(),
              desc="Prototype: the Public Engagement service desk and insights.")
