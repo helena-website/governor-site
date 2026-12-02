@@ -4,6 +4,7 @@ name: brain-crawl
 on:
   workflow_dispatch:
   push:
+    branches: [main]  # side branches skip it: the crawl saves to main, and a branch push is rejected once merged
     paths:
       - brain/sources.json
       - brain/agencies.json
