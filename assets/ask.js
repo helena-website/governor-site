@@ -212,6 +212,9 @@
     var b = e.target.closest(".act-person");
     if (!b || !dlg) return;
     var m = b.closest(".msg");
+    // Log the click on this chat's GS-Questions row (only AI-answered chats are logged).
+    if (ENDPOINT && history.length) fetch(ENDPOINT + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat: CHAT, person: true }) }).catch(function () {});
     pform.hidden = false; pdone.hidden = true; pform.reset();
     pform.elements.problem.value = (m && m.getAttribute("data-q")) || "";
     openNow();

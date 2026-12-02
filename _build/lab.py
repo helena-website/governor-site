@@ -210,7 +210,7 @@ def ask_body():
       </div>
     </form>
     <div class="chat-starters">{starters}</div>
-    <p class="chat-foot">AI can make mistakes. This chat only uses official Rhode Island state, city and town websites (<a href="{{pre}}brain/">see the list</a>). In an emergency, call 911. Questions are saved to improve this service, so please leave out personal details.</p>
+    <p class="chat-foot">AI can make mistakes. This chat only uses official Rhode Island state, city and town websites (<a href="{{pre}}brain/">see the list</a>). In an emergency, call 911.</p>
   </div>
 </div>
 {person_dialog()}

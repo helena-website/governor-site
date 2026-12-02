@@ -4,6 +4,7 @@
                -> streams the answer as plain text. Claude writes it from the passages only
                   (the brain picked them in the browser) and cites them as [1], [2].
    POST /feedback {chat, rating}  -> sets User Feedback (Good / Okay / Bad) on that chat's GS-Questions row
+   POST /feedback {chat, person: true} -> checks "Talked to a person" (the resident clicked Talk to a person)
    GET  /health -> "ok"
 
    Logging (GS-Questions in Notion): the first answer of each chat is saved as a row after it finishes
@@ -33,14 +34,37 @@ Rules:
 const GSQ_DB = "42a086d24aab818f9b18c2c33806c4a6"; // Notion: Databases > GS-Questions
 const RATINGS = ["Good", "Okay", "Bad"];
 
-const REVIEW = `You review answers from a government website's AI assistant. It must answer only from the numbered sources, cite them, point residents to the right office, and say plainly when it doesn't know.
+// Review Team and Area: the same taxonomy and rules as the Ideas table's "(AI tag)" fields.
+const AREAS = {
+  "Health & Human Services": { "Health Care": "Medicaid, insurance, hospitals, primary care, health workforce, public health, prescription costs", "Behavioral Health": "mental health, substance use, addiction treatment, crisis services", "Human Services": "SNAP, disability services, seniors and aging, DCYF and child welfare, veterans, food assistance", "Childcare & Early Learning": "childcare cost and supply, pre-K, early intervention", "Other (HHS)": "" },
+  "Education & Workforce": { "K-12": "public schools, RIDE, teachers, curriculum, school meals, school buildings, charter and choice", "Higher Ed": "URI, RIC, CCRI, tuition, OPC, college faculty", "Workforce": "job training, apprenticeships, CTE, career pathways, DLT, unemployment, wages and labor rules", "Other (Education & Workforce)": "" },
+  "Economy": { "Business & Economic Development": "business climate, Commerce, small business, incentives, ports and ocean economy, fishing, manufacturing, defense", "Tourism & Arts": "tourism, arts and culture, Main Street, historic sites, events", "Other (Economy)": "" },
+  "Housing": { "Housing": "housing supply, rent, zoning, tenants, homeownership, permitting for housing", "Homelessness": "shelters, encampments, supportive housing, homelessness services", "Other (Housing)": "" },
+  "Public Safety & Justice": { "Public Safety": "policing, fire, emergency management, gun policy, traffic enforcement", "Courts & Corrections": "courts, prisons and ACI, probation, reentry, criminal justice reform", "Other (Public Safety & Justice)": "" },
+  "Environment & Energy": { "Environment": "conservation, climate, coastal and water quality, DEM, CRMC, parks, waste, recycling, bottle bill", "Energy & Utilities": "electric and gas rates, Rhode Island Energy, renewables, solar, wind, grid, data centers", "Other (Environment & Energy)": "" },
+  "Infrastructure / Transportation": { "Roads & Bridges": "RIDOT, RITBA, road and bridge repair, highways, traffic design, tolls", "Public Transit": "RIPTA, rail, MBTA, bike and pedestrian, airport", "Other (Infrastructure)": "" },
+  "Government Operations & Technology": { "Government Operations & Tech": "state systems and IT, DMV, procurement, state workforce and HR, quasi-public agencies, efficiency", "Taxes & Budget": "state taxes and fees, the budget, revenue, local aid", "Pensions & Retirement": "ERSRI, COLAs, pension rules, retiree benefits, Social Security, taxes on retirement income", "Ethics & Transparency": "lobbying, campaign finance, open records, elections, accountability", "Other (Gov Ops & Tech)": "" },
+  "No team": { "Other (No team)": "fits no team at all: federal-only issues, general commentary" },
+};
+const TEAM_OF = {};
+for (const [team, areas] of Object.entries(AREAS)) for (const a of Object.keys(areas)) TEAM_OF[a] = team;
+const AREA_LIST = Object.entries(AREAS).map(([team, areas]) =>
+  `${team}:\n` + Object.entries(areas).map(([a, d]) => `- ${a}${d ? ": " + d : ": clearly this team's, but fits none of its Areas above"}`).join("\n")).join("\n");
 
-Rate the answer:
+const REVIEW = `You review answers from a government website's AI assistant, and tag each question by the part of state government it is about.
+
+1. Rating. The assistant must answer only from the numbered sources, cite them, point residents to the right office, and say plainly when it doesn't know.
 - Good: the resident now knows what to do or which office handles it, and every fact is supported by the sources.
 - Okay: honest and on topic, but only a partial path (no clear office or next step), or it asked a fair clarifying question.
 - Bad: wrong office, unsupported or misleading facts, filler unrelated to the question, or no useful route at all.
 
-Reply with exactly one line: the rating word, then " | ", then one or two short sentences on why and what was missing.`;
+2. Area. Pick the ONE Area whose agency would own the resident's issue. When it spans two, pick the one that names the action. A tax aimed at a group goes to that group's Area (a pension tax is Pensions & Retirement); general tax rates are Taxes & Budget. Use a team's Other only when the question clearly belongs to that team but none of its Areas fit. Areas, grouped by review team:
+${AREA_LIST}
+
+Reply with exactly three lines and nothing else:
+Rating: <Good, Okay or Bad>
+Area: <one Area name exactly as written above>
+Notes: <one or two short sentences on why the rating, and what was missing>`;
 
 const MAX_PASSAGES = 8, MAX_PASSAGE_CHARS = 2000, MAX_Q = 1000, MAX_HISTORY = 6;
 const hits = new Map(); // best-effort per-instance rate limit: 20 requests / 10 minutes per IP
@@ -146,23 +170,28 @@ async function logAndReview(env, client, body, answer) {
     betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
     messages: [{ role: "user", content: `${buildUser(body)}\n\n<answer>\n${answer}\n</answer>` }],
   });
-  const line = (msg.content.find((b) => b.type === "text") || {}).text || "";
-  const rating = RATINGS.find((r) => line.trim().toLowerCase().startsWith(r.toLowerCase()));
-  const notes = line.split("|").slice(1).join("|").trim();
-  if (rating) await notion(env, "PATCH", `pages/${page.id}`, { properties: { "AI Review": { select: { name: rating } }, "AI Review notes": txt(notes) } });
+  const out = (msg.content.find((b) => b.type === "text") || {}).text || "";
+  const field = (k) => ((out.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, "im")) || [])[1] || "").trim();
+  const rating = RATINGS.find((r) => field("Rating").toLowerCase().startsWith(r.toLowerCase()));
+  const area = Object.keys(TEAM_OF).find((a) => a.toLowerCase() === field("Area").toLowerCase());
+  const props = { "AI Review notes": txt(field("Notes")) };
+  if (rating) props["AI Review"] = { select: { name: rating } };
+  if (area) { props.Area = { select: { name: area } }; props["Review Team"] = { select: { name: TEAM_OF[area] } }; }
+  await notion(env, "PATCH", `pages/${page.id}`, { properties: props });
 }
 
 async function feedback(request, env, headers) {
   let body;
   try { body = await request.json(); } catch { return new Response("Bad JSON", { status: 400, headers }); }
-  const chat = chatId(body.chat), rating = RATINGS.includes(body.rating) ? body.rating : null;
-  if (!chat || !rating) return new Response("Bad request", { status: 400, headers });
+  const chat = chatId(body.chat), rating = RATINGS.includes(body.rating) ? body.rating : null, person = body.person === true;
+  if (!chat || (!rating && !person)) return new Response("Bad request", { status: 400, headers });
   if (!env.NOTION_TOKEN) return new Response("Logging not configured", { status: 503, headers });
   // The row is written when the answer finishes; a fast click can beat it, so try a few times.
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     const q = await notion(env, "POST", `databases/${GSQ_DB}/query`, { filter: { property: "Chat ID", rich_text: { equals: chat } }, page_size: 1 });
     if (q.results.length) {
-      await notion(env, "PATCH", `pages/${q.results[0].id}`, { properties: { "User Feedback": { select: { name: rating } } } });
+      const props = person ? { "Talked to a person": { checkbox: true } } : { "User Feedback": { select: { name: rating } } };
+      await notion(env, "PATCH", `pages/${q.results[0].id}`, { properties: props });
       return new Response("ok", { headers });
     }
     await new Promise((r) => setTimeout(r, 1500));
