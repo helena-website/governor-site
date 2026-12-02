@@ -35,4 +35,5 @@ jobs:
           git add brain/index.json brain/crawl-report.json brain/sources.json
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "brain: crawl $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main  # main may have moved during the crawl
           git push
