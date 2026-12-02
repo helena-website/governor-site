@@ -205,12 +205,12 @@ def ask_body():
       <label class="sr" for="chat-q">Ask a question</label>
       <textarea id="chat-q" rows="1" placeholder="Ask about a state or town service…" autocomplete="off"></textarea>
       <div class="compose-bar">
-        <span class="compose-mode" id="chat-mode"></span>
+        <span class="compose-mode" id="chat-mode" hidden></span>
         <button type="submit" class="chat-send" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </form>
     <div class="chat-starters">{starters}</div>
-    <p class="chat-foot">AI can make mistakes. It only uses official Rhode Island state, city and town websites (<a href="{{pre}}brain/">see the list</a>). In an emergency, call 911.</p>
+    <p class="chat-foot">AI can make mistakes. This chat only uses official Rhode Island state, city and town websites (<a href="{{pre}}brain/">see the list</a>). In an emergency, call 911.</p>
   </div>
 </div>
 {person_dialog()}
