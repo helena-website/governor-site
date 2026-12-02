@@ -236,7 +236,7 @@
         '<span class="d-status" id="d-mail-st" role="status"></span></div></div>' +
         '<p class="lab-note">Opening in Gmail adds a "How did we do?" line with Good, Okay and Bad links. After you send, press Mark as sent: it stamps the reply time for the Time to respond number. Later, simple cases could send on their own.</p></section>' +
       (call ? "" : callBlock(r, notesNow, rated)) +
-      (rated && !call ? '<p class="d-rated">Resident rated this: ' + pill(rated, "rev") + (r["Feedback note"] ? " · “" + esc(r["Feedback note"]) + "”" : "") + "</p>" : "") +
+      (rated && !call ? '<p class="d-rated">Resident rated this: ' + pill(rated, "rev") + (r["User Feedback (text)"] ? " · “" + esc(r["User Feedback (text)"]) + "”" : "") + "</p>" : "") +
       '<p class="d-notion"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">Open in Notion</a></p>';
     if (dirty) detail.querySelector("#d-body").setAttribute("data-dirty", "1");
     app.classList.add("show-detail");

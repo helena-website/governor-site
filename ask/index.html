@@ -66,6 +66,16 @@
   </form>
   <div class="person-done" id="person-done" hidden></div>
 </section>
+<dialog class="more" id="more" aria-labelledby="more-h">
+  <form method="dialog" class="more-form" id="more-form">
+    <div class="more-head"><h2 id="more-h">Tell us more</h2><button type="button" class="more-x" aria-label="Close">&times;</button></div>
+    <p class="more-sub">Help us serve Rhode Islanders better. Tell us where we fell short, or what we got right.</p>
+    <label class="sr-only" for="more-text">Your feedback</label>
+    <textarea id="more-text" name="text" rows="5" maxlength="2000"></textarea>
+    <p class="more-note">Your words go to the team in the Governor's office that runs this service, along with this chat. Please leave out private details like your Social Security number. If you still need help, use Talk to a person.</p>
+    <div class="more-go"><button type="button" class="more-cancel">Cancel</button><button type="submit" class="more-send" disabled>Send</button></div>
+  </form>
+</dialog>
 
 </main>
 </body>

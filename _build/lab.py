@@ -228,6 +228,20 @@ STARTERS = [("Lost my job", "I lost my job. What do I do?"), ("Pothole in Warwic
             ("Apply for SNAP", "How do I apply for SNAP?")]
 
 
+def more_dialog():
+    """'Tell us more' after a Good/Okay/Bad rating (12/2, modeled on Claude's Send feedback box)."""
+    return """<dialog class="more" id="more" aria-labelledby="more-h">
+  <form method="dialog" class="more-form" id="more-form">
+    <div class="more-head"><h2 id="more-h">Tell us more</h2><button type="button" class="more-x" aria-label="Close">&times;</button></div>
+    <p class="more-sub">Help us serve Rhode Islanders better. Tell us where we fell short, or what we got right.</p>
+    <label class="sr-only" for="more-text">Your feedback</label>
+    <textarea id="more-text" name="text" rows="5" maxlength="2000"></textarea>
+    <p class="more-note">Your words go to the team in the Governor's office that runs this service, along with this chat. Please leave out private details like your Social Security number. If you still need help, use Talk to a person.</p>
+    <div class="more-go"><button type="button" class="more-cancel">Cancel</button><button type="submit" class="more-send" disabled>Send</button></div>
+  </form>
+</dialog>"""
+
+
 def person_dialog():
     return f"""<section class="person" id="person" aria-labelledby="person-h" hidden>
   <div class="person-head"><h2 id="person-h">Talk to a person</h2><button type="button" class="person-x" aria-label="Close">&times;</button></div>
@@ -271,6 +285,7 @@ def ask_body():
   </div>
 </div>
 {person_dialog()}
+{more_dialog()}
 """
 
 
