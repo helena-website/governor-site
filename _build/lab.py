@@ -168,7 +168,7 @@ def desk_body():
     return f"""
 <section class="band desk-uc-band"><div class="wrap">
   <details class="desk-uc">
-    <summary><h2>What the desk does</h2><span class="uc-count">{len(USE_CASES)} use cases</span></summary>
+    <summary><h2>What the desk can do</h2><span class="uc-count">{len(USE_CASES)} use cases</span></summary>
     <p class="lab-note">Draft for review. Each use case says how the desk handles it and the value it adds.</p>
     <ol class="uc-list">{items}</ol>
   </details>
