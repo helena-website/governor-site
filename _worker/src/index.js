@@ -392,6 +392,12 @@ function deskOk(request, env) {
   const k = request.headers.get("X-Desk-Key") || "";
   return same(k, env.DESK_KEY) || same(k, env.DESK_TEST_KEY);
 }
+// DESK_OPEN = "1" (wrangler.toml) opens the Desk to anyone for the prototype: no passcode needed.
+// Visitors without a passcode see phone numbers and emails partly hidden and can't change a row's email.
+// Set DESK_OPEN to "0" and redeploy to put the passcode gate back.
+function deskOpen(env) { return String(env.DESK_OPEN || "") === "1"; }
+function maskPhone(p) { const d = String(p || "").replace(/\D/g, ""); return d.length >= 4 ? "•••-•••-" + d.slice(-4) : (p ? "•••" : p); }
+function maskEmail(e) { const m = /^(.)[^@]*(@.+)$/.exec(String(e || "")); return m ? m[1] + "•••" + m[2] : (e ? "•••" : e); }
 function same(k, want) {
   want = want || "";
   if (!want || k.length !== want.length) return false;
@@ -416,7 +422,7 @@ function plain(v) {
   }
 }
 
-async function desk(request, env, headers, url, ctx) {
+async function desk(request, env, headers, url, ctx, visitor) {
   if (!env.NOTION_TOKEN) return new Response("Desk not configured", { status: 503, headers });
   if (url.pathname === "/desk/problems" && request.method === "GET") {
     let results = [], cursor;
@@ -429,6 +435,7 @@ async function desk(request, env, headers, url, ctx) {
     const rows = results.map((pg) => {
       const o = { id: pg.id, url: pg.url };
       for (const [k, v] of Object.entries(pg.properties)) o[k] = plain(v);
+      if (visitor) { o.Phone = maskPhone(o.Phone); o.Email = maskEmail(o.Email); }
       return o;
     });
     return Response.json({ problems: rows }, { headers: { ...headers, "Cache-Control": "no-store" } });
@@ -443,7 +450,7 @@ async function desk(request, env, headers, url, ctx) {
     if (typeof b.draft === "string") props["Draft reply"] = txt(b.draft.slice(0, 6000));
     if (typeof b.called === "boolean") props["Called back"] = { checkbox: b.called };
     if (typeof b.callNotes === "string") props["Call notes"] = txt(b.callNotes.slice(0, 6000));
-    if (typeof b.email === "string") props.Email = { email: clean(b.email, 200) || null };
+    if (typeof b.email === "string" && !visitor) props.Email = { email: clean(b.email, 200) || null };
     if (["Open", "In progress", "Responded", "Closed"].includes(b.status)) props.Status = { select: { name: b.status } };
     if (RATINGS.includes(b.feedback)) props["User Feedback"] = { select: { name: b.feedback } };
     if (typeof b.claimedBy === "string") props["Claimed by"] = txt(clean(b.claimedBy, 80));
@@ -667,6 +674,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     // Staff with the right passcode skip the rate limit; wrong passcodes count against it.
     if (url.pathname.startsWith("/desk/") && deskOk(request, env)) return desk(request, env, headers, url, ctx);
+    if (url.pathname.startsWith("/desk/") && deskOpen(env)) {
+      // Open Desk: anyone can use it, with its own rate limit (the page refreshes every 20 seconds).
+      if (limited("desk:" + (request.headers.get("CF-Connecting-IP") || "?"), 120)) return new Response("Too many requests", { status: 429, headers });
+      return desk(request, env, headers, url, ctx, true);
+    }
     if (limited(request.headers.get("CF-Connecting-IP") || "?", Number(env.RATE_LIMIT) || 20)) return new Response("Too many requests", { status: 429, headers });
     if (url.pathname.startsWith("/desk/")) return new Response("Wrong passcode", { status: 401, headers });
     if (url.pathname === "/problem" && request.method === "POST") return problem(request, env, headers, ctx);

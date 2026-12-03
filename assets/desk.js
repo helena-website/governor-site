@@ -75,6 +75,7 @@
     return api("/desk/problems").then(function (j) {
       store.set("desk.key", key);
       gate.hidden = true; app.hidden = false;
+      $("desk-out").hidden = !key; // no passcode in use (open Desk): nothing to lock
       var before = rows.filter(function (r) { return r.id === current; })[0];
       rows = j.problems || [];
       renderMetrics(); renderRing(); renderList(); triageCalls();
@@ -83,7 +84,7 @@
       clearTimeout(poll);
       poll = setTimeout(function () { if (!document.hidden) load(true); else poll = setTimeout(arguments.callee, 20000); }, 20000);
     }).catch(function (e) {
-      if (e.code === 401) { key = ""; store.set("desk.key", ""); showGate("That passcode didn't work."); }
+      if (e.code === 401) { var had = key; key = ""; store.set("desk.key", ""); showGate(had ? "That passcode didn't work." : ""); }
       else count.textContent = e.message;
     });
   }
@@ -400,5 +401,7 @@
 
   showMe();
   if (!EP) { showGate("The desk isn't connected."); return; }
-  if (key) load(); else showGate("");
+  // Try without a passcode first: while the Desk is open (Worker setting DESK_OPEN) it loads for anyone.
+  // If the Worker asks for a passcode (401), the gate shows.
+  load();
 })();

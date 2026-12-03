@@ -175,7 +175,7 @@ def desk_body():
 </div></section>
 
 <section class="band band-alt desk-band"><div class="wrap">
-  <div class="desk-head"><h2>Service desk</h2><p class="lab-note">Problems from the website form and from Ask. Test data only.</p></div>
+  <div class="desk-head"><h2>Service desk</h2><p class="lab-note">Problems from the website form, Ask and the phone line. Open for the prototype, so anyone can look around and try it. Test data only. Phone numbers and emails are partly hidden.</p></div>
   <form class="desk-gate" id="desk-gate" hidden>
     <p><strong>Staff only.</strong> Enter the desk passcode.</p>
     <div class="gate-row"><label class="sr" for="desk-key">Passcode</label><input id="desk-key" type="password" autocomplete="current-password" required>

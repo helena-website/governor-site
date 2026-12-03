@@ -9,5 +9,6 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ALLOWED_ORIGINS = "https://helena-website.github.io,http://localhost:8765"
+DESK_OPEN = "1"                    # "1" = Desk open to anyone (contact details partly hidden); "0" = passcode gate
 MODEL = "claude-sonnet-5-5"        # answers residents read
 MODEL_LIGHT = "claude-haiku-5-5"   # review, area, urgency, email drafts
