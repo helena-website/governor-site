@@ -1,12 +1,12 @@
 {
- "crawled": "2026-12-07T23:13Z",
+ "crawled": "2026-12-15T07:02Z",
  "sources": [
   {
    "id": "gov-today",
    "name": "Office of the Governor (today's governor.ri.gov)",
    "url": "https://governor.ri.gov/constituent-services",
    "pages": 15,
-   "passages": 84,
+   "passages": 85,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://governor.ri.gov/constituent-services",
@@ -29,16 +29,10 @@
    "id": "agency-department-of-human-services-dhs",
    "name": "Department of Human Services (DHS)",
    "url": "https://dhs.ri.gov/",
-   "pages": 16,
-   "passages": 96,
+   "pages": 20,
+   "passages": 174,
    "errors": [
     "https://dhs.ri.gov/resources/family-violence-option-advocacy-program: Not Found",
-    "https://dhs.ri.gov/about-us/contact-us: Too Many Requests",
-    "https://dhs.ri.gov/apply-now: Too Many Requests",
-    "https://dhs.ri.gov/apply-now/acceptable-documents: Too Many Requests",
-    "https://dhs.ri.gov/apply-now/appeals-process: Too Many Requests",
-    "https://dhs.ri.gov/apply-now/overpayments: Too Many Requests",
-    "https://dhs.ri.gov/programs-and-services/supplemental-nutrition-assistance-program-snap/snap-updates: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/nutrition-assistance/supplemental-nutrition-assistance-program-snap: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/nutrition-assistance/snap-eligibility-how-apply: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/supplemental-nutrition-assistance-program-snap/supplemental-nutrition-2: Too Many Requests",
@@ -49,28 +43,30 @@
     "https://dhs.ri.gov/press-releases: Too Many Requests",
     "https://dhs.ri.gov/about-us/site-disclosure: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services: Too Many Requests",
-    "https://dhs.ri.gov/programs-and-services/dhs-divisions: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/energy-assistance-programs-heating: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/general-public-assistance: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/organ-transplant-fund: Too Many Requests",
     "https://dhs.ri.gov/programs-and-services/refugee-assistance-program: Too Many Requests",
     "https://dhs.ri.gov/regulations: Too Many Requests",
     "https://dhs.ri.gov/regulations/administrative-procedures-act-apa: Too Many Requests",
-    "https://dhs.ri.gov/regulations/proposed-rules-regulations-hearings: Too Many Requests",
     "https://dhs.ri.gov/regulations/state-plans: Too Many Requests",
     "https://dhs.ri.gov/regulations/dhs-advisory-committees: Too Many Requests",
     "https://dhs.ri.gov/faqs: Too Many Requests",
-    "https://dhs.ri.gov/faqs/how-do-i-families: Too Many Requests",
     "https://dhs.ri.gov/faqs/how-do-i-adults: Too Many Requests",
     "https://dhs.ri.gov/faqs/how-do-i-older-adults: Too Many Requests",
     "https://dhs.ri.gov/faqs/how-do-i-veterans: Too Many Requests",
     "https://dhs.ri.gov/general-resources-and-support: Too Many Requests",
     "https://dhs.ri.gov/general-resources-and-support/tech-resources: Too Many Requests",
+    "https://dhs.ri.gov/general-resources-and-support/state-and-community-resources: Too Many Requests",
+    "https://dhs.ri.gov/general-resources-and-support/community-partner-hub: Too Many Requests",
+    "https://dhs.ri.gov/general-resources-and-support/dhs-lobby-video-updates: Too Many Requests",
+    "https://dhs.ri.gov/office-locator-tool: Too Many Requests",
     "https://dhs.ri.gov/press-releases/dhs-pawtucket-office-reopens-public-monday-dec-7-2026-830-am-4-pm: Too Many Requests",
     "https://dhs.ri.gov/general-resources-and-support/community-partner-hub/performance-analytics-continuous-improvement: Too Many Requests",
     "https://dhs.ri.gov/resources: Too Many Requests",
-    "https://dhs.ri.gov/resources/report-fraud: Too Many Requests",
-    "https://dhs.ri.gov/CivilRights/index.php: Too Many Requests"
+    "https://dhs.ri.gov/press-releases/dhs-issue-sun-bucks-benefits-week-june-15: Too Many Requests",
+    "https://dhs.ri.gov/press-releases/ri-dhs-open-appointment-only-office-cranstons-hazard-building: Too Many Requests",
+    "https://dhs.ri.gov/resources/report-fraud: Too Many Requests"
    ],
    "robots": "robots.txt allows it",
    "final_url": "https://dhs.ri.gov/",
@@ -80,19 +76,20 @@
    "id": "agency-department-of-labor-and-training-dlt",
    "name": "Department of Labor and Training (DLT)",
    "url": "https://dlt.ri.gov/",
-   "pages": 0,
-   "passages": 0,
+   "pages": 15,
+   "passages": 118,
    "errors": [
-    "https://dlt.ri.gov/: Too Many Requests",
     "https://dltweb.dlt.ri.gov/uipua/: Too Many Requests",
     "https://dlt.ri.gov/ui/reportfraud/: Too Many Requests",
     "https://dlt.ri.gov/1099/: Too Many Requests",
     "https://dlt.ri.gov/tdi/: Too Many Requests",
     "https://dlt.ri.gov/wc/: Too Many Requests",
-    "https://dlt.ri.gov/forms/: Too Many Requests"
+    "https://dlt.ri.gov/forms/: Too Many Requests",
+    "https://dlt.ri.gov/individuals/unemployment-insurance: Too Many Requests"
    ],
    "robots": "robots.txt allows it",
-   "ok": false
+   "final_url": "https://dlt.ri.gov/",
+   "ok": true
   },
   {
    "id": "agency-ri-commerce-department-of-state-division",
@@ -161,8 +158,20 @@
    "name": "Office of Rehabilitation Services",
    "url": "https://ors.ri.gov/",
    "pages": 15,
-   "passages": 60,
-   "errors": [],
+   "passages": 37,
+   "errors": [
+    "https://ors.ri.gov/about-us/message-associate-director: Too Many Requests",
+    "https://ors.ri.gov/about-us/executive-leadership: Too Many Requests",
+    "https://ors.ri.gov/about-us/counselors: Too Many Requests",
+    "https://ors.ri.gov/about-us/directions: Too Many Requests",
+    "https://ors.ri.gov/about-us/advisory-councils: Too Many Requests",
+    "https://ors.ri.gov/deaf-and-hard-hearing-program: Too Many Requests",
+    "https://ors.ri.gov/deaf-and-hard-hearing-program/fact-sheets-and-forms: Too Many Requests",
+    "https://ors.ri.gov/deaf-and-hard-hearing-program/resource-links: Too Many Requests",
+    "https://ors.ri.gov/services-blind-and-visually-impaired/governors-advisory-council-blind: Too Many Requests",
+    "https://ors.ri.gov/services-blind-and-visually-impaired/business-enterprises-program: Too Many Requests",
+    "https://ors.ri.gov/supported-employment: Too Many Requests"
+   ],
    "robots": "robots.txt allows it",
    "final_url": "https://ors.ri.gov/",
    "ok": true
@@ -171,27 +180,20 @@
    "id": "agency-office-of-veterans-services",
    "name": "Office of Veterans Services",
    "url": "http://www.vets.ri.gov/",
-   "pages": 15,
-   "passages": 67,
+   "pages": 0,
+   "passages": 0,
    "errors": [
-    "https://vets.ri.gov/i-am-find-your-benefits/world-war-ii-korean-war-veteran/ri-veterans-memorial-cemetery: Too Many Requests",
-    "https://vets.ri.gov/reports-and-policies/grant-opportunities: Too Many Requests",
-    "https://vets.ri.gov/reports-and-policies/annual-reports: Too Many Requests",
-    "https://vets.ri.gov/events: Too Many Requests",
-    "https://vets.ri.gov/node/4601: Too Many Requests",
-    "https://vets.ri.gov/node/4091: Too Many Requests",
-    "https://vets.ri.gov/find-your-benefits/find-your-benefits: Too Many Requests"
+    "http://www.vets.ri.gov/: Too Many Requests"
    ],
    "robots": "robots.txt allows it",
-   "final_url": "https://vets.ri.gov/",
-   "ok": true
+   "ok": false
   },
   {
    "id": "agency-ridot",
    "name": "Department of Transportation (RIDOT)",
    "url": "https://www.dot.ri.gov/",
    "pages": 20,
-   "passages": 178,
+   "passages": 182,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.dot.ri.gov/",
@@ -202,7 +204,7 @@
    "name": "Department of Environmental Management (DEM)",
    "url": "https://dem.ri.gov/",
    "pages": 12,
-   "passages": 126,
+   "passages": 125,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://dem.ri.gov/",
@@ -235,7 +237,7 @@
    "name": "HealthSource RI",
    "url": "https://healthsourceri.com/",
    "pages": 12,
-   "passages": 116,
+   "passages": 84,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://healthsourceri.com/",
@@ -282,7 +284,7 @@
    "name": "Coastal Resources Management Council (CRMC)",
    "url": "https://www.crmc.ri.gov/",
    "pages": 15,
-   "passages": 122,
+   "passages": 120,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.crmc.ri.gov/",
@@ -304,7 +306,7 @@
    "name": "RI Turnpike and Bridge Authority (RITBA)",
    "url": "https://www.ritba.org/",
    "pages": 12,
-   "passages": 130,
+   "passages": 128,
    "errors": [
     "https://www.ritba.org/sakonnet-river-bridge/: Forbidden"
    ],
@@ -318,7 +320,9 @@
    "url": "https://www.ri.gov/guide/",
    "pages": 40,
    "passages": 85,
-   "errors": [],
+   "errors": [
+    "https://www.ri.gov/guide/index.php?view=N: The read operation timed out"
+   ],
    "robots": "robots.txt allows it",
    "final_url": "https://www.ri.gov/guide/",
    "ok": true
@@ -338,20 +342,19 @@
    "id": "pvd-311",
    "name": "Providence 311",
    "url": "https://www.providenceri.gov/pvd311/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
-   ],
-   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
-   "ok": false
+   "pages": 10,
+   "passages": 48,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.providenceri.gov/pvd311/",
+   "ok": true
   },
   {
    "id": "town-barrington",
    "name": "Town of Barrington",
    "url": "https://www.barrington.ri.gov/",
    "pages": 10,
-   "passages": 11,
+   "passages": 10,
    "errors": [
     "https://www.barrington.ri.gov/twitter: Forbidden",
     "robots.txt disallows https://www.barrington.ri.gov/Search/Results"
@@ -365,10 +368,9 @@
    "name": "Town of Bristol",
    "url": "https://www.bristolri.gov/",
    "pages": 10,
-   "passages": 27,
+   "passages": 20,
    "errors": [
-    "robots.txt disallows https://www.bristolri.gov/Search/Results",
-    "https://www.bristolri.gov/CivicAlerts.aspx?AID=136: Not Found"
+    "robots.txt disallows https://www.bristolri.gov/Search/Results"
    ],
    "robots": "robots.txt allows it",
    "final_url": "https://www.bristolri.gov/",
@@ -415,7 +417,7 @@
    "name": "Town of Coventry",
    "url": "https://www.coventryri.gov/",
    "pages": 10,
-   "passages": 43,
+   "passages": 45,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://coventryri.gov/",
@@ -437,7 +439,7 @@
    "name": "Town of Cumberland",
    "url": "https://www.cumberlandri.org/",
    "pages": 10,
-   "passages": 12,
+   "passages": 14,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.cumberlandri.gov/",
@@ -482,7 +484,7 @@
    "name": "Town of Foster",
    "url": "https://www.townoffoster.com/",
    "pages": 10,
-   "passages": 33,
+   "passages": 36,
    "errors": [
     "robots.txt disallows https://www.townoffosterri.gov/Search/Results"
    ],
@@ -495,7 +497,7 @@
    "name": "Town of Glocester",
    "url": "https://www.glocesterri.gov/",
    "pages": 10,
-   "passages": 99,
+   "passages": 97,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.glocesterri.gov/",
@@ -506,7 +508,7 @@
    "name": "Town of Hopkinton",
    "url": "https://www.hopkintonri.gov/",
    "pages": 10,
-   "passages": 8,
+   "passages": 7,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.hopkintonri.gov/",
@@ -565,7 +567,7 @@
    "name": "Town of Middletown",
    "url": "https://www.middletownri.gov/",
    "pages": 10,
-   "passages": 40,
+   "passages": 38,
    "errors": [
     "robots.txt disallows https://www.middletownri.gov/Search/Results"
    ],
@@ -578,7 +580,7 @@
    "name": "Town of Narragansett",
    "url": "https://www.narragansettri.gov/",
    "pages": 10,
-   "passages": 11,
+   "passages": 12,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.narragansettri.gov/",
@@ -589,7 +591,7 @@
    "name": "Town of New Shoreham",
    "url": "https://www.newshorehamri.gov/",
    "pages": 10,
-   "passages": 14,
+   "passages": 15,
    "errors": [
     "robots.txt disallows https://www.newshorehamri.gov/Search/Results"
    ],
@@ -613,7 +615,7 @@
    "name": "Town of North Kingstown",
    "url": "https://www.northkingstownri.gov/",
    "pages": 10,
-   "passages": 49,
+   "passages": 50,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://www.northkingstownri.gov/",
@@ -669,20 +671,19 @@
    "id": "town-providence",
    "name": "City of Providence",
    "url": "https://www.providenceri.gov/",
-   "pages": 0,
-   "passages": 0,
-   "errors": [
-    "blocked: the site refuses automated requests (robots.txt returned HTTP 403)"
-   ],
-   "robots": "the site refuses automated requests (robots.txt returned HTTP 403)",
-   "ok": false
+   "pages": 10,
+   "passages": 56,
+   "errors": [],
+   "robots": "robots.txt allows it",
+   "final_url": "https://www.providenceri.gov/",
+   "ok": true
   },
   {
    "id": "town-richmond",
    "name": "Town of Richmond",
    "url": "https://www.richmondri.gov/",
    "pages": 10,
-   "passages": 7,
+   "passages": 6,
    "errors": [
     "robots.txt disallows https://www.richmondri.gov/Search/Results"
    ],
@@ -718,7 +719,7 @@
    "name": "Town of South Kingstown",
    "url": "https://www.southkingstownri.gov/",
    "pages": 10,
-   "passages": 49,
+   "passages": 48,
    "errors": [
     "robots.txt disallows https://www.southkingstownri.gov/Search/Results"
    ],
@@ -781,7 +782,7 @@
    "name": "Town of West Warwick",
    "url": "https://www.westwarwickri.org/",
    "pages": 10,
-   "passages": 25,
+   "passages": 23,
    "errors": [],
    "robots": "robots.txt allows it",
    "final_url": "https://westwarwickri.gov/",
