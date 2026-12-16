@@ -84,12 +84,14 @@ The public pages (Home and its sub-pages, not Ask, Desk or Brain) also load `ass
 
 | Token | Value | Use |
 |---|---|---|
-| Rhode Island Navy | `#162565` | Header, footer, headings, body text |
-| Ocean State Blue | `#115AA0` | Hero and page headers, links, primary buttons |
-| Hope Gold | `#FDBB2C` | Rules, icons, hero buttons (navy text only) |
-| Hazy Blue | `#D8E9EE` | Alternate section background |
-| Seafoam Blue / Sea Glass Blue | `#BBE5EE` / `#8DB5D4` | Borders / wave above the footer |
+| Rhode Island Navy | `#162565` | Header, hero, page heads, footer, headings, body text |
+| Ocean State Blue | `#115AA0` | Links, buttons on light backgrounds, line icons |
+| Hope Gold | `#FDBB2C` | One main button, the rule under the h1, the current-page marker, the seal |
+| Hazy Blue | `#D8E9EE` | The "Need help?" band, small labels, dividers |
+| Sea Glass Blue | `#8DB5D4` | Card outlines, wave above the footer |
 | Headings and body | Montserrat 400-800 | Google Fonts |
+
+**Logo on this branch:** the "Rhode Island / Hope is ours" seal from the addventures style sheet, in four versions: `assets/seal-2color-on-navy.svg` (in the header and footer), `assets/seal-on-navy.svg` (one-color alternative), and `seal-2color-on-white.svg` / `seal-on-white.svg` for light backgrounds (no page needs one yet). `assets/tab-icon.svg` is the seal's anchor alone, for the browser tab. The paths come straight from the style sheet PDF. Swap in the designers' production files if the brand is adopted.
 
 ## Translation
 

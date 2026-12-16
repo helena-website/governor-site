@@ -74,7 +74,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None, extra
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Allura&display=swap">
-<link rel="icon" type="image/svg+xml" href="{pre}assets/logo-brand-on-white.svg">
+<link rel="icon" type="image/svg+xml" href="{pre}assets/tab-icon.svg">
 <link rel="stylesheet" href="{pre}assets/site.css">
 <link rel="stylesheet" href="{pre}assets/brand.css">
 <script src="{pre}assets/site.js" defer></script>{script}
@@ -90,7 +90,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None, extra
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{home}">
-      <img src="{pre}assets/logo-brand-on-navy.svg" alt="" width="52" height="54">
+      <img src="{pre}assets/seal-2color-on-navy.svg" alt="" width="84" height="57">
       <span class="brand-text"><span class="brand-name">Governor Helena Foulkes</span><span class="brand-sub">State of Rhode Island</span></span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
@@ -128,7 +128,7 @@ def page(path, title, body, desc="", forms=False, pre=None, out_file=None, extra
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <img src="{pre}assets/logo-brand-on-navy.svg" alt="" width="64" height="66">
+      <img src="{pre}assets/seal-2color-on-navy.svg" alt="" width="132" height="89">
       <p class="foot-office">{"<br>".join(OFFICE["addr"])}</p>
       <p>Phone: <a href="{OFFICE["phone_href"]}">{OFFICE["phone"]}</a><br>Fax: {OFFICE["fax"]}</p>
       <p><a class="foot-cta" href="{pre}how-can-we-help/">How can we help you?</a></p>
