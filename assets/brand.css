@@ -1,0 +1,106 @@
+/* Inaugural brand face-lift (addventures style sheet, 10/10/2026). FOR REVIEW: not adopted yet.
+   Loaded after site.css, on the public pages only (see page() in _build/build.py). Ask, Desk and Brain
+   do not load it. To undo the face-lift, remove this file's <link> and restore the font link and logos there.
+
+   One job per color, so the page stays calm:
+     Navy       structure: header, hero and page heads, footer, headings, body text
+     Ocean      anything clickable on a light background, plus line icons
+     Gold       one main button, the rule under the h1, the current-page marker, the seal. Nothing else.
+     Hazy       the one pale band (Need help?) and small labels
+     Sea Glass  thin card outlines and the wave
+
+   Contrast (WCAG AA): navy on white 14.1, ocean on white 7.0, gold on navy 8.3, navy on hazy 11.3,
+   ocean on hazy 5.6, --muted on hazy 6.1. Never use gold, sunny or sea glass as text on white, or
+   ocean on navy (2.0). */
+:root{
+  /* primary */
+  --ri-navy:#162565; --ocean-blue:#115AA0; --hope-gold:#FDBB2C;
+  /* secondary: backgrounds and tints only */
+  --sunny-yellow:#FFE06A; --sea-glass:#8DB5D4; --hazy-blue:#D8E9EE;
+  /* in the brand but unused here: Seafoam Blue #BBE5EE, Seafoam Green #4EB3B2 */
+
+  /* point the site.css tokens at the brand */
+  --navy:var(--ri-navy); --blue:var(--ocean-blue); --blue-dk:var(--ri-navy); --gold:var(--hope-gold);
+  --lav:var(--hazy-blue); --lav-soft:var(--hazy-blue); --line:var(--sea-glass);
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* The brand's handwritten accent, CC Matinee Idol, is an Adobe Fonts font and is not loaded. If the brand is
+     adopted, add its Adobe Fonts kit and a --script token here, for one short line such as a "Hope is ours" tagline. */
+}
+
+/* type: Montserrat runs much wider than Barlow Semi Condensed, so headings step down in size.
+   Bold with open tracking, as in the style sheet */
+h1,h2,h3{line-height:1.15;font-weight:700}
+h1{font-size:clamp(1.85rem,5vw,3.25rem);letter-spacing:.01em}
+@media (min-width:600px){h1{letter-spacing:.03em}}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:.03em;color:var(--ri-navy)}
+h3{font-size:1.15rem}
+.card h3,.confirm h3{color:var(--ri-navy)}
+.need-help h2{font-size:1.3rem}
+.need-phone{font-size:1.25rem}
+.foot-sub-h{font-size:1.15rem}
+.news .when{font-size:1.05rem;font-weight:700;color:var(--ri-navy)}
+.btn,.card-cta,.more,.help-fab{font-weight:700}
+.eyebrow,.foot-h,.brand-sub,.news .tag{font-weight:600}
+
+/* header: navy */
+.top,.site-nav{background-color:var(--ri-navy)}
+.lang-select{background-color:var(--ri-navy)}
+.lang-select:hover{background-color:var(--ocean-blue)}
+.menu-btn[aria-expanded="true"]{color:var(--ri-navy)}
+.brand img{width:54px}
+.foot-brand img{width:132px}
+.brand-name{font-size:.8rem;line-height:1.15}
+@media (max-width:599px){.brand{gap:8px}.brand img{width:50px}.brand-name{line-height:1.05}.brand-sub{font-size:.6rem;letter-spacing:.06em}}
+.site-nav a[aria-current]{text-decoration-color:var(--hope-gold)}
+@media (min-width:960px){
+  .site-nav{background:none}
+  .brand img{width:84px}
+  .brand-name{font-size:1rem;white-space:nowrap}
+  .site-nav ul{gap:18px}
+  .site-nav a{font-size:.9rem;white-space:nowrap}
+}
+@media (min-width:1120px){.brand-name{font-size:1.15rem}.site-nav ul{gap:22px}.site-nav a{font-size:.95rem}}
+
+/* hero and page heads: one navy block with the header */
+.hero,.page-head{background:var(--ri-navy)}
+@media (max-width:959px){.site-nav.open{box-shadow:0 14px 24px rgba(0,0,0,.35)}} /* lifts the open menu off the navy hero */
+
+/* hero buttons: one gold, the other outlined */
+.hero .btn-ghost{background:var(--hope-gold);color:var(--ri-navy);box-shadow:none}
+.hero .btn-ghost:hover{background:var(--sunny-yellow);color:var(--ri-navy)}
+.hero .btn-ghost+.btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.hero .btn-ghost+.btn-ghost:hover{background:var(--white);color:var(--ri-navy)}
+
+/* cards and boxes: thin outline, plain line icons */
+.card,.call-box,.form-wrap,.confirm{border:1px solid var(--sea-glass)}
+a.card:hover{border-color:var(--ocean-blue)}
+.ico{width:32px;height:32px;border-radius:0;background:none;color:var(--ocean-blue)}
+.ico svg{width:32px;height:32px}
+.ico-sm,.ico-sm svg{width:24px;height:24px}
+.acc .link-list{padding-left:38px} /* lines up with the row title: 24px icon + 14px gap */
+
+/* backgrounds: white throughout, with one pale band above the footer */
+.band-lav{background:var(--white)}
+.need-help{background:var(--hazy-blue);border-top:0}
+.news .tag,.ph,.foot .ph{background:var(--hazy-blue);color:var(--ri-navy)}
+.open-status.is-open .dot{box-shadow:none}
+.help-fab,.help-fab:hover{background:var(--ri-navy);color:var(--white);border:2px solid var(--white)}
+.help-fab:hover{background:var(--ocean-blue)}
+
+/* phones: let form fields shrink to the screen (the file picker was pushing the Help page 12px too wide) */
+.field{min-width:0}
+input[type=file]{width:100%}
+
+/* footer signup card: the Zite form paints its own background (the old navy card color), which can only be
+   changed in Zite. Match the card to it so the form doesn't show as a box. */
+.foot-sub{background:#0E1747}
+
+/* focus rings: ocean on light areas, gold on navy areas */
+:focus-visible{outline:3px solid var(--ocean-blue);box-shadow:none}
+.top :focus-visible,.hero :focus-visible,.page-head :focus-visible,.foot :focus-visible{outline-color:var(--hope-gold);box-shadow:none}
+.help-fab:focus-visible{outline-color:var(--ocean-blue);box-shadow:0 0 0 8px var(--white)} /* floats over every background */
+
+/* the one wave accent: a line of breaking waves above the footer */
+.need-help{padding-bottom:0}
+.need-help::after{content:"";display:block;height:28px;margin-top:28px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Cpath d='M-1 25C16 25 18 4 36 4C45 4 50 9 49 14C46 10 40 10 38 14C35 21 46 25 65 25' fill='none' stroke='%238DB5D4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom/64px 28px repeat-x}

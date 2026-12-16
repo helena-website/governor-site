@@ -78,6 +78,21 @@ Square corners throughout. Contrast ratios are listed at the top of `assets/site
 - `assets/logo-on-blue.svg`: white anchor, gold stars, white HOPE ribbon
 - `assets/favicon.svg` (unused; the browser tab icon is `logo-on-white.svg`, transparent background)
 
+### Inaugural brand face-lift (branch `inaugural-brand-facelift`, for review)
+
+The public pages (Home and its sub-pages, not Ask, Desk or Brain) also load `assets/brand.css`, which points the tokens above at Governor Foulkes' inaugural brand. The table above still describes `assets/site.css`, which is unchanged.
+
+| Token | Value | Use |
+|---|---|---|
+| Rhode Island Navy | `#162565` | Header, hero, page heads, footer, headings, body text |
+| Ocean State Blue | `#115AA0` | Links, buttons on light backgrounds, line icons |
+| Hope Gold | `#FDBB2C` | One main button, the rule under the h1, the current-page marker, the seal |
+| Hazy Blue | `#D8E9EE` | The "Need help?" band, small labels, dividers |
+| Sea Glass Blue | `#8DB5D4` | Card outlines, wave above the footer |
+| Headings and body | Montserrat 400-800 | Google Fonts |
+
+**Logo on this branch:** the "Rhode Island / Hope is ours" seal from the addventures style sheet, in four versions: `assets/seal-2color-on-navy.svg` (in the header and footer), `assets/seal-on-navy.svg` (one-color alternative), and `seal-2color-on-white.svg` / `seal-on-white.svg` for light backgrounds (no page needs one yet). `assets/tab-icon.svg` is the seal's anchor alone, for the browser tab. The paths come straight from the style sheet PDF. Swap in the designers' production files if the brand is adopted.
+
 ## Translation
 
 Same machine translation as today's site (Google Translate, which today's GTranslate widget wraps), behind a compact `<select>` in the header showing "Hello" in each language that defaults to English. Languages, in this order: English, Spanish, Portuguese, French, Haitian Creole, Chinese (Simplified), Italian, Arabic. Logic is in `assets/translate.js`: choosing a language sets Google's `googtrans` cookie and reloads; English clears it. Production should add human-reviewed Spanish for the top tasks.
