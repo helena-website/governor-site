@@ -78,6 +78,19 @@ Square corners throughout. Contrast ratios are listed at the top of `assets/site
 - `assets/logo-on-blue.svg`: white anchor, gold stars, white HOPE ribbon
 - `assets/favicon.svg` (unused; the browser tab icon is `logo-on-white.svg`, transparent background)
 
+### Inaugural brand face-lift (branch `inaugural-brand-facelift`, for review)
+
+The public pages (Home and its sub-pages, not Ask, Desk or Brain) also load `assets/brand.css`, which points the tokens above at Governor Foulkes' inaugural brand. The table above still describes `assets/site.css`, which is unchanged.
+
+| Token | Value | Use |
+|---|---|---|
+| Rhode Island Navy | `#162565` | Header, footer, headings, body text |
+| Ocean State Blue | `#115AA0` | Hero and page headers, links, primary buttons |
+| Hope Gold | `#FDBB2C` | Rules, icons, hero buttons (navy text only) |
+| Hazy Blue | `#D8E9EE` | Alternate section background |
+| Seafoam Blue / Sea Glass Blue | `#BBE5EE` / `#8DB5D4` | Borders / wave above the footer |
+| Headings and body | Montserrat 400-800 | Google Fonts |
+
 ## Translation
 
 Same machine translation as today's site (Google Translate, which today's GTranslate widget wraps), behind a compact `<select>` in the header showing "Hello" in each language that defaults to English. Languages, in this order: English, Spanish, Portuguese, French, Haitian Creole, Chinese (Simplified), Italian, Arabic. Logic is in `assets/translate.js`: choosing a language sets Google's `googtrans` cookie and reloads; English clears it. Production should add human-reviewed Spanish for the top tasks.

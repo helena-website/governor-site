@@ -1,0 +1,70 @@
+/* Inaugural brand face-lift (addventures style sheet, 10/10/2026). FOR REVIEW: not adopted yet.
+   Loaded after site.css, on the public pages only (see page() in _build/build.py). Ask, Desk and Brain
+   do not load it. To undo the face-lift, remove this file's <link> and restore the font link and logos there.
+
+   Contrast (WCAG AA): navy on white 14.1, ocean on white 7.0, gold on navy 8.3, navy on hazy 11.3,
+   ocean on hazy 5.6, --muted on hazy 6.1. Never use gold, sunny, sea glass or seafoam green as text on
+   white, or ocean on navy (2.0). Gold on ocean (4.1) is for rules and focus rings only, not text. */
+:root{
+  /* primary */
+  --ri-navy:#162565; --ocean-blue:#115AA0; --hope-gold:#FDBB2C;
+  /* secondary: backgrounds and tints only */
+  --sunny-yellow:#FFE06A; --sea-glass:#8DB5D4; --seafoam-blue:#BBE5EE; --hazy-blue:#D8E9EE; --seafoam-green:#4EB3B2;
+
+  /* point the site.css tokens at the brand */
+  --navy:var(--ri-navy); --blue:var(--ocean-blue); --blue-dk:var(--ri-navy); --gold:var(--hope-gold);
+  --lav:var(--seafoam-blue); --lav-soft:var(--hazy-blue); --line:var(--sea-glass);
+  --green:var(--seafoam-green); --green-lt:var(--seafoam-blue);
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* The brand's handwritten accent, CC Matinee Idol, is an Adobe Fonts font and is not loaded. If the brand is
+     adopted, add its Adobe Fonts kit and a --script token here, for one short line such as a "Hope is ours" tagline. */
+}
+
+/* type: Montserrat runs much wider than Barlow Semi Condensed, so headings step down in size */
+h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(1.85rem,5vw,3.25rem);letter-spacing:.01em}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:.02em;color:var(--ri-navy)}
+h3{font-size:1.15rem;font-weight:700}
+.card h3,.confirm h3{color:var(--ri-navy)}
+.need-help h2{font-size:1.3rem}
+.need-phone{font-size:1.25rem}
+.foot-sub-h{font-size:1.15rem}
+.news .when{font-size:1.05rem}
+.eyebrow,.foot-h,.brand-sub,.news .tag{font-weight:600}
+
+/* header: navy */
+.top,.site-nav{background-color:var(--ri-navy)}
+.lang-select{background-color:var(--ri-navy)}
+.lang-select:hover{background-color:var(--ocean-blue)}
+.menu-btn[aria-expanded="true"]{color:var(--ri-navy)}
+.brand-name{font-size:.8rem;line-height:1.15}
+.site-nav a[aria-current]{text-decoration-color:var(--hope-gold)}
+@media (min-width:960px){
+  .site-nav{background:none}
+  .brand-name{font-size:1rem;white-space:nowrap}
+  .site-nav ul{gap:18px}
+  .site-nav a{font-size:.9rem;white-space:nowrap}
+}
+@media (min-width:1120px){.brand-name{font-size:1.15rem}.site-nav ul{gap:22px}.site-nav a{font-size:.95rem}}
+
+/* hero buttons: gold with navy text */
+.hero .btn-ghost{background:var(--hope-gold);color:var(--ri-navy);box-shadow:none}
+.hero .btn-ghost:hover{background:var(--sunny-yellow);color:var(--ri-navy)}
+
+/* tints that site.css hard-codes */
+.news .tag{background:var(--hazy-blue)}
+.help-fab:hover{background:var(--sunny-yellow)}
+
+/* footer signup card: the Zite form paints its own background (the old navy card color), which can only be
+   changed in Zite. Match the card to it so the form doesn't show as a box. */
+.foot-sub{background:#0E1747}
+
+/* focus rings: ocean on light areas, gold on navy and ocean areas */
+:focus-visible{outline:3px solid var(--ocean-blue);box-shadow:none}
+.top :focus-visible,.hero :focus-visible,.page-head :focus-visible,.foot :focus-visible{outline-color:var(--hope-gold);box-shadow:none}
+.help-fab:focus-visible{outline-color:var(--ri-navy);box-shadow:0 0 0 8px var(--white)} /* floats over every background */
+
+/* the one wave accent: a line of breaking waves above the footer */
+.need-help{padding-bottom:0}
+.need-help::after{content:"";display:block;height:28px;margin-top:28px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Cpath d='M-1 25C16 25 18 4 36 4C45 4 50 9 49 14C46 10 40 10 38 14C35 21 46 25 65 25' fill='none' stroke='%238DB5D4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom/64px 28px repeat-x}

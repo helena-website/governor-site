@@ -2,7 +2,7 @@
 """Draw the anchor-and-stars mark, an original take on the Rhode Island flag's seal.
 
 Run from the repo root:  python3 _build/logo.py
-Writes three SVGs to assets/:
+Writes five SVGs to assets/ (two more, logo-brand-*, are the same mark in the inaugural brand colors):
   logo-on-white.svg  navy anchor, gold stars, blue HOPE ribbon (for white backgrounds)
   logo-on-blue.svg   white anchor, gold stars, white HOPE ribbon (for the blue header and navy footer)
   favicon.svg        the on-white mark without the ribbon text, for browser tabs
@@ -67,6 +67,11 @@ def main():
                                             "Anchor and thirteen stars, the Rhode Island seal"))
     (a / "favicon.svg").write_text(svg(f'<rect width="120" height="120" fill="#2253A5"/>' + stars(GOLD) + anchor("#FFFFFF"),
                                        "Office of the Governor", h=120))
+    # Inaugural brand face-lift (for review): the same mark in the brand colors, used on the public pages only.
+    (a / "logo-brand-on-white.svg").write_text(svg(stars(GOLD_DARK) + anchor("#162565") + ribbon("#115AA0", "#FFFFFF"),
+                                                   "Anchor and thirteen stars, the Rhode Island seal"))
+    (a / "logo-brand-on-navy.svg").write_text(svg(stars("#FDBB2C") + anchor("#FFFFFF") + ribbon("#FDBB2C", "#162565"),
+                                                  "Anchor and thirteen stars, the Rhode Island seal"))
     print("wrote logos")
 
 
